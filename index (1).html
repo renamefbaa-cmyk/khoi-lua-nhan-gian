@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khói Lửa Nhân Gian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<style>
+:root{--giay:#f6ebe0;--giay2:#ecd7c6;--do:#c8102e;--dothan:#7a0f22;--khoi:#b09a96;--muc:#2a1517}
+*{box-sizing:border-box}
+body{margin:0;background:var(--giay);color:var(--muc);font:17px/1.85 'Noto Serif',Georgia,serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--do);outline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;position:relative;z-index:3}
+.brand{font:700 26px 'Charm',serif;text-decoration:none;color:var(--dothan);display:flex;align-items:center;gap:10px}
+.brand img{width:34px}
+nav a{margin-left:18px;font-size:15px;color:var(--dothan)}
+.hero{position:relative;padding:40px 0 70px;min-height:380px;overflow:hidden}
+.hero h1{font:700 clamp(46px,11vw,84px)/1.05 'Charm',serif;margin:0;color:var(--do);position:relative;z-index:2}
+.hero p{max-width:400px;margin:18px 0 0;color:#5e3a3d;position:relative;z-index:2;font-style:italic}
+.hero>img{position:absolute;pointer-events:none}
+.h-win{width:min(520px,90vw);right:-90px;top:-30px;opacity:.13}
+.h-l1{width:96px;right:7%;top:0}.h-pen{width:40px;right:21%;top:0}.h-l2{width:72px;left:2%;top:0;display:none}
+.h-rib{width:min(440px,80vw);right:4%;bottom:6px;animation:troi 14s ease-in-out infinite alternate;z-index:1}
+.h-fly{width:46px;vertical-align:middle;margin-left:10px}
+.h-wisp{display:block;width:130px;margin-top:14px;position:relative;z-index:2}
+@keyframes troi{to{transform:translateX(-50px)}}
+@media(min-width:1000px){.h-l2{display:block}}
+@media(max-width:600px){.h-l1{width:62px}.h-pen{display:none}}
+@media(prefers-reduced-motion:reduce){.h-rib{animation:none}}
+.chia{display:block;width:min(560px,90%);margin:0 auto}
+.rail{position:absolute;pointer-events:none;display:none}
+@media(min-width:1150px){.rail{display:block}}
+.r6{width:84px;left:-130px;top:40px}.r9{width:90px;right:-130px;top:40px}.r3{width:80px;left:-130px;top:0}
+.tim{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}
+input,textarea,select,button{font:inherit;color:inherit}
+input,textarea,select{width:100%;padding:9px 12px;background:#fffaf4;border:1px solid var(--dothan);border-radius:3px}
+.tim input{flex:2 1 200px}.tim select{flex:1 1 140px}
+.bai{display:block;text-decoration:none;padding:22px 0;border-bottom:1px dashed var(--khoi)}
+.bai h2{font:700 27px/1.25 'Charm',serif;margin:0;color:var(--dothan)}
+.bai:hover h2{color:var(--do)}
+.meta{font-size:14px;color:#7a5558}
+.bai p{margin:6px 0 0}
+.dem img{height:14px;margin-right:3px;vertical-align:-2px}
+.cl{height:12px;margin-right:6px;vertical-align:-1px}
+.btn{background:var(--dothan);color:var(--giay);border:0;padding:9px 18px;border-radius:3px;cursor:pointer}
+.btn.phu{background:none;color:var(--dothan);border:1px solid var(--dothan)}
+.doc h1{font:700 clamp(36px,8vw,54px)/1.15 'Charm',serif;color:var(--do);margin:30px 0 4px}
+.doc .noidung p{margin:0 0 1.1em}
+.doc .tom{border-left:3px solid var(--do);padding-left:14px;font-style:italic}
+.frame{float:right;width:150px;margin:6px 0 8px 14px}
+.cuoi{display:block;margin:30px auto 0;width:220px}
+form label{display:block;margin:12px 0 4px;font-size:14px}
+.hang{display:flex;gap:12px}.hang>*{flex:1}
+.ql{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--khoi)}
+.ql span:last-child{white-space:nowrap}
+.trong{padding:40px 0;color:#7a5558;font-style:italic;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dothan);color:var(--giay);padding:9px 18px;border-radius:3px;display:none;z-index:9}
+footer{position:relative;margin-top:90px;padding:80px 22px 30px;background:var(--giay2);text-align:center;font-size:14px;color:#6d3d41}
+footer .lot{position:absolute;left:50%;top:-80px;width:140px;transform:translateX(-50%)}
+footer .br{position:absolute;left:0;bottom:0;width:150px}
+footer .bf{position:absolute;right:6%;bottom:22px;width:40px}
+</style></head>
+<body>
+<div class="wrap"><header><a class="brand" href="#"><img src="assets/e05.png" alt="">Khói Lửa Nhân Gian</a><nav><a href="#">Review</a><a href="#admin">Cổng nhà</a></nav></header></div>
+<main id="main"></main>
+<footer><img class="lot" src="assets/e14.png" alt=""><img class="br" src="assets/e15.png" alt=""><img class="bf" src="assets/e19.png" alt="">Khói Lửa Nhân Gian · review nhân vật</footer>
+<div id="toast" role="status"></div>
+<script>
+/* CFG (url + key Supabase) nằm trong config.js. Thiếu hoặc để trống = chạy thử với dữ liệu mẫu. */
+const db=(typeof CFG!=='undefined'&&CFG.url)?supabase.createClient(CFG.url,CFG.key):null;
+const demo=[{id:'1',title:'Bà Tư bán nước (bài mẫu)',author:'Tác phẩm mẫu',genre:'Nhân vật phụ',rating:4,summary:'Một đoạn giới thiệu ngắn về nhân vật.',body:'Đây là bài mẫu để bạn xem bố cục.\n\nĐoạn thứ hai của bài review nằm ở đây.',created_at:new Date().toISOString()}];
+let R=[],user=null,q='',g='';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lua=n=>'<span class="dem">'+'<img src="assets/e17.png" alt="">'.repeat(Math.max(0,Math.min(5,n||0)))+'</span>';
+const ngay=d=>new Date(d).toLocaleDateString('vi-VN');
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+async function load(){
+  if(!db){R=demo;return}
+  const {data,error}=await db.from('reviews').select('*').order('created_at',{ascending:false});
+  if(error)toast('Không tải được bài: '+error.message);
+  R=data||[];
+}
+function home(){
+  $('#main').innerHTML=`<div class="hero"><img class="h-win" src="assets/e08.png" alt=""><img class="h-l1" src="assets/e10.png" alt=""><img class="h-pen" src="assets/e13.png" alt=""><img class="h-l2" src="assets/e01.png" alt=""><img class="h-rib" src="assets/e07.png" alt=""><div class="wrap"><h1>Khói lửa<br>nhân gian.<img class="h-fly" src="assets/e19.png" alt=""></h1><p>Chuyện của những con người, kể lại bên bếp lửa, khi đèn đã thắp và khói còn vương trên mái.</p><img class="h-wisp" src="assets/e11.png" alt=""></div></div><img class="chia" src="assets/e02.png" alt="">
+  <div class="wrap"><img class="rail r6" src="assets/e06.png" alt=""><img class="rail r9" src="assets/e09.png" alt=""><div class="tim"><input id="q" placeholder="Tìm tên nhân vật, tác phẩm…" aria-label="Tìm bài"><select id="g" aria-label="Vai trò"><option value="">Mọi vai trò</option>${[...new Set(R.map(r=>r.genre).filter(Boolean))].map(x=>`<option>${esc(x)}</option>`).join('')}</select></div><div id="ds"></div></div>`;
+  $('#q').value=q;$('#g').value=g;
+  $('#q').oninput=e=>{q=e.target.value;ds()};$('#g').onchange=e=>{g=e.target.value;ds()};ds();
+}
+function ds(){
+  const k=q.toLowerCase(),l=R.filter(r=>(!g||r.genre===g)&&(!k||(r.title+' '+r.author).toLowerCase().includes(k)));
+  $('#ds').innerHTML=l.length?l.map(r=>`<a class="bai" href="#doc-${esc(r.id)}"><h2>${esc(r.title)}</h2><div class="meta">${esc(r.author)}${r.genre?' · '+esc(r.genre):''} · <span class="lua">${lua(r.rating)}</span> · ${ngay(r.created_at)}</div><p>${esc(r.summary)}</p></a>`).join(''):'<div class="trong"><img src="assets/e04.png" alt="" width="150"><br>Chưa có bài nào khớp. Đèn chưa thắp đến đây.</div>';
+}
+function doc(id){
+  const r=R.find(x=>String(x.id)===id);
+  if(!r){$('#main').innerHTML='<div class="wrap trong">Không tìm thấy bài này. <a href="#">Về trang chủ</a></div>';return}
+  $('#main').innerHTML=`<div class="wrap doc"><img class="rail r3" src="assets/e03.png" alt=""><a href="#" class="meta"><img class="cl" src="assets/e18.png" alt="">Tất cả review</a><img class="frame" src="assets/e16.png" alt=""><h1>${esc(r.title)}</h1>
+  <div class="meta">${esc(r.author)}${r.genre?' · '+esc(r.genre):''} · <span class="lua">${lua(r.rating)}</span> · ${ngay(r.created_at)}</div>
+  ${r.summary?`<p class="tom">${esc(r.summary)}</p>`:''}<div class="noidung">${esc(r.body).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}</div><img class="cuoi" src="assets/e20.png" alt=""></div>`;
+  scrollTo(0,0);
+}
+function admin(){
+  const m=$('#main');
+  if(!db){m.innerHTML='<div class="wrap trong">Chưa nối database. Làm theo README rồi điền url và key vào config.js.</div>';return}
+  if(!user){
+    m.innerHTML=`<div class="wrap"><img class="frame" src="assets/e12.png" alt=""><h1 class="brand" style="font-size:40px">Cổng nhà</h1><p class="meta">Chỉ chủ web mới vào được.</p>
+    <form id="dn"><label>Email</label><input name="e" type="email" required autocomplete="username"><label>Mật khẩu</label><input name="p" type="password" required autocomplete="current-password"><p><button class="btn">Đăng nhập</button></p></form></div>`;
+    $('#dn').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await db.auth.signInWithPassword({email:f.get('e'),password:f.get('p')});if(error)toast('Đăng nhập thất bại: '+error.message)};
+    return;
+  }
+  m.innerHTML=`<div class="wrap"><div class="ql"><h1 class="brand" style="font-size:40px">Cổng nhà</h1><button class="btn phu" id="out">Đăng xuất</button></div>
+  <form id="f"><input type="hidden" name="id"><label>Tên nhân vật</label><input name="title" required>
+  <div class="hang"><div><label>Tác phẩm</label><input name="author"></div><div><label>Vai trò (chính, phụ, phản diện…)</label><input name="genre"></div><div><label>Số đèn lồng</label><select name="rating">${[1,2,3,4,5].map(n=>`<option value="${n}"${n==4?' selected':''}>${n}</option>`).join('')}</select></div></div>
+  <label>Giới thiệu ngắn</label><textarea name="summary" rows="2"></textarea><label>Nội dung review (xuống hai dòng để tách đoạn)</label><textarea name="body" rows="10" required></textarea>
+  <p><button class="btn">Lưu bài</button> <button type="button" class="btn phu" id="moi">Bài mới</button></p></form>
+  <h2 class="brand" style="font-size:26px">Bài đã đăng</h2>${R.map(r=>`<div class="ql"><span><img class="cl" src="assets/e18.png" alt="">${esc(r.title)}</span><span><button class="btn phu" onclick="sua('${esc(r.id)}')">Sửa</button> <button class="btn phu" onclick="xoa('${esc(r.id)}')">Xóa</button></span></div>`).join('')||'<div class="trong">Chưa có bài nào.</div>'}</div>`;
+  $('#out').onclick=()=>db.auth.signOut();$('#moi').onclick=()=>$('#f').reset();
+  $('#f').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),id=f.get('id');
+    const row={title:f.get('title').trim(),author:f.get('author').trim(),genre:f.get('genre').trim(),rating:+f.get('rating'),summary:f.get('summary').trim(),body:f.get('body').trim()};
+    const {error}=id?await db.from('reviews').update(row).eq('id',id):await db.from('reviews').insert(row);
+    if(error)return toast('Không lưu được: '+error.message);
+    toast('Đã lưu bài');await load();admin();};
+}
+function sua(id){const r=R.find(x=>String(x.id)===id),f=$('#f');for(const k of['id','title','author','genre','rating','summary','body'])f.elements[k].value=r[k]??'';scrollTo(0,0)}
+async function xoa(id){if(!confirm('Xóa bài này? Không khôi phục được.'))return;const {error}=await db.from('reviews').delete().eq('id',id);if(error)return toast('Không xóa được: '+error.message);toast('Đã xóa bài');await load();admin()}
+function route(){const h=location.hash.slice(1);h==='admin'?admin():h.startsWith('doc-')?doc(h.slice(4)):home()}
+addEventListener('hashchange',route);
+(async()=>{
+  if(db){const {data}=await db.auth.getSession();user=data.session?.user||null;
+    db.auth.onAuthStateChange(async(_,s)=>{user=s?.user||null;await load();route()})}
+  await load();route();
+})();
+</script></body></html>
