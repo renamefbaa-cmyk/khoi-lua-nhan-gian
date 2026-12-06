@@ -343,7 +343,7 @@
       margin: 0;
     }
 
-    /* Navigation Bar (Desktop horizontal, Mobile element-triggered dropdown) */
+    /* Navigation Bar */
     .main-nav {
       border-bottom: 2px solid var(--ink-brown);
       background: var(--paper-ivory);
@@ -399,9 +399,7 @@
       display: inline-block;
       transition: transform 0.22s ease;
     }
-    .main-nav.menu-open .mobile-menu-caret {
-      transform: rotate(180deg);
-    }
+    .main-nav.menu-open .mobile-menu-caret { transform: rotate(180deg); }
 
     .nav-links-drawer {
       display: flex;
@@ -412,9 +410,7 @@
       padding: 11px 0;
     }
 
-    .nav-drawer-filigree {
-      display: none;
-    }
+    .nav-drawer-filigree { display: none; }
 
     .nav-btn {
       background: none;
@@ -459,7 +455,7 @@
     }
 
     /* ==========================================================
-       SHARED EDITORIAL ELEMENTS
+       SHARED EDITORIAL ELEMENTS & COMMA-SEPARATED GENRE PILLS
     ========================================================== */
     .kicker {
       display: inline-block;
@@ -526,17 +522,41 @@
       color: var(--ink-gray);
     }
 
+    .genre-pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px 5px;
+      align-items: center;
+    }
+
     .genre-pill {
       display: inline-block;
       font-family: var(--font-display);
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       padding: 2px 8px;
       border: 1px solid var(--border-strong);
       color: var(--red-deep);
       background: var(--paper-ivory);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .genre-pill.clickable {
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .genre-pill.clickable:hover {
+      background: var(--red-deep);
+      color: var(--paper-ivory);
+    }
+
+    .genre-pill-more {
+      border-style: dashed;
+      color: var(--ink-gray);
+      border-color: var(--border-hairline);
     }
 
     .filigree-separator {
@@ -760,9 +780,7 @@
       align-items: stretch;
     }
 
-    .home-editorial-grid.is-single-dossier {
-      grid-template-columns: 1fr;
-    }
+    .home-editorial-grid.is-single-dossier { grid-template-columns: 1fr; }
 
     .compact-spotlight-bar {
       background: var(--paper-ivory);
@@ -807,7 +825,7 @@
       font-weight: 700;
       line-height: 1.15;
       color: var(--red-deep);
-      margin: 4px 0;
+      margin: 5px 0 4px;
     }
 
     .lead-spread-card {
@@ -988,7 +1006,7 @@
     }
 
     /* ==========================================================
-       LIBRARY VIEW (HORIZONTAL STRIPS MATCHING USER SKETCH)
+       LIBRARY VIEW
     ========================================================== */
     .filter-toolbar {
       background: var(--paper-ivory);
@@ -1112,7 +1130,7 @@
       font-size: 15px;
       line-height: 1.48;
       color: var(--ink-gray);
-      margin: 2px 0 0 0;
+      margin: 4px 0 0 0;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1205,7 +1223,7 @@
 
     .dossier-facts-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1.5fr 0.7fr 0.9fr;
       gap: 10px 16px;
       padding: 12px 0;
       margin: 12px 0;
@@ -1221,6 +1239,7 @@
       color: var(--ink-gray);
       text-transform: uppercase;
       display: block;
+      margin-bottom: 3px;
     }
 
     .fact-row-val {
@@ -1466,7 +1485,7 @@
     }
 
     /* ==========================================================
-       RESPONSIVE MOBILE POLISH (COMPACT, SLEEK & COLLAPSIBLE MENU)
+       RESPONSIVE MOBILE POLISH
     ========================================================== */
     @media (max-width: 1020px) {
       .home-gateway-grid,
@@ -1506,7 +1525,6 @@
       body { font-size: 14.5px; line-height: 1.55; }
       .page-shell { padding: 0 12px 34px; }
 
-      /* Compact Masthead fitting cleanly on 1 line */
       .masthead { padding-top: 8px; margin-bottom: 14px; }
       .masthead-meta-bar { font-size: 9.5px; letter-spacing: 0.06em; padding: 5px 0; }
       .masthead-meta-issue { display: none; }
@@ -1517,7 +1535,6 @@
       .site-logo { font-size: clamp(20px, 6.2vw, 26px); letter-spacing: 0.05em; white-space: nowrap; }
       .site-slogan { font-size: 16px; margin-top: 2px; }
 
-      /* Collapsible Element-Driven Dropdown Menu on Mobile */
       .mobile-menu-toggle { display: flex; }
 
       .nav-links-drawer {
@@ -1557,7 +1574,6 @@
         opacity: 0.78;
       }
 
-      /* Compact Home Gateway & Cards */
       .home-gateway-grid,
       .home-editorial-grid { gap: 14px; }
 
@@ -1577,7 +1593,7 @@
       .btn { padding: 7px 12px; font-size: 11px; letter-spacing: 0.07em; }
       .btn-lg { padding: 9px 14px; font-size: 12px; }
       .kicker { font-size: 10px; margin-bottom: 5px; }
-      .genre-pill { font-size: 9.5px; padding: 2px 6px; letter-spacing: 0.05em; }
+      .genre-pill { font-size: 9.5px; padding: 1.5px 6px; letter-spacing: 0.04em; }
       .meta-text { font-size: 12px; }
 
       .random-sealed-box { gap: 10px; min-height: 76px; padding: 10px; margin: 8px 0 10px; }
@@ -1592,7 +1608,7 @@
         padding-right: 0;
       }
 
-      .spotlight-name { font-size: 19px; margin: 3px 0; }
+      .spotlight-name { font-size: 19px; margin: 4px 0 3px; }
       .spotlight-stamp { width: 28px; top: 10px; right: 10px; }
       .lead-bio-clamp { -webkit-line-clamp: 3; font-size: 13.5px; line-height: 1.48; }
 
@@ -1605,7 +1621,6 @@
       .filigree-separator { margin: 14px 0; }
       .filigree-separator img { width: min(220px, 72%); }
 
-      /* Compact Quote Band (no giant dangling illustration) */
       .literary-quote-band { padding: 14px; gap: 12px; }
       .quote-italic { font-size: 14.5px; line-height: 1.5; margin-bottom: 6px; }
       .quote-single-moon { width: 48px !important; }
@@ -1851,6 +1866,44 @@
     });
 
     /* ==========================================================
+       COMMA-SEPARATED GENRE PARSER & RENDERER
+    ========================================================== */
+    function parseGenres(genreStr) {
+      if (!genreStr) return [];
+      return String(genreStr)
+        .split(',')
+        .map(g => g.trim())
+        .filter(Boolean);
+    }
+
+    function renderGenrePills(genreStr, options = {}) {
+      const { max = 0, clickable = false } = options;
+      const list = parseGenres(genreStr);
+      if (!list.length) return '';
+
+      const visible = (max > 0 && list.length > max) ? list.slice(0, max) : list;
+      const hiddenCount = (max > 0 && list.length > max) ? (list.length - max) : 0;
+
+      const pillsHtml = visible.map(g => {
+        if (clickable) {
+          return `<span class="genre-pill clickable" title="Lọc theo thể loại ${esc(g)}" onclick="event.stopPropagation();filterBySingleGenre('${esc(g)}')">${esc(g)}</span>`;
+        }
+        return `<span class="genre-pill">${esc(g)}</span>`;
+      }).join('');
+
+      const moreHtml = hiddenCount > 0
+        ? `<span class="genre-pill genre-pill-more">+${hiddenCount}</span>`
+        : '';
+
+      return `<span class="genre-pill-group">${pillsHtml}${moreHtml}</span>`;
+    }
+
+    function filterBySingleGenre(genreName) {
+      libraryFilters.genre = genreName;
+      navigateTo('library');
+    }
+
+    /* ==========================================================
        OFFLINE-SAFE EDITORIAL PORTRAIT GENERATOR
     ========================================================== */
     function makeEditorialPortraitSVG(initials, bgTint, accentColor, motifType) {
@@ -1883,7 +1936,7 @@
       {
         id: 'char-tieu-van-khuong',
         name: 'Tiêu Văn Khương',
-        genre: 'Tiểu thuyết lịch sử',
+        genre: 'Cổ đại, Lịch sử, Chính kịch',
         age: '42 tuổi',
         exploreLink: 'https://vi.wikipedia.org',
         shortIntro: 'Một viên thư lại giữ kho sử cũ chọn ở lại giữa thành phố đang đổi chủ, mang theo chìa khóa của những tập di cảo chưa từng được công bố.',
@@ -1899,7 +1952,7 @@
       {
         id: 'char-lam-ngoc-diep',
         name: 'Lâm Ngọc Diệp',
-        genre: 'Văn học hiện thực',
+        genre: 'Hiện thực, Gia tộc, Tâm lý',
         age: '29 tuổi',
         exploreLink: 'https://vi.wikipedia.org',
         shortIntro: 'Người đàn bà gánh vác gia sản lụa là đang suy tàn giữa cơn bão giá, giấu sự sắc sảo sau nụ cười nhã nhặn của bậc khuê các.',
@@ -1915,7 +1968,7 @@
       {
         id: 'char-mac-tu-uyen',
         name: 'Mạc Tử Uyên',
-        genre: 'Huyền sử — Kỳ ảo',
+        genre: 'Cổ đại, Huyền sử, Kỳ ảo',
         age: '36 tuổi',
         exploreLink: '',
         shortIntro: 'Vị quan chiêm tinh mang đôi mắt nhìn thấy dấu vết cái chết trên bóng người, tự nguyện bước vào cuộc thanh trừng để đổi lấy một đêm bình yên cho kinh thành.',
@@ -2362,7 +2415,14 @@
     }
 
     function getAllGenres() {
-      return Array.from(new Set(dossiers.map(d => d.genre).filter(Boolean))).sort();
+      const seen = new Map();
+      dossiers.forEach(d => {
+        parseGenres(d.genre).forEach(g => {
+          const key = g.toLowerCase();
+          if (!seen.has(key)) seen.set(key, g);
+        });
+      });
+      return Array.from(seen.values()).sort((a, b) => a.localeCompare(b, 'vi'));
     }
 
     function jumpToLibraryWithSearch(e) {
@@ -2421,8 +2481,8 @@
             <img src="${esc(picked.portraitUrl)}" alt="${esc(picked.name)}" />
           </div>
           <div style="min-width:0;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
-              <span class="genre-pill">${esc(picked.genre)}</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+              ${renderGenrePills(picked.genre, { max: 2 })}
               ${picked.age ? `<span class="meta-text">${esc(picked.age)}</span>` : ''}
             </div>
             <h4 style="font-size:18px;color:var(--red-deep);margin-bottom:2px;line-height:1.15;">${esc(picked.name)}</h4>
@@ -2445,7 +2505,7 @@
     }
 
     /* ==========================================================
-       VIEW 1: HOME (COMPACT, PROMINENT LIBRARY GATEWAY, ZERO DUPLICATES)
+       VIEW 1: HOME
     ========================================================== */
     function renderHome() {
       const container = document.getElementById('view-home');
@@ -2530,7 +2590,7 @@
                   <img src="${esc(featured.portraitUrl)}" alt="${esc(featured.name)}" />
                 </div>
                 <div style="min-width:0;">
-                  <span class="genre-pill">${esc(featured.genre)}</span>
+                  ${renderGenrePills(featured.genre, { max: 4 })}
                   <h2 class="spotlight-name">${esc(featured.name)}</h2>
                   <p style="font-size:14px;line-height:1.48;margin:0;color:var(--ink-gray);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
                     ${esc(featured.shortIntro)}
@@ -2561,7 +2621,7 @@
                   </div>
                   <div style="min-width:0;">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-                      <span class="genre-pill">${esc(leadSpread.genre)}</span>
+                      ${renderGenrePills(leadSpread.genre, { max: 3 })}
                       ${leadSpread.age ? `<span class="meta-text">${esc(leadSpread.age)}</span>` : ''}
                     </div>
                     <h3 style="font-size:clamp(19px,2.1vw,27px);color:var(--red-deep);margin-bottom:4px;line-height:1.15;cursor:pointer;" onclick="openCharacterDetail('${esc(leadSpread.id)}')">
@@ -2598,8 +2658,8 @@
                     <img src="${esc(item.portraitUrl)}" alt="${esc(item.name)}" />
                   </div>
                   <div style="min-width:0;">
-                    <span class="genre-pill">${esc(item.genre)}</span>
-                    <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink-brown);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    ${renderGenrePills(item.genre, { max: 2 })}
+                    <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink-brown);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                       ${esc(item.name)}
                     </div>
                   </div>
@@ -2635,7 +2695,7 @@
                   <div>
                     <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
                       <span class="kicker" style="margin-bottom:0;">Bình Luận Nổi Bật</span>
-                      <span class="genre-pill">${esc(single.genre)}</span>
+                      ${renderGenrePills(single.genre, { max: 3 })}
                     </div>
                     <h3 class="review-col-title">${esc(single.name)}</h3>
                     <p class="review-col-excerpt">${esc(single.review)}</p>
@@ -2655,9 +2715,9 @@
                 ${reviewItems.map((item, idx) => `
                   <article class="review-card-editorial" onclick="openCharacterDetail('${esc(item.id)}')">
                     <div>
-                      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
                         <span class="kicker" style="margin-bottom:0;">Bình Luận 0${idx + 1}</span>
-                        <span class="meta-text">${esc(item.genre)}</span>
+                        ${renderGenrePills(item.genre, { max: 2 })}
                       </div>
                       <h3 class="review-col-title">${esc(item.name)}</h3>
                       <p class="review-col-excerpt">${esc(item.review)}</p>
@@ -2701,7 +2761,7 @@
     }
 
     /* ==========================================================
-       VIEW 2: LIBRARY (HORIZONTAL STRIPS MATCHING USER SKETCH)
+       VIEW 2: LIBRARY (HORIZONTAL STRIPS + SPLIT-GENRE FILTER)
     ========================================================== */
     function renderLibrary() {
       const container = document.getElementById('view-library');
@@ -2713,7 +2773,10 @@
           const hay = [d.name, d.genre, d.age, d.shortIntro, d.quote].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
-        if (libraryFilters.genre !== 'ALL' && d.genre !== libraryFilters.genre) return false;
+        if (libraryFilters.genre !== 'ALL') {
+          const itemGenres = parseGenres(d.genre).map(g => g.toLowerCase());
+          if (!itemGenres.includes(libraryFilters.genre.toLowerCase())) return false;
+        }
         return true;
       });
 
@@ -2749,7 +2812,7 @@
               <label class="field-label" for="lib-genre">Thể loại</label>
               <select id="lib-genre" class="select-editorial" onchange="updateLibFilter('genre', this.value)">
                 <option value="ALL">Tất cả thể loại</option>
-                ${genres.map(g => `<option value="${esc(g)}" ${libraryFilters.genre === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+                ${genres.map(g => `<option value="${esc(g)}" ${libraryFilters.genre.toLowerCase() === g.toLowerCase() ? 'selected' : ''}>${esc(g)}</option>`).join('')}
               </select>
             </div>
 
@@ -2789,7 +2852,7 @@
                 <div class="archive-strip-body">
                   <div class="archive-strip-top">
                     <h3 class="archive-strip-name">${esc(item.name)}</h3>
-                    <span class="genre-pill">${esc(item.genre)}</span>
+                    ${renderGenrePills(item.genre)}
                     ${item.age ? `<span class="meta-text">${esc(item.age)}</span>` : ''}
                   </div>
                   <p class="archive-strip-intro">${esc(item.shortIntro)}</p>
@@ -2824,7 +2887,7 @@
     }
 
     /* ==========================================================
-       VIEW 3: CHARACTER DETAIL
+       VIEW 3: CHARACTER DETAIL (CLICKABLE SPLIT GENRE PILLS)
     ========================================================== */
     function renderDetail(id) {
       const container = document.getElementById('view-detail');
@@ -2837,6 +2900,8 @@
           </div>`;
         return;
       }
+
+      const firstGenre = parseGenres(item.genre)[0] || 'Hồ sơ';
 
       container.innerHTML = `
         <div class="detail-topbar">
@@ -2860,13 +2925,13 @@
             </div>
 
             <div style="min-width:0;">
-              <span class="kicker">Hồ Sơ Nhân Vật &bull; ${esc(item.genre)}</span>
+              <span class="kicker">Hồ Sơ Nhân Vật &bull; ${esc(firstGenre)}</span>
               <h2 class="page-title" style="color:var(--red-deep);margin-bottom:6px;padding-right:32px;">${esc(item.name)}</h2>
 
               <div class="dossier-facts-grid">
                 <div>
                   <span class="fact-row-label">Thể loại</span>
-                  <span class="fact-row-val">${esc(item.genre)}</span>
+                  <div style="margin-top:2px;">${renderGenrePills(item.genre, { clickable: true })}</div>
                 </div>
                 <div>
                   <span class="fact-row-label">Tuổi</span>
@@ -2954,7 +3019,7 @@
 
       const data = existing || {
         name: '',
-        genre: 'Tiểu thuyết lịch sử',
+        genre: '',
         age: '',
         exploreLink: '',
         shortIntro: '',
@@ -2984,8 +3049,8 @@
                 <input id="f-name" class="input-editorial" required value="${esc(data.name)}" placeholder="Ví dụ: Tiêu Văn Khương" />
               </div>
               <div class="field-group">
-                <label class="field-label" for="f-genre">Thể loại *</label>
-                <input id="f-genre" class="input-editorial" required value="${esc(data.genre)}" placeholder="Tiểu thuyết lịch sử, Hiện thực..." />
+                <label class="field-label" for="f-genre">Thể loại * (phân cách bằng dấu phẩy)</label>
+                <input id="f-genre" class="input-editorial" required value="${esc(data.genre)}" placeholder="Ví dụ: Cổ đại, Ngược, Thanh mai trúc mã" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="f-age">Tuổi</label>
@@ -3085,6 +3150,8 @@
 
       const nowIso = new Date().toISOString();
       const nameVal = document.getElementById('f-name').value.trim();
+      const rawGenre = document.getElementById('f-genre').value;
+      const cleanGenre = parseGenres(rawGenre).join(', ');
       const initials = nameVal.split(/\s+/).map(w => w[0] || '').join('').slice(0, 3).toUpperCase() || 'NV';
       const portraitVal = document.getElementById('f-portrait-url').value.trim() || makeEditorialPortraitSVG(initials, '#EFE1C6', '#7B1E2B', 0);
       const isFeatured = document.getElementById('f-featured').checked;
@@ -3093,7 +3160,7 @@
       const payload = {
         id: editingId || ('char-' + Date.now()),
         name: nameVal,
-        genre: document.getElementById('f-genre').value.trim(),
+        genre: cleanGenre,
         age: document.getElementById('f-age').value.trim(),
         exploreLink: document.getElementById('f-explore-link').value.trim(),
         shortIntro: document.getElementById('f-intro').value.trim(),
@@ -3288,7 +3355,7 @@
               ${dossiers.map(d => `
                 <tr>
                   <td><strong class="font-display" style="font-size:16px;color:var(--red-deep);cursor:pointer;" onclick="openCharacterDetail('${esc(d.id)}')">${esc(d.name)}</strong></td>
-                  <td><span class="genre-pill">${esc(d.genre)}</span></td>
+                  <td>${renderGenrePills(d.genre)}</td>
                   <td>${esc(d.age || '—')}</td>
                   <td>
                     <button class="btn btn-sm ${d.featured ? 'btn-primary' : ''}" onclick="toggleFeatured('${esc(d.id)}')">
