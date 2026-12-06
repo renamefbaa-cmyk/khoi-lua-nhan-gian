@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -80,7 +79,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
@@ -92,10 +91,10 @@
 
     .preloader-frame {
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       background: var(--paper-ivory);
       border: 1.5px solid var(--red-deep);
-      padding: 36px 36px 30px;
+      padding: 34px 32px 28px;
       text-align: center;
       position: relative;
       box-shadow: 0 20px 50px rgba(75, 48, 42, 0.12);
@@ -116,34 +115,34 @@
       background: var(--signature-gradient);
     }
 
-    .preloader-medallion { width: 82px; height: 82px; margin: 0 auto 10px; }
+    .preloader-medallion { width: 76px; height: 76px; margin: 0 auto 10px; }
 
     .preloader-title {
       font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 34px);
+      font-size: clamp(22px, 3vw, 32px);
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--red-deep);
       line-height: 1.15;
     }
 
     .preloader-slogan {
       font-family: var(--font-script);
-      font-size: clamp(19px, 2.2vw, 23px);
+      font-size: clamp(18px, 2.2vw, 22px);
       color: var(--ink-brown);
-      margin: 4px 0 14px;
+      margin: 4px 0 12px;
     }
 
     .preloader-filigree {
-      width: min(260px, 78%);
+      width: min(240px, 78%);
       height: auto;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       opacity: 0.85;
     }
 
     .preloader-track {
       width: 100%;
-      height: 8px;
+      height: 7px;
       background: rgba(75, 48, 42, 0.1);
       border: 1px solid var(--border-hairline);
       overflow: hidden;
@@ -160,18 +159,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 10px;
+      margin-top: 9px;
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--ink-gray);
       text-transform: uppercase;
     }
 
     .preloader-percent {
       color: var(--red-deep);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
     }
 
@@ -202,14 +201,14 @@
     .page-shell {
       max-width: var(--container-max);
       margin: 0 auto;
-      padding: 0 clamp(14px, 3vw, 36px) 60px;
+      padding: 0 clamp(12px, 3vw, 36px) 54px;
     }
 
     /* ==========================================================
-       MASTHEAD
+       MASTHEAD & COLLAPSIBLE MOBILE ELEMENT MENU
     ========================================================== */
     .masthead {
-      padding-top: 16px;
+      padding-top: 14px;
       margin-bottom: 24px;
       background: var(--paper-cream);
       position: relative;
@@ -220,8 +219,8 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 7px 0;
+      gap: 6px 12px;
+      padding: 6px 0;
       border-top: 2px solid var(--ink-brown);
       border-bottom: 1px solid var(--border-hairline);
       font-family: var(--font-display);
@@ -235,7 +234,7 @@
     .masthead-meta-right {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .masthead-meta-bar span strong { color: var(--red-deep); }
@@ -248,7 +247,7 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-gray);
-      opacity: 0.52;
+      opacity: 0.55;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -272,27 +271,27 @@
 
     .masthead-center {
       text-align: center;
-      padding: 24px clamp(72px, 10vw, 130px) 20px;
+      padding: 22px clamp(72px, 10vw, 130px) 18px;
       position: relative;
     }
 
     .masthead-lantern {
       position: absolute;
       top: 0;
-      height: clamp(96px, 10vw, 142px);
+      height: clamp(92px, 10vw, 138px);
       width: auto;
       opacity: 0.92;
     }
-    .masthead-lantern-left { left: 18px; }
-    .masthead-lantern-right { right: 18px; }
+    .masthead-lantern-left { left: 16px; }
+    .masthead-lantern-right { right: 16px; }
 
     .masthead-ornament {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-family: var(--font-display);
       font-size: 11.5px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       color: var(--red-deep);
       margin-bottom: 4px;
       text-transform: uppercase;
@@ -301,14 +300,14 @@
     .masthead-ornament::before,
     .masthead-ornament::after {
       content: "";
-      width: 40px;
+      width: 36px;
       height: 1px;
       background: var(--signature-gradient);
     }
 
     .site-logo {
       font-family: var(--font-display);
-      font-size: clamp(30px, 4.2vw, 52px);
+      font-size: clamp(22px, 4.2vw, 50px);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: 0.08em;
@@ -323,10 +322,10 @@
 
     .site-slogan {
       font-family: var(--font-script);
-      font-size: clamp(18px, 2.2vw, 24px);
-      line-height: 1.45;
+      font-size: clamp(16px, 2.2vw, 24px);
+      line-height: 1.4;
       color: var(--red-deep);
-      margin-top: 6px;
+      margin-top: 4px;
       font-weight: 400;
     }
 
@@ -344,15 +343,77 @@
       margin: 0;
     }
 
+    /* Navigation Bar (Desktop horizontal, Mobile element-triggered dropdown) */
     .main-nav {
+      border-bottom: 2px solid var(--ink-brown);
+      background: var(--paper-ivory);
+      position: relative;
+      z-index: 40;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      width: 100%;
+      background: var(--paper-ivory);
+      border: none;
+      padding: 9px 12px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-display);
+      color: var(--ink-brown);
+    }
+
+    .mobile-menu-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .mobile-menu-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-menu-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-gray);
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-caret {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+    .main-nav.menu-open .mobile-menu-caret {
+      transform: rotate(180deg);
+    }
+
+    .nav-links-drawer {
       display: flex;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px 28px;
       padding: 11px 0;
-      border-bottom: 2px solid var(--ink-brown);
-      background: var(--paper-ivory);
+    }
+
+    .nav-drawer-filigree {
+      display: none;
     }
 
     .nav-btn {
@@ -418,9 +479,9 @@
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 10px;
-      margin-bottom: 18px;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border-strong);
       position: relative;
     }
@@ -429,7 +490,7 @@
       content: "";
       position: absolute;
       left: 0; bottom: -2px;
-      width: 110px;
+      width: 100px;
       height: 3px;
       background: var(--signature-gradient);
     }
@@ -442,7 +503,7 @@
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(21px, 2.2vw, 28px);
+      font-size: clamp(19px, 2.2vw, 28px);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -452,7 +513,7 @@
 
     .page-title {
       font-family: var(--font-display);
-      font-size: clamp(26px, 3vw, 40px);
+      font-size: clamp(22px, 3vw, 40px);
       font-weight: 700;
       line-height: 1.12;
       color: var(--ink-brown);
@@ -468,11 +529,11 @@
     .genre-pill {
       display: inline-block;
       font-family: var(--font-display);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border: 1px solid var(--border-strong);
       color: var(--red-deep);
       background: var(--paper-ivory);
@@ -486,7 +547,7 @@
     }
 
     .filigree-separator img {
-      width: min(500px, 86%);
+      width: min(480px, 84%);
       height: auto;
       opacity: 0.86;
     }
@@ -510,9 +571,9 @@
     .drop-cap::first-letter {
       float: left;
       font-family: var(--font-display);
-      font-size: 52px;
+      font-size: 50px;
       line-height: 0.84;
-      padding: 4px 9px 0 0;
+      padding: 4px 8px 0 0;
       color: var(--red-deep);
       font-weight: 700;
     }
@@ -521,13 +582,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       font-family: var(--font-display);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border: 1px solid var(--red-deep);
       cursor: pointer;
       transition: all 0.22s ease;
@@ -557,28 +618,28 @@
     }
     .btn-danger:hover { background: var(--red-bright); color: var(--paper-ivory); }
 
-    .btn-sm { padding: 7px 14px; font-size: 11.5px; }
-    .btn-lg { padding: 13px 26px; font-size: 14px; }
+    .btn-sm { padding: 6px 12px; font-size: 11px; }
+    .btn-lg { padding: 11px 22px; font-size: 13.5px; }
 
     /* ==========================================================
-       HOME ZONE 1 (PRIMARY): PROMINENT LIBRARY GATEWAY + RANDOM DRAWER
+       HOME ZONE 1: PROMINENT LIBRARY GATEWAY + RANDOM DRAWER
     ========================================================== */
     .home-gateway-grid {
       display: grid;
       grid-template-columns: 1.38fr 0.92fr;
-      gap: 24px;
+      gap: 22px;
       align-items: stretch;
     }
 
     .library-gateway-hero {
       background: linear-gradient(125deg, #FFFDF7 0%, #FFF9ED 55%, rgba(243, 217, 149, 0.34) 100%);
       border: 1.5px solid var(--red-deep);
-      box-shadow: 0 14px 36px rgba(123, 30, 43, 0.09);
-      padding: clamp(22px, 2.8vw, 34px);
+      box-shadow: 0 12px 32px rgba(123, 30, 43, 0.08);
+      padding: clamp(18px, 2.6vw, 32px);
       position: relative;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 24px;
+      gap: 20px;
       align-items: center;
     }
 
@@ -592,43 +653,49 @@
 
     .gateway-title {
       font-family: var(--font-display);
-      font-size: clamp(25px, 2.8vw, 36px);
+      font-size: clamp(20px, 2.6vw, 34px);
       font-weight: 700;
       line-height: 1.12;
       color: var(--red-deep);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .gateway-desc {
       font-family: var(--font-body);
-      font-size: 16.5px;
-      line-height: 1.58;
+      font-size: 16px;
+      line-height: 1.55;
       color: var(--ink-brown);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       max-width: 52ch;
     }
 
     .gateway-search-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: stretch;
     }
 
     .gateway-search-input {
-      flex: 1 1 200px;
-      padding: 11px 14px;
+      flex: 1 1 180px;
+      padding: 10px 12px;
       font-family: var(--font-body);
-      font-size: 15.5px;
+      font-size: 15px;
       border: 1px solid var(--border-strong);
       background: var(--paper-ivory);
       color: var(--ink-brown);
     }
     .gateway-search-input:focus { outline: none; border-color: var(--red-deep); }
 
+    .gateway-actions-pair {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
     .gateway-illu {
-      width: clamp(92px, 9.5vw, 130px);
+      width: clamp(88px, 9.5vw, 126px);
       height: auto;
       opacity: 0.94;
     }
@@ -656,29 +723,29 @@
     .random-sealed-box {
       background: var(--paper-ivory);
       border: 1px dashed var(--border-strong);
-      padding: 14px 16px;
-      margin: 10px 0 14px;
+      padding: 12px 14px;
+      margin: 10px 0 12px;
       display: flex;
       align-items: center;
-      gap: 16px;
-      min-height: 116px;
+      gap: 14px;
+      min-height: 98px;
     }
 
     .random-sealed-plaques {
-      height: 82px;
+      height: 76px;
       width: auto;
       flex-shrink: 0;
     }
 
     .random-card-preview {
       display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 14px;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
       align-items: center;
       background: var(--paper-ivory);
       border: 1px solid var(--border-hairline);
-      padding: 12px 38px 12px 12px;
-      margin: 10px 0 14px;
+      padding: 10px 34px 10px 10px;
+      margin: 10px 0 12px;
       position: relative;
       animation: fadeEditorial 0.3s ease;
     }
@@ -689,8 +756,12 @@
     .home-editorial-grid {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: 24px;
+      gap: 22px;
       align-items: stretch;
+    }
+
+    .home-editorial-grid.is-single-dossier {
+      grid-template-columns: 1fr;
     }
 
     .compact-spotlight-bar {
@@ -714,25 +785,25 @@
 
     .spotlight-stamp {
       position: absolute;
-      top: 14px;
-      right: 16px;
-      width: 42px;
+      top: 12px;
+      right: 14px;
+      width: 40px;
       height: auto;
       opacity: 0.9;
     }
 
     .spotlight-horizontal-row {
       display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 18px;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
       align-items: center;
-      margin: 10px 0 14px;
-      padding-right: 40px;
+      margin: 8px 0 12px;
+      padding-right: 36px;
     }
 
     .spotlight-name {
       font-family: var(--font-display);
-      font-size: clamp(22px, 2.1vw, 28px);
+      font-size: clamp(20px, 2.1vw, 28px);
       font-weight: 700;
       line-height: 1.15;
       color: var(--red-deep);
@@ -752,15 +823,15 @@
 
     .lead-spread-layout {
       display: grid;
-      grid-template-columns: 132px 1fr;
-      gap: 20px;
+      grid-template-columns: 126px 1fr;
+      gap: 18px;
       align-items: start;
-      margin: 8px 0 14px;
+      margin: 8px 0 12px;
     }
 
     .lead-bio-clamp {
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.62;
       color: var(--ink-brown);
       margin: 0;
       display: -webkit-box;
@@ -769,9 +840,8 @@
       overflow: hidden;
     }
 
-    /* Recent ledger row (when 3+ characters) */
     .recent-ledger-strip {
-      margin-top: 24px;
+      margin-top: 22px;
       background: var(--paper-ivory);
       border: 1px solid var(--border-hairline);
       padding: var(--space-panel);
@@ -779,16 +849,16 @@
 
     .recent-ledger-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
     }
 
     .ledger-mini-card {
       display: grid;
-      grid-template-columns: 60px 1fr;
+      grid-template-columns: 56px 1fr;
       gap: 12px;
       align-items: center;
-      padding: 10px;
+      padding: 9px;
       border: 1px solid var(--border-hairline);
       background: var(--paper-cream);
       cursor: pointer;
@@ -800,12 +870,12 @@
     }
 
     /* ==========================================================
-       HOME ZONE 3: COMPACT REVIEW DIGEST (NEVER BLOATED ON MOBILE)
+       HOME ZONE 3: COMPACT REVIEW DIGEST
     ========================================================== */
     .review-adaptive-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
     }
 
     .review-card-editorial {
@@ -828,26 +898,26 @@
     .review-card-editorial.is-single {
       display: grid;
       grid-template-columns: 1.65fr 0.65fr;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
       background: linear-gradient(120deg, var(--paper-ivory) 65%, rgba(243, 217, 149, 0.2) 100%);
     }
 
     .review-col-title {
       font-family: var(--font-display);
-      font-size: clamp(21px, 2vw, 26px);
+      font-size: clamp(19px, 2vw, 25px);
       font-weight: 700;
       color: var(--red-deep);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       line-height: 1.2;
     }
 
     .review-col-excerpt {
       font-family: var(--font-body);
-      font-size: 16.5px;
-      line-height: 1.68;
+      font-size: 16px;
+      line-height: 1.62;
       color: var(--ink-brown);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       max-width: 68ch;
       display: -webkit-box;
       -webkit-line-clamp: 4;
@@ -870,10 +940,10 @@
       background: var(--paper-ivory);
       border-top: 2px solid var(--red-deep);
       border-bottom: 2px solid var(--red-deep);
-      padding: 26px clamp(20px, 4vw, 56px);
+      padding: 22px clamp(16px, 4vw, 52px);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
       position: relative;
       align-items: center;
     }
@@ -882,11 +952,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
     .quote-column {
-      padding-right: 20px;
+      padding-right: 18px;
       border-right: 1px solid var(--border-hairline);
     }
     .quote-column:last-of-type { border-right: none; padding-right: 0; }
@@ -894,16 +964,23 @@
     .quote-italic {
       font-family: var(--font-body);
       font-style: italic;
-      font-size: 17px;
-      line-height: 1.65;
+      font-size: 16.5px;
+      line-height: 1.6;
       color: var(--ink-brown);
       margin-bottom: 8px;
       max-width: 64ch;
     }
 
+    .quote-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .quote-source {
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.1em;
       color: var(--red-deep);
@@ -916,23 +993,23 @@
     .filter-toolbar {
       background: var(--paper-ivory);
       border: 1px solid var(--border-strong);
-      padding: 18px 20px;
-      margin-bottom: 20px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
     }
 
     .filter-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
 
     .field-label {
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink-brown);
     }
@@ -941,9 +1018,9 @@
     .select-editorial,
     .textarea-editorial {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       font-family: var(--font-body);
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--ink-brown);
       background: var(--paper-cream);
       border: 1px solid var(--border-hairline);
@@ -963,16 +1040,16 @@
     .archive-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .archive-strip-card {
       background: var(--paper-ivory);
       border: 1.5px solid var(--ink-brown);
       display: grid;
-      grid-template-columns: 102px 1fr 96px;
+      grid-template-columns: 96px 1fr 90px;
       align-items: stretch;
-      min-height: 116px;
+      min-height: 110px;
       cursor: pointer;
       position: relative;
       transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -985,15 +1062,15 @@
     }
 
     .archive-strip-thumb {
-      padding: 10px 0 10px 14px;
+      padding: 9px 0 9px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .archive-strip-thumb-box {
-      width: 76px;
-      height: 96px;
+      width: 72px;
+      height: 92px;
       border: 1.5px solid var(--red-bright);
       padding: 2px;
       background: var(--paper-cream);
@@ -1007,7 +1084,7 @@
     }
 
     .archive-strip-body {
-      padding: 14px 22px;
+      padding: 12px 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1018,13 +1095,13 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px 10px;
+      gap: 5px 10px;
       margin-bottom: 4px;
     }
 
     .archive-strip-name {
       font-family: var(--font-display);
-      font-size: clamp(20px, 2.2vw, 27px);
+      font-size: clamp(18px, 2.2vw, 26px);
       font-weight: 700;
       line-height: 1.15;
       color: var(--ink-brown);
@@ -1032,10 +1109,10 @@
 
     .archive-strip-intro {
       font-family: var(--font-body);
-      font-size: 15.5px;
-      line-height: 1.5;
+      font-size: 15px;
+      line-height: 1.48;
       color: var(--ink-gray);
-      margin: 4px 0 0 0;
+      margin: 2px 0 0 0;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1050,12 +1127,12 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 10px 8px;
+      padding: 8px 6px;
       font-family: var(--font-display);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      line-height: 1.35;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
       text-transform: uppercase;
       position: relative;
       transition: background 0.2s ease;
@@ -1081,20 +1158,20 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-      padding-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .dossier-hero {
       background: var(--paper-ivory);
       border: 1px solid var(--border-strong);
-      padding: clamp(20px, 3vw, 38px);
-      margin-bottom: 28px;
+      padding: clamp(18px, 3vw, 36px);
+      margin-bottom: 24px;
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: clamp(22px, 3vw, 40px);
+      grid-template-columns: 240px 1fr;
+      gap: clamp(20px, 3vw, 38px);
       align-items: start;
       position: relative;
       box-shadow: var(--shadow-editorial);
@@ -1111,8 +1188,8 @@
     .detail-curtain-deco {
       position: absolute;
       top: 5px;
-      right: 18px;
-      height: clamp(100px, 11vw, 144px);
+      right: 16px;
+      height: clamp(96px, 11vw, 140px);
       width: auto;
       opacity: 0.88;
     }
@@ -1120,27 +1197,27 @@
     .dossier-portrait-caption {
       font-family: var(--font-body);
       font-style: italic;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink-gray);
       text-align: center;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .dossier-facts-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px 18px;
-      padding: 14px 0;
-      margin: 14px 0;
+      gap: 10px 16px;
+      padding: 12px 0;
+      margin: 12px 0;
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .fact-row-label {
       font-family: var(--font-display);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       color: var(--ink-gray);
       text-transform: uppercase;
       display: block;
@@ -1148,14 +1225,14 @@
 
     .fact-row-val {
       font-family: var(--font-body);
-      font-size: 16.5px;
+      font-size: 15.5px;
       color: var(--ink-brown);
     }
 
     .detail-two-col {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: 28px;
+      gap: 24px;
       align-items: start;
     }
 
@@ -1163,7 +1240,7 @@
     .review-long-card {
       background: var(--paper-ivory);
       border: 1px solid var(--border-hairline);
-      padding: clamp(20px, 3vw, 38px);
+      padding: clamp(18px, 3vw, 36px);
       position: relative;
     }
 
@@ -1179,30 +1256,30 @@
 
     .essay-heading {
       font-family: var(--font-display);
-      font-size: clamp(21px, 2.2vw, 26px);
+      font-size: clamp(19px, 2.2vw, 25px);
       font-weight: 700;
       color: var(--red-deep);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       text-transform: uppercase;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .essay-heading-num {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--ink-gray);
       border: 1px solid var(--border-hairline);
-      padding: 2px 8px;
+      padding: 2px 7px;
       letter-spacing: 0.08em;
     }
 
     .essay-body {
       font-family: var(--font-body);
-      font-size: 17.5px;
-      line-height: 1.84;
+      font-size: 17px;
+      line-height: 1.82;
       color: var(--ink-brown);
       white-space: pre-line;
       max-width: 68ch;
@@ -1210,13 +1287,13 @@
 
     .pull-quote-box {
       margin: 0;
-      padding: 18px 24px;
+      padding: 15px 20px;
       border-left: 4px solid var(--red-deep);
       background: var(--signature-gradient-pale);
       font-family: var(--font-body);
       font-style: italic;
-      font-size: 18.5px;
-      line-height: 1.62;
+      font-size: 17.5px;
+      line-height: 1.6;
       color: var(--ink-brown);
     }
 
@@ -1226,7 +1303,7 @@
     .editor-layout {
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
-      gap: 28px;
+      gap: 24px;
       align-items: start;
     }
 
@@ -1241,18 +1318,18 @@
     .editor-form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .full-span { grid-column: 1 / -1; }
 
     .image-preview-box {
       width: 100%;
-      max-width: 240px;
-      margin: 0 auto 16px;
+      max-width: 220px;
+      margin: 0 auto 14px;
       border: 1px solid var(--border-strong);
-      padding: 6px;
+      padding: 5px;
       background: var(--paper-cream);
     }
 
@@ -1268,19 +1345,19 @@
     .manage-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin-bottom: 28px;
+      gap: 24px;
+      margin-bottom: 24px;
     }
 
     .table-editorial {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .table-editorial th,
     .table-editorial td {
-      padding: 12px 10px;
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border-hairline);
       text-align: left;
       vertical-align: middle;
@@ -1288,8 +1365,8 @@
 
     .table-editorial th {
       font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.1em;
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--red-deep);
       border-bottom: 1.5px solid var(--ink-brown);
@@ -1301,7 +1378,7 @@
       gap: 6px;
       font-family: var(--font-display);
       font-size: 11px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       padding: 4px 10px;
       border: 1px solid var(--border-strong);
       background: var(--paper-cream);
@@ -1317,7 +1394,7 @@
       align-items: center;
       justify-content: center;
       z-index: 1000;
-      padding: 20px;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
 
@@ -1326,7 +1403,7 @@
       border: 2px solid var(--red-deep);
       max-width: 440px;
       width: 100%;
-      padding: 28px 30px;
+      padding: 24px 26px;
       box-shadow: 0 20px 50px rgba(75, 48, 42, 0.28);
       position: relative;
     }
@@ -1341,15 +1418,18 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 20px;
+      right: 16px;
+      left: 16px;
+      max-width: 420px;
+      margin-left: auto;
       background: var(--ink-brown);
       color: var(--paper-ivory);
       border-left: 4px solid var(--gold-pastel);
-      padding: 12px 20px;
+      padding: 10px 16px;
       font-family: var(--font-display);
-      font-size: 13px;
-      letter-spacing: 0.08em;
+      font-size: 12.5px;
+      letter-spacing: 0.07em;
       z-index: 2000;
       opacity: 0;
       transform: translateY(12px);
@@ -1360,15 +1440,15 @@
 
     /* FOOTER */
     .site-footer {
-      margin-top: 48px;
-      padding-top: 22px;
+      margin-top: 38px;
+      padding-top: 18px;
       border-top: 2px solid var(--ink-brown);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13.5px;
+      gap: 12px;
+      font-size: 13px;
       color: var(--ink-gray);
     }
 
@@ -1376,17 +1456,17 @@
     .footer-sign-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .footer-sign {
       font-family: var(--font-script);
-      font-size: 24px;
+      font-size: 22px;
       color: var(--red-deep);
     }
 
     /* ==========================================================
-       RESPONSIVE (KEEP CARDS COMPACT & CLEAN ON MOBILE!)
+       RESPONSIVE MOBILE POLISH (COMPACT, SLEEK & COLLAPSIBLE MENU)
     ========================================================== */
     @media (max-width: 1020px) {
       .home-gateway-grid,
@@ -1401,14 +1481,14 @@
 
       .literary-quote-band.single-quote {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
       }
 
       .quote-column {
         border-right: none;
         padding-right: 0;
         border-bottom: 1px solid var(--border-hairline);
-        padding-bottom: 16px;
+        padding-bottom: 12px;
       }
       .quote-column:last-of-type { border-bottom: none; padding-bottom: 0; }
 
@@ -1418,34 +1498,122 @@
     }
 
     @media (max-width: 680px) {
-      .masthead-center { padding: 18px 8px 14px; }
-      .masthead-lantern { display: none; }
-      .masthead-meta-bar { font-size: 10.5px; }
+      :root {
+        --space-section: 16px;
+        --space-panel: 13px 14px;
+      }
 
-      /* Library Gateway Hero stays crisp & punchy on mobile */
+      body { font-size: 14.5px; line-height: 1.55; }
+      .page-shell { padding: 0 12px 34px; }
+
+      /* Compact Masthead fitting cleanly on 1 line */
+      .masthead { padding-top: 8px; margin-bottom: 14px; }
+      .masthead-meta-bar { font-size: 9.5px; letter-spacing: 0.06em; padding: 5px 0; }
+      .masthead-meta-issue { display: none; }
+      .masthead-center { padding: 12px 4px 10px; }
+      .masthead-lantern { display: none; }
+      .masthead-ornament { font-size: 9.5px; letter-spacing: 0.12em; gap: 6px; margin-bottom: 2px; }
+      .masthead-ornament::before, .masthead-ornament::after { width: 18px; }
+      .site-logo { font-size: clamp(20px, 6.2vw, 26px); letter-spacing: 0.05em; white-space: nowrap; }
+      .site-slogan { font-size: 16px; margin-top: 2px; }
+
+      /* Collapsible Element-Driven Dropdown Menu on Mobile */
+      .mobile-menu-toggle { display: flex; }
+
+      .nav-links-drawer {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 4px 12px 10px;
+        border-top: 1px solid var(--border-hairline);
+        background: var(--paper-cream);
+      }
+
+      .main-nav.menu-open .nav-links-drawer {
+        display: flex;
+        animation: fadeEditorial 0.2s ease;
+      }
+
+      .nav-btn {
+        text-align: left;
+        padding: 9px 6px;
+        font-size: 13px;
+        border-bottom: 1px dashed var(--border-hairline);
+      }
+      .nav-btn:last-of-type { border-bottom: none; }
+      .nav-btn::after { display: none; }
+      .nav-btn.active {
+        color: var(--red-deep);
+        background: rgba(243, 217, 149, 0.28);
+        padding-left: 10px;
+      }
+
+      .nav-drawer-filigree {
+        display: block;
+        width: 170px;
+        height: auto;
+        margin: 8px auto 2px;
+        opacity: 0.78;
+      }
+
+      /* Compact Home Gateway & Cards */
+      .home-gateway-grid,
+      .home-editorial-grid { gap: 14px; }
+
       .library-gateway-hero {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 10px;
+        padding: 14px;
       }
       .gateway-illu { display: none; }
-      .gateway-desc { font-size: 15px; margin-bottom: 12px; }
+      .gateway-title { font-size: 19px; margin-bottom: 4px; }
+      .gateway-desc { font-size: 13.5px; line-height: 1.45; margin-bottom: 10px; }
+      .gateway-search-row { gap: 6px; }
+      .gateway-search-input { padding: 8px 10px; font-size: 14px; flex: 1 1 100%; }
+      .gateway-actions-pair { width: 100%; }
+      .gateway-actions-pair .btn { flex: 1; padding: 8px 10px; font-size: 11.5px; }
 
-      /* IMPORTANT: Keep Spotlight & Lead Spread compact horizontal rows on mobile (NO giant full-width portrait!) */
-      .spotlight-horizontal-row {
-        grid-template-columns: 74px 1fr;
-        gap: 14px;
+      .btn { padding: 7px 12px; font-size: 11px; letter-spacing: 0.07em; }
+      .btn-lg { padding: 9px 14px; font-size: 12px; }
+      .kicker { font-size: 10px; margin-bottom: 5px; }
+      .genre-pill { font-size: 9.5px; padding: 2px 6px; letter-spacing: 0.05em; }
+      .meta-text { font-size: 12px; }
+
+      .random-sealed-box { gap: 10px; min-height: 76px; padding: 10px; margin: 8px 0 10px; }
+      .random-sealed-plaques { height: 54px; }
+      .random-card-preview { grid-template-columns: 58px 1fr; gap: 10px; padding: 8px 30px 8px 8px; }
+
+      .spotlight-horizontal-row,
+      .lead-spread-layout {
+        grid-template-columns: 62px 1fr;
+        gap: 12px;
+        margin: 6px 0 10px;
         padding-right: 0;
       }
 
-      .lead-spread-layout {
-        grid-template-columns: 82px 1fr;
-        gap: 14px;
-      }
+      .spotlight-name { font-size: 19px; margin: 3px 0; }
+      .spotlight-stamp { width: 28px; top: 10px; right: 10px; }
+      .lead-bio-clamp { -webkit-line-clamp: 3; font-size: 13.5px; line-height: 1.48; }
 
-      .spotlight-stamp { width: 32px; top: 10px; right: 12px; }
-      .drop-cap::first-letter { font-size: 40px; padding: 3px 7px 0 0; }
-      .lead-bio-clamp { -webkit-line-clamp: 3; font-size: 15px; }
-      .review-col-excerpt { -webkit-line-clamp: 4; font-size: 15.5px; }
+      .section-header { margin-bottom: 12px; padding-bottom: 6px; }
+      .section-title { font-size: 17px; }
+      .page-title { font-size: 21px; }
+      .review-col-title { font-size: 18px; margin-bottom: 4px; }
+      .review-col-excerpt { -webkit-line-clamp: 3; font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+
+      .filigree-separator { margin: 14px 0; }
+      .filigree-separator img { width: min(220px, 72%); }
+
+      /* Compact Quote Band (no giant dangling illustration) */
+      .literary-quote-band { padding: 14px; gap: 12px; }
+      .quote-italic { font-size: 14.5px; line-height: 1.5; margin-bottom: 6px; }
+      .quote-single-moon { width: 48px !important; }
+
+      .site-footer { margin-top: 24px; padding-top: 12px; font-size: 12px; gap: 8px; }
+      .footer-brand-wrap img { width: 34px !important; }
+      .footer-sign-wrap img { width: 72px !important; }
+      .footer-sign { font-size: 19px; }
 
       .filter-grid,
       .editor-form-grid,
@@ -1453,30 +1621,20 @@
         grid-template-columns: 1fr;
       }
 
-      .dossier-hero {
-        grid-template-columns: 1fr;
-      }
-      .dossier-hero > div:first-child .portrait-frame {
-        max-width: 210px;
-        margin: 0 auto;
-      }
+      .dossier-hero { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+      .dossier-hero > div:first-child .portrait-frame { max-width: 170px; margin: 0 auto; }
+      .essay-body { font-size: 15px; line-height: 1.68; }
+      .drop-cap::first-letter { font-size: 38px; padding: 3px 6px 0 0; }
 
-      .random-sealed-box { gap: 12px; min-height: 94px; padding: 12px; }
-      .random-sealed-plaques { height: 64px; }
+      .archive-strip-card { grid-template-columns: 70px 1fr 64px; min-height: 88px; }
+      .archive-strip-thumb { padding: 6px 0 6px 6px; }
+      .archive-strip-thumb-box { width: 56px; height: 72px; }
+      .archive-strip-body { padding: 8px 10px; }
+      .archive-strip-name { font-size: 17px; }
+      .archive-strip-intro { font-size: 13.5px; -webkit-line-clamp: 1; }
+      .archive-strip-action { font-size: 11px; padding: 4px; }
 
-      .archive-strip-card {
-        grid-template-columns: 76px 1fr 70px;
-        min-height: 98px;
-      }
-      .archive-strip-thumb { padding: 8px 0 8px 8px; }
-      .archive-strip-thumb-box { width: 60px; height: 78px; }
-      .archive-strip-body { padding: 10px 12px; }
-      .archive-strip-intro { font-size: 14.5px; -webkit-line-clamp: 1; }
-      .archive-strip-action { font-size: 12px; padding: 6px 4px; }
-
-      .main-nav { gap: 4px 14px; }
-      .nav-btn { font-size: 13px; }
-      .preloader-frame { padding: 26px 18px; }
+      .preloader-frame { padding: 24px 16px; }
     }
   </style>
 </head>
@@ -1503,10 +1661,10 @@
     <!-- MASTHEAD HEADER -->
     <header class="masthead">
       <div class="masthead-meta-bar">
-        <span>ẤN PHẨM VĂN CHƯƠNG &bull; <strong>SỐ ĐẶC BIỆT</strong></span>
+        <span class="masthead-meta-issue">ẤN PHẨM VĂN CHƯƠNG &bull; <strong>SỐ ĐẶC BIỆT</strong></span>
         <span id="masthead-date"></span>
         <span class="masthead-meta-right">
-          <span>KHO LƯU TRỮ: <strong id="masthead-count">0 HỒ SƠ</strong></span>
+          <span>KHO: <strong id="masthead-count">0 HỒ SƠ</strong></span>
           <button
             id="auth-key-btn"
             class="secret-key-btn"
@@ -1528,9 +1686,9 @@
         <img class="deco masthead-lantern masthead-lantern-right" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e10.png" alt="" onerror="this.style.display='none'" />
 
         <div class="masthead-ornament">
-          <img class="deco" style="width:20px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e18.png" alt="" onerror="this.style.display='none'" />
+          <img class="deco" style="width:18px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e18.png" alt="" onerror="this.style.display='none'" />
           <span>Chuyên San Phê Bình &amp; Chân Dung</span>
-          <img class="deco" style="width:20px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e18.png" alt="" onerror="this.style.display='none'" />
+          <img class="deco" style="width:18px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e18.png" alt="" onerror="this.style.display='none'" />
         </div>
         <div>
           <h1 class="site-logo" onclick="navigateTo('home')">KHÓI LỬA NHÂN GIAN</h1>
@@ -1540,11 +1698,34 @@
 
       <hr class="gradient-rule" />
 
-      <nav class="main-nav" aria-label="Điều hướng chính">
-        <button class="nav-btn active" data-view="home" onclick="navigateTo('home')">Trang Nhất</button>
-        <button class="nav-btn" data-view="library" onclick="navigateTo('library')">Thư Viện Nhân Vật</button>
-        <button class="nav-btn admin-only-nav" data-view="editor" onclick="openNewEditor()">Biên Tập Hồ Sơ</button>
-        <button class="nav-btn admin-only-nav" data-view="manage" onclick="navigateTo('manage')">Kho Lưu Trữ &amp; Ảnh URL</button>
+      <!-- NAV: HORIZONTAL ON DESKTOP, COLLAPSIBLE ELEMENT-TRIGGERED MENU ON MOBILE -->
+      <nav id="main-nav" class="main-nav" aria-label="Điều hướng chính">
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-links-drawer"
+          onclick="toggleMobileMenu()"
+        >
+          <span class="mobile-menu-left">
+            <img class="deco" style="width:24px;height:24px;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e08.png" alt="" onerror="this.style.display='none'" />
+            <span id="mobile-active-label" class="mobile-menu-label">Trang Nhất</span>
+          </span>
+          <span class="mobile-menu-right">
+            <img class="deco" style="width:18px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e17.png" alt="" onerror="this.style.display='none'" />
+            <span>Mục Lục</span>
+            <span class="mobile-menu-caret">&#9662;</span>
+          </span>
+        </button>
+
+        <div id="nav-links-drawer" class="nav-links-drawer">
+          <button class="nav-btn active" data-view="home" data-label="Trang Nhất" onclick="navigateTo('home')">Trang Nhất</button>
+          <button class="nav-btn" data-view="library" data-label="Thư Viện Nhân Vật" onclick="navigateTo('library')">Thư Viện Nhân Vật</button>
+          <button class="nav-btn admin-only-nav" data-view="editor" data-label="Biên Tập Hồ Sơ" onclick="openNewEditor()">Biên Tập Hồ Sơ</button>
+          <button class="nav-btn admin-only-nav" data-view="manage" data-label="Kho Lưu Trữ &amp; Ảnh URL" onclick="navigateTo('manage')">Kho Lưu Trữ &amp; Ảnh URL</button>
+          <img class="deco nav-drawer-filigree" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e02.png" alt="" onerror="this.style.display='none'" />
+        </div>
       </nav>
     </header>
 
@@ -1558,14 +1739,14 @@
 
     <footer class="site-footer">
       <div class="footer-brand-wrap">
-        <img class="deco" style="width:48px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e14.png" alt="" onerror="this.style.display='none'" />
+        <img class="deco" style="width:46px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e14.png" alt="" onerror="this.style.display='none'" />
         <div>
           <strong class="font-display" style="color:var(--red-deep);letter-spacing:0.1em;">KHÓI LỬA NHÂN GIAN</strong>
           <span> &mdash; Văn khố lưu trữ chân dung &amp; phê bình nhân vật.</span>
         </div>
       </div>
       <div class="footer-sign-wrap">
-        <img class="deco" style="width:104px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e20.png" alt="" onerror="this.style.display='none'" />
+        <img class="deco" style="width:100px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e20.png" alt="" onerror="this.style.display='none'" />
         <div class="footer-sign">Bút ký thời gian</div>
       </div>
     </footer>
@@ -1575,8 +1756,8 @@
   <div id="editorial-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <span class="kicker">Xác nhận biên tập</span>
-      <h3 id="modal-title" style="font-size:24px;margin-bottom:10px;"></h3>
-      <p id="modal-message" style="font-size:16px;color:var(--ink-gray);margin-bottom:22px;"></p>
+      <h3 id="modal-title" style="font-size:22px;margin-bottom:10px;"></h3>
+      <p id="modal-message" style="font-size:15.5px;color:var(--ink-gray);margin-bottom:20px;"></p>
       <div style="display:flex;justify-content:flex-end;gap:10px;">
         <button class="btn" onclick="closeModal()">Hủy bỏ</button>
         <button id="modal-confirm-btn" class="btn btn-primary">Xác nhận</button>
@@ -1643,6 +1824,31 @@
         }, 280);
       }
     };
+
+    /* ==========================================================
+       MOBILE COLLAPSIBLE MENU CONTROLS
+    ========================================================== */
+    function toggleMobileMenu() {
+      const nav = document.getElementById('main-nav');
+      const btn = document.getElementById('mobile-menu-toggle');
+      if (!nav || !btn) return;
+      const isOpen = nav.classList.toggle('menu-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closeMobileMenu() {
+      const nav = document.getElementById('main-nav');
+      const btn = document.getElementById('mobile-menu-toggle');
+      if (nav) nav.classList.remove('menu-open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', (e) => {
+      const nav = document.getElementById('main-nav');
+      if (nav && nav.classList.contains('menu-open') && !nav.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
 
     /* ==========================================================
        OFFLINE-SAFE EDITORIAL PORTRAIT GENERATOR
@@ -2020,16 +2226,16 @@
       if (isAdmin()) {
         box.innerHTML = `
           <span class="kicker">Phiên Làm Việc Quản Trị</span>
-          <h3 style="font-size:24px;margin-bottom:8px;">Đã Mở Khóa Biên Tập</h3>
-          <p class="meta-text" style="margin-bottom:16px;">
+          <h3 style="font-size:22px;margin-bottom:8px;">Đã Mở Khóa Biên Tập</h3>
+          <p class="meta-text" style="margin-bottom:14px;">
             Tài khoản: <strong style="color:var(--red-deep);">${esc(authSession.user.email)}</strong><br/>
             Trạng thái kết nối: ${esc(dbSyncStatus)}
           </p>
-          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
             <button class="btn btn-primary" onclick="closeAuthModal();openNewEditor();">+ Biên Tập Hồ Sơ Mới</button>
             <button class="btn btn-gold" onclick="closeAuthModal();navigateTo('manage');">Kho Lưu Trữ &amp; Ảnh URL</button>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-hairline);padding-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-hairline);padding-top:12px;">
             <button class="btn btn-sm btn-danger" onclick="closeAuthModal();signOutSupabase();">Đăng xuất</button>
             <button class="btn btn-sm" onclick="closeAuthModal()">Đóng</button>
           </div>
@@ -2037,20 +2243,20 @@
       } else {
         box.innerHTML = `
           <span class="kicker">Xác Thực Chủ Văn Khố</span>
-          <h3 style="font-size:24px;margin-bottom:6px;">Đăng Nhập Biên Tập</h3>
-          <p class="meta-text" style="margin-bottom:18px;">
+          <h3 style="font-size:22px;margin-bottom:6px;">Đăng Nhập Biên Tập</h3>
+          <p class="meta-text" style="margin-bottom:16px;">
             Chỉ quản trị viên mới có quyền thêm, chỉnh sửa hoặc xóa hồ sơ nhân vật.
           </p>
           <form id="login-form" onsubmit="handleLoginSubmit(event)">
-            <div class="field-group" style="margin-bottom:14px;">
+            <div class="field-group" style="margin-bottom:12px;">
               <label class="field-label" for="auth-email">Gmail</label>
               <input id="auth-email" type="email" class="input-editorial" required autocomplete="email" placeholder="example@gmail.com" />
             </div>
-            <div class="field-group" style="margin-bottom:14px;">
+            <div class="field-group" style="margin-bottom:12px;">
               <label class="field-label" for="auth-password">Mật khẩu</label>
               <input id="auth-password" type="password" class="input-editorial" required autocomplete="current-password" placeholder="••••••••" />
             </div>
-            <div id="auth-error-msg" style="color:var(--red-bright);font-size:14px;margin-bottom:14px;display:none;"></div>
+            <div id="auth-error-msg" style="color:var(--red-bright);font-size:13.5px;margin-bottom:12px;display:none;"></div>
             <div style="display:flex;justify-content:flex-end;gap:10px;">
               <button type="button" class="btn" onclick="closeAuthModal()">Đóng</button>
               <button id="auth-submit-btn" type="submit" class="btn btn-primary">Đăng Nhập</button>
@@ -2108,6 +2314,7 @@
 
     function navigateTo(view, id = null) {
       if ((view === 'editor' || view === 'manage') && !isAdmin()) {
+        closeMobileMenu();
         showToast('Chỉ chủ trang mới có quyền truy cập khu vực biên tập.');
         openAuthModal();
         return;
@@ -2120,10 +2327,22 @@
       const target = document.getElementById('view-' + view);
       if (target) target.classList.add('active');
 
+      const labelMap = {
+        home: 'Trang Nhất',
+        library: 'Thư Viện Nhân Vật',
+        detail: 'Chi Tiết Hồ Sơ',
+        editor: 'Biên Tập Hồ Sơ',
+        manage: 'Kho Lưu Trữ & Ảnh URL'
+      };
+
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === view);
       });
 
+      const mobileLabel = document.getElementById('mobile-active-label');
+      if (mobileLabel) mobileLabel.textContent = labelMap[view] || 'Trang Nhất';
+
+      closeMobileMenu();
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2131,13 +2350,13 @@
     function openCharacterDetail(id) { navigateTo('detail', id); }
 
     function openNewEditor() {
-      if (!isAdmin()) { openAuthModal(); return; }
+      if (!isAdmin()) { closeMobileMenu(); openAuthModal(); return; }
       editingId = null;
       navigateTo('editor');
     }
 
     function openEditEditor(id) {
-      if (!isAdmin()) { openAuthModal(); return; }
+      if (!isAdmin()) { closeMobileMenu(); openAuthModal(); return; }
       editingId = id;
       navigateTo('editor');
     }
@@ -2182,10 +2401,10 @@
           <div class="random-sealed-box">
             <img class="deco random-sealed-plaques" src="${assetUrl(9)}" alt="" onerror="this.style.display='none'" />
             <div style="text-align:left;">
-              <div class="font-display" style="font-size:13.5px;font-weight:700;color:var(--red-deep);letter-spacing:0.08em;margin-bottom:3px;">
+              <div class="font-display" style="font-size:12.5px;font-weight:700;color:var(--red-deep);letter-spacing:0.08em;margin-bottom:2px;">
                 HỒ SƠ ĐANG NIÊM PHONG
               </div>
-              <p style="font-size:15px;font-style:italic;color:var(--ink-gray);margin:0;line-height:1.45;">
+              <p style="font-size:13.5px;font-style:italic;color:var(--ink-gray);margin:0;line-height:1.4;">
                 Nhấn nút bên dưới để bốc ngẫu nhiên một nhân vật từ văn khố.
               </p>
             </div>
@@ -2197,17 +2416,17 @@
       if (!picked) return '';
       return `
         <div class="random-card-preview" style="cursor:pointer;" onclick="openCharacterDetail('${esc(picked.id)}')">
-          <img class="deco" style="position:absolute;top:10px;right:10px;width:24px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
+          <img class="deco" style="position:absolute;top:8px;right:8px;width:22px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
           <div class="portrait-frame">
             <img src="${esc(picked.portraitUrl)}" alt="${esc(picked.name)}" />
           </div>
           <div style="min-width:0;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
               <span class="genre-pill">${esc(picked.genre)}</span>
               ${picked.age ? `<span class="meta-text">${esc(picked.age)}</span>` : ''}
             </div>
-            <h4 style="font-size:21px;color:var(--red-deep);margin-bottom:3px;line-height:1.15;">${esc(picked.name)}</h4>
-            <p style="font-size:14.5px;line-height:1.45;margin:0;color:var(--ink-gray);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+            <h4 style="font-size:18px;color:var(--red-deep);margin-bottom:2px;line-height:1.15;">${esc(picked.name)}</h4>
+            <p style="font-size:13.5px;line-height:1.4;margin:0;color:var(--ink-gray);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
               ${esc(picked.quote || picked.shortIntro)}
             </p>
           </div>
@@ -2226,16 +2445,16 @@
     }
 
     /* ==========================================================
-       VIEW 1: HOME (PROMINENT LIBRARY TOP + COMPACT MOBILE CARDS)
+       VIEW 1: HOME (COMPACT, PROMINENT LIBRARY GATEWAY, ZERO DUPLICATES)
     ========================================================== */
     function renderHome() {
       const container = document.getElementById('view-home');
       if (dossiers.length === 0) {
         container.innerHTML = `
-          <div class="editor-card" style="text-align:center;padding:48px 24px;">
+          <div class="editor-card" style="text-align:center;padding:42px 20px;">
             <span class="kicker">Văn Khố Chưa Có Hồ Sơ</span>
-            <h2 class="section-title" style="margin-bottom:12px;">Chưa có nhân vật nào được đăng tải</h2>
-            <p style="max-width:520px;margin:0 auto 24px;color:var(--ink-gray);">
+            <h2 class="section-title" style="margin-bottom:10px;">Chưa có nhân vật nào được đăng tải</h2>
+            <p style="max-width:520px;margin:0 auto 20px;color:var(--ink-gray);">
               ${isAdmin() ? 'Hãy khởi tạo hồ sơ nhân vật đầu tiên để bắt đầu văn khố.' : 'Kho tư liệu hiện đang được biên tập viên cập nhật.'}
             </p>
             ${isAdmin() ? '<button class="btn btn-primary" onclick="openNewEditor()">+ Tạo Hồ Sơ Đầu Tiên</button>' : ''}
@@ -2246,29 +2465,31 @@
       const sortedByDate = [...dossiers].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       const featured = dossiers.find(d => d.featured) || sortedByDate[0];
       const others = sortedByDate.filter(d => d.id !== featured.id);
-      const leadSpread = others[0] || featured;
-      const ledgerList = others.filter(d => d.id !== leadSpread.id).slice(0, 4);
+      const leadSpread = others[0] || null;
+      const ledgerList = leadSpread ? others.filter(d => d.id !== leadSpread.id).slice(0, 4) : [];
       const reviewItems = sortedByDate.filter(d => d.review && d.review.trim()).slice(0, 3);
       const quoteItems = dossiers.filter(d => d.quote && d.quote.trim()).slice(0, 3);
 
       container.innerHTML = `
-        <!-- ZONE 1 (PRIMARY TOP): PROMINENT LIBRARY GATEWAY + RANDOM FATE -->
+        <!-- ZONE 1: PROMINENT LIBRARY GATEWAY + RANDOM FATE -->
         <section class="home-gateway-grid">
           <div class="library-gateway-hero">
             <div>
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-                <img class="deco" style="width:24px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <img class="deco" style="width:20px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
                 <span class="kicker" style="margin-bottom:0;">Kho Lưu Trữ Chính &bull; ${dossiers.length} Hồ Sơ</span>
               </div>
               <h2 class="gateway-title">Mở Thư Viện Hồ Sơ Nhân Vật</h2>
               <p class="gateway-desc">
-                Tra cứu toàn bộ chân dung, tiểu sử và bài bình luận đã lưu giữ trong văn khố Khói Lửa Nhân Gian.
+                Tra cứu toàn bộ chân dung, tiểu sử và bài bình luận trong văn khố Khói Lửa Nhân Gian.
               </p>
 
               <form class="gateway-search-row" onsubmit="jumpToLibraryWithSearch(event)">
                 <input id="home-gateway-search" class="gateway-search-input" type="text" placeholder="Tìm tên nhân vật, thể loại..." />
-                <button type="submit" class="btn btn-gold">Tìm kiếm</button>
-                <button type="button" class="btn btn-primary btn-lg" onclick="navigateTo('library')">Mở Thư Viện Hồ Sơ &rarr;</button>
+                <div class="gateway-actions-pair">
+                  <button type="submit" class="btn btn-gold">Tìm kiếm</button>
+                  <button type="button" class="btn btn-primary btn-lg" onclick="navigateTo('library')">Mở Thư Viện &rarr;</button>
+                </div>
               </form>
             </div>
             <img class="deco gateway-illu" src="${assetUrl(16)}" alt="" onerror="this.style.display='none'" />
@@ -2283,7 +2504,7 @@
               <div id="random-fate-slot">${buildRandomSlotHTML()}</div>
             </div>
 
-            <div id="random-fate-actions" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div id="random-fate-actions" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               ${buildRandomActionsHTML()}
             </div>
           </div>
@@ -2294,12 +2515,12 @@
           <img class="deco" src="${assetUrl(2)}" alt="" onerror="this.style.display='none'" />
         </div>
 
-        <!-- ZONE 2: COMPACT SPOTLIGHT + COMPACT LEAD BIO -->
-        <section class="home-editorial-grid">
+        <!-- ZONE 2: SPOTLIGHT (+ DISTINCT LEAD SPREAD ONLY IF 2+ DOSSIERS EXIST) -->
+        <section class="home-editorial-grid ${!leadSpread ? 'is-single-dossier' : ''}">
           <div class="compact-spotlight-bar">
             <img class="deco spotlight-stamp" src="${assetUrl(5)}" alt="" onerror="this.style.display='none'" />
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-right:48px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-right:42px;">
                 <span class="kicker" style="margin-bottom:0;">Nhân Vật Tiêu Điểm</span>
                 ${featured.age ? `<span class="meta-text">${esc(featured.age)}</span>` : ''}
               </div>
@@ -2311,62 +2532,64 @@
                 <div style="min-width:0;">
                   <span class="genre-pill">${esc(featured.genre)}</span>
                   <h2 class="spotlight-name">${esc(featured.name)}</h2>
-                  <p style="font-size:15px;line-height:1.5;margin:0;color:var(--ink-gray);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                  <p style="font-size:14px;line-height:1.48;margin:0;color:var(--ink-gray);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
                     ${esc(featured.shortIntro)}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div style="border-top:1px solid var(--border-hairline);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div style="border-top:1px solid var(--border-hairline);padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               ${featured.exploreLink
-                ? `<a href="${esc(featured.exploreLink)}" target="_blank" rel="noopener noreferrer" class="font-display" style="font-size:12px;font-weight:700;letter-spacing:0.1em;">LINK KHÁM PHÁ &nearr;</a>`
+                ? `<a href="${esc(featured.exploreLink)}" target="_blank" rel="noopener noreferrer" class="font-display" style="font-size:11.5px;font-weight:700;letter-spacing:0.08em;">LINK KHÁM PHÁ &nearr;</a>`
                 : '<span class="meta-text">Ấn phẩm lưu trữ</span>'}
               <button class="btn btn-sm btn-primary" onclick="openCharacterDetail('${esc(featured.id)}')">Đọc Hồ Sơ &rarr;</button>
             </div>
           </div>
 
-          <article class="lead-spread-card">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="kicker" style="margin-bottom:0;">Chân Dung &amp; Tiểu Sử Nổi Bật</span>
-                <span class="meta-text">${formatDateVN(leadSpread.updatedAt)}</span>
-              </div>
-
-              <div class="lead-spread-layout">
-                <div class="portrait-frame">
-                  <img src="${esc(leadSpread.portraitUrl)}" alt="${esc(leadSpread.name)}" />
+          ${leadSpread ? `
+            <article class="lead-spread-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="kicker" style="margin-bottom:0;">Chân Dung &amp; Tiểu Sử Nổi Bật</span>
+                  <span class="meta-text">${formatDateVN(leadSpread.updatedAt)}</span>
                 </div>
-                <div style="min-width:0;">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                    <span class="genre-pill">${esc(leadSpread.genre)}</span>
-                    ${leadSpread.age ? `<span class="meta-text">${esc(leadSpread.age)}</span>` : ''}
+
+                <div class="lead-spread-layout">
+                  <div class="portrait-frame">
+                    <img src="${esc(leadSpread.portraitUrl)}" alt="${esc(leadSpread.name)}" />
                   </div>
-                  <h3 style="font-size:clamp(22px,2.1vw,28px);color:var(--red-deep);margin-bottom:6px;line-height:1.15;cursor:pointer;" onclick="openCharacterDetail('${esc(leadSpread.id)}')">
-                    ${esc(leadSpread.name)}
-                  </h3>
-                  <p class="lead-bio-clamp">
-                    ${esc(leadSpread.biography || leadSpread.shortIntro)}
-                  </p>
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                      <span class="genre-pill">${esc(leadSpread.genre)}</span>
+                      ${leadSpread.age ? `<span class="meta-text">${esc(leadSpread.age)}</span>` : ''}
+                    </div>
+                    <h3 style="font-size:clamp(19px,2.1vw,27px);color:var(--red-deep);margin-bottom:4px;line-height:1.15;cursor:pointer;" onclick="openCharacterDetail('${esc(leadSpread.id)}')">
+                      ${esc(leadSpread.name)}
+                    </h3>
+                    <p class="lead-bio-clamp">
+                      ${esc(leadSpread.biography || leadSpread.shortIntro)}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div style="border-top:1px solid var(--border-hairline);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-              <img class="deco" style="width:96px;height:auto;opacity:0.86;" src="${assetUrl(7)}" alt="" onerror="this.style.display='none'" />
-              <button class="btn btn-sm btn-primary" onclick="openCharacterDetail('${esc(leadSpread.id)}')">Mở Tiểu Sử &amp; Review &rarr;</button>
-            </div>
-          </article>
+              <div style="border-top:1px solid var(--border-hairline);padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <img class="deco" style="width:82px;height:auto;opacity:0.86;" src="${assetUrl(7)}" alt="" onerror="this.style.display='none'" />
+                <button class="btn btn-sm btn-primary" onclick="openCharacterDetail('${esc(leadSpread.id)}')">Mở Tiểu Sử &amp; Review &rarr;</button>
+              </div>
+            </article>
+          ` : ''}
         </section>
 
         ${ledgerList.length > 0 ? `
           <section class="recent-ledger-strip">
-            <div class="section-header" style="margin-bottom:16px;">
+            <div class="section-header" style="margin-bottom:12px;">
               <div class="section-title-wrap">
-                <img class="deco" style="width:24px;height:auto;" src="${assetUrl(17)}" alt="" onerror="this.style.display='none'" />
-                <h2 class="section-title" style="font-size:21px;">Hồ Sơ Mới Cập Nhật</h2>
+                <img class="deco" style="width:20px;height:auto;" src="${assetUrl(17)}" alt="" onerror="this.style.display='none'" />
+                <h2 class="section-title" style="font-size:18px;">Hồ Sơ Mới Cập Nhật</h2>
               </div>
-              <a href="javascript:void(0)" onclick="navigateTo('library')" class="font-display" style="font-size:12px;font-weight:700;letter-spacing:0.1em;">XEM TẤT CẢ &rarr;</a>
+              <a href="javascript:void(0)" onclick="navigateTo('library')" class="font-display" style="font-size:11.5px;font-weight:700;letter-spacing:0.08em;">XEM TẤT CẢ &rarr;</a>
             </div>
             <div class="recent-ledger-grid">
               ${ledgerList.map(item => `
@@ -2376,7 +2599,7 @@
                   </div>
                   <div style="min-width:0;">
                     <span class="genre-pill">${esc(item.genre)}</span>
-                    <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--ink-brown);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink-brown);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                       ${esc(item.name)}
                     </div>
                   </div>
@@ -2391,18 +2614,18 @@
           <img class="deco" src="${assetUrl(2)}" alt="" onerror="this.style.display='none'" />
         </div>
 
-        <!-- ZONE 3: COMPACT REVIEW DIGEST (CLAMPED TO 4 LINES ON HOME!) -->
+        <!-- ZONE 3: COMPACT REVIEW DIGEST -->
         ${reviewItems.length ? `
           <section style="margin-bottom:var(--space-section);">
             <div class="section-header">
               <div class="section-title-wrap">
-                <img class="deco" style="width:26px;height:auto;" src="${assetUrl(17)}" alt="" onerror="this.style.display='none'" />
+                <img class="deco" style="width:22px;height:auto;" src="${assetUrl(17)}" alt="" onerror="this.style.display='none'" />
                 <div>
                   <span class="kicker">Chuyên Mục Phê Bình</span>
                   <h2 class="section-title">Trích Đoạn Review</h2>
                 </div>
               </div>
-              <a href="javascript:void(0)" onclick="navigateTo('library')" class="font-display" style="font-size:12px;font-weight:700;letter-spacing:0.1em;">THƯ VIỆN &rarr;</a>
+              <a href="javascript:void(0)" onclick="navigateTo('library')" class="font-display" style="font-size:11.5px;font-weight:700;letter-spacing:0.08em;">THƯ VIỆN &rarr;</a>
             </div>
 
             ${reviewItems.length === 1 ? (() => {
@@ -2410,20 +2633,20 @@
               return `
                 <article class="review-card-editorial is-single" onclick="openCharacterDetail('${esc(single.id)}')">
                   <div>
-                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
                       <span class="kicker" style="margin-bottom:0;">Bình Luận Nổi Bật</span>
                       <span class="genre-pill">${esc(single.genre)}</span>
                     </div>
                     <h3 class="review-col-title">${esc(single.name)}</h3>
                     <p class="review-col-excerpt">${esc(single.review)}</p>
-                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border-hairline);padding-top:10px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border-hairline);padding-top:10px;">
                       <span class="meta-text">Cập nhật: ${formatDateVN(single.updatedAt)}</span>
-                      <span class="font-display" style="font-size:12.5px;font-weight:700;color:var(--red-deep);letter-spacing:0.08em;">ĐỌC TOÀN BỘ &rarr;</span>
+                      <span class="font-display" style="font-size:12px;font-weight:700;color:var(--red-deep);letter-spacing:0.08em;">ĐỌC TOÀN BỘ &rarr;</span>
                     </div>
                   </div>
                   <div class="review-single-illu-col">
-                    <img class="deco" style="width:clamp(96px,10vw,130px);height:auto;" src="${assetUrl(12)}" alt="" onerror="this.style.display='none'" />
-                    <img class="deco" style="width:46px;height:auto;opacity:0.72;" src="${assetUrl(11)}" alt="" onerror="this.style.display='none'" />
+                    <img class="deco" style="width:clamp(92px,10vw,126px);height:auto;" src="${assetUrl(12)}" alt="" onerror="this.style.display='none'" />
+                    <img class="deco" style="width:44px;height:auto;opacity:0.72;" src="${assetUrl(11)}" alt="" onerror="this.style.display='none'" />
                   </div>
                 </article>
               `;
@@ -2441,7 +2664,7 @@
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-hairline);padding-top:10px;">
                       <span class="meta-text">${formatDateVN(item.updatedAt)}</span>
-                      <span class="font-display" style="font-size:12px;font-weight:700;color:var(--red-deep);letter-spacing:0.08em;">ĐỌC TIẾP &rarr;</span>
+                      <span class="font-display" style="font-size:11.5px;font-weight:700;color:var(--red-deep);letter-spacing:0.08em;">ĐỌC TIẾP &rarr;</span>
                     </div>
                   </article>
                 `).join('')}
@@ -2453,22 +2676,24 @@
         <!-- ZONE 4: LITERARY QUOTES BAND -->
         ${quoteItems.length ? `
           <section>
-            <div style="text-align:center;margin-bottom:12px;">
+            <div style="text-align:center;margin-bottom:10px;">
               <span class="kicker" style="margin-bottom:0;">Dư Âm Câu Chữ</span>
             </div>
             <div class="literary-quote-band ${quoteItems.length === 1 ? 'single-quote' : ''}">
               ${quoteItems.map(q => `
                 <div class="quote-column">
                   <p class="quote-italic">${esc(q.quote)}</p>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <img class="deco" style="width:24px;height:auto;" src="${assetUrl(18)}" alt="" onerror="this.style.display='none'" />
-                    <span class="quote-source">&mdash; ${esc(q.name)}</span>
+                  <div class="quote-footer-row">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <img class="deco" style="width:20px;height:auto;" src="${assetUrl(18)}" alt="" onerror="this.style.display='none'" />
+                      <span class="quote-source">&mdash; ${esc(q.name)}</span>
+                    </div>
+                    ${quoteItems.length === 1 ? `
+                      <img class="deco quote-single-moon" style="width:74px;height:auto;flex-shrink:0;" src="${assetUrl(4)}" alt="" onerror="this.style.display='none'" />
+                    ` : ''}
                   </div>
                 </div>
               `).join('')}
-              ${quoteItems.length === 1 ? `
-                <img class="deco" style="width:86px;height:auto;flex-shrink:0;" src="${assetUrl(4)}" alt="" onerror="this.style.display='none'" />
-              ` : ''}
             </div>
           </section>
         ` : ''}
@@ -2501,15 +2726,15 @@
       container.innerHTML = `
         <div class="section-header">
           <div class="section-title-wrap">
-            <img class="deco" style="width:28px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
+            <img class="deco" style="width:24px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
             <div>
               <span class="kicker">Văn Khố Tổng Hợp</span>
               <h2 class="page-title">Thư Viện Hồ Sơ Nhân Vật</h2>
             </div>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            ${dossiers.length ? `<button class="btn btn-gold" onclick="openCharacterDetail(dossiers[Math.floor(Math.random()*dossiers.length)].id)">&#8635; Mở Ngẫu Nhiên 1 Hồ Sơ</button>` : ''}
-            ${isAdmin() ? '<button class="btn btn-primary" onclick="openNewEditor()">+ Nhập Hồ Sơ Mới</button>' : ''}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${dossiers.length ? `<button class="btn btn-gold" onclick="openCharacterDetail(dossiers[Math.floor(Math.random()*dossiers.length)].id)">&#8635; Mở Ngẫu Nhiên</button>` : ''}
+            ${isAdmin() ? '<button class="btn btn-primary" onclick="openNewEditor()">+ Nhập Hồ Sơ</button>' : ''}
           </div>
         </div>
 
@@ -2539,7 +2764,7 @@
           </div>
         </div>
 
-        <div class="meta-text" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div class="meta-text" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <span>Hiển thị <strong>${filtered.length}</strong> / ${dossiers.length} hồ sơ nhân vật.</span>
           ${(libraryFilters.search || libraryFilters.genre !== 'ALL')
             ? `<button class="btn btn-sm" onclick="resetLibFilters()">Đặt lại bộ lọc</button>`
@@ -2547,9 +2772,9 @@
         </div>
 
         ${filtered.length === 0 ? `
-          <div class="editor-card" style="text-align:center;padding:42px;">
-            <h3 style="font-size:24px;margin-bottom:8px;">Không tìm thấy hồ sơ phù hợp</h3>
-            <p class="meta-text" style="margin-bottom:16px;">Hãy thử thay đổi thể loại hoặc từ khóa tìm kiếm.</p>
+          <div class="editor-card" style="text-align:center;padding:34px;">
+            <h3 style="font-size:21px;margin-bottom:8px;">Không tìm thấy hồ sơ phù hợp</h3>
+            <p class="meta-text" style="margin-bottom:14px;">Hãy thử thay đổi thể loại hoặc từ khóa tìm kiếm.</p>
             <button class="btn" onclick="resetLibFilters()">Xem toàn bộ thư viện</button>
           </div>
         ` : `
@@ -2606,9 +2831,9 @@
       const item = dossiers.find(d => d.id === id);
       if (!item) {
         container.innerHTML = `
-          <div class="editor-card" style="text-align:center;padding:42px;">
+          <div class="editor-card" style="text-align:center;padding:34px;">
             <h3>Hồ sơ không tồn tại hoặc đã bị xóa</h3>
-            <button class="btn" style="margin-top:16px;" onclick="navigateTo('library')">Quay về Thư viện</button>
+            <button class="btn" style="margin-top:14px;" onclick="navigateTo('library')">Quay về Thư viện</button>
           </div>`;
         return;
       }
@@ -2617,7 +2842,7 @@
         <div class="detail-topbar">
           <button class="btn btn-sm" onclick="navigateTo('library')">&larr; Quay lại Thư viện</button>
           ${isAdmin() ? `
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-sm btn-gold" onclick="openEditEditor('${esc(item.id)}')">Chỉnh sửa Hồ Sơ</button>
               <button class="btn btn-sm btn-danger" onclick="confirmDeleteDossier('${esc(item.id)}')">Xóa Hồ Sơ</button>
             </div>
@@ -2636,7 +2861,7 @@
 
             <div style="min-width:0;">
               <span class="kicker">Hồ Sơ Nhân Vật &bull; ${esc(item.genre)}</span>
-              <h2 class="page-title" style="color:var(--red-deep);margin-bottom:6px;padding-right:44px;">${esc(item.name)}</h2>
+              <h2 class="page-title" style="color:var(--red-deep);margin-bottom:6px;padding-right:32px;">${esc(item.name)}</h2>
 
               <div class="dossier-facts-grid">
                 <div>
@@ -2657,9 +2882,9 @@
                 </div>
               </div>
 
-              <div style="margin-bottom:20px;">
-                <span class="fact-row-label" style="margin-bottom:6px;">Giới thiệu ngắn</span>
-                <p class="drop-cap" style="font-size:17.5px;margin-bottom:0;max-width:66ch;">${esc(item.shortIntro)}</p>
+              <div style="margin-bottom:16px;">
+                <span class="fact-row-label" style="margin-bottom:5px;">Giới thiệu ngắn</span>
+                <p class="drop-cap" style="margin-bottom:0;max-width:66ch;">${esc(item.shortIntro)}</p>
               </div>
 
               ${item.quote ? `<blockquote class="pull-quote-box">${esc(item.quote)}</blockquote>` : ''}
@@ -2668,28 +2893,28 @@
 
           <div class="detail-two-col">
             <section class="editorial-essay">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
                 <h3 class="essay-heading" style="flex:1;">
                   <span class="essay-heading-num">I</span>
                   <span>Tiểu Sử Nhân Vật</span>
                 </h3>
-                <img class="deco" style="height:68px;width:auto;" src="${assetUrl(6)}" alt="" onerror="this.style.display='none'" />
+                <img class="deco" style="height:54px;width:auto;" src="${assetUrl(6)}" alt="" onerror="this.style.display='none'" />
               </div>
               <div class="essay-body drop-cap">${esc(item.biography || 'Chưa có nội dung tiểu sử.')}</div>
             </section>
 
             <section class="review-long-card">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
                 <div style="flex:1;">
                   <h3 class="essay-heading">
                     <span class="essay-heading-num">II</span>
                     <span>Review &amp; Cảm Nhận</span>
                   </h3>
-                  <div class="meta-text" style="margin-bottom:16px;">
+                  <div class="meta-text" style="margin-bottom:14px;">
                     Cập nhật: ${formatDateVN(item.updatedAt)}
                   </div>
                 </div>
-                <img class="deco" style="width:60px;height:auto;opacity:0.86;" src="${assetUrl(15)}" alt="" onerror="this.style.display='none'" />
+                <img class="deco" style="width:48px;height:auto;opacity:0.86;" src="${assetUrl(15)}" alt="" onerror="this.style.display='none'" />
               </div>
               <div class="essay-body drop-cap">${esc(item.review || 'Chưa có bài review.')}</div>
             </section>
@@ -2772,7 +2997,7 @@
               </div>
               <div class="field-group full-span">
                 <label class="field-label" for="f-intro">Giới thiệu ngắn *</label>
-                <textarea id="f-intro" class="textarea-editorial" required style="min-height:86px;">${esc(data.shortIntro)}</textarea>
+                <textarea id="f-intro" class="textarea-editorial" required style="min-height:80px;">${esc(data.shortIntro)}</textarea>
               </div>
               <div class="field-group full-span">
                 <label class="field-label" for="f-quote">Trích dẫn tiêu biểu</label>
@@ -2786,25 +3011,25 @@
               </div>
             </div>
 
-            <hr class="double-rule" style="margin:24px 0;" />
+            <hr class="double-rule" style="margin:20px 0;" />
             <span class="kicker">Phần II &bull; Tiểu Sử</span>
             <div class="editor-form-grid">
               <div class="field-group full-span">
                 <label class="field-label" for="f-biography">Tiểu sử nhân vật</label>
-                <textarea id="f-biography" class="textarea-editorial" style="min-height:170px;" placeholder="Ghi chép xuất thân, biến cố, hành trình cuộc đời...">${esc(data.biography)}</textarea>
+                <textarea id="f-biography" class="textarea-editorial" style="min-height:150px;" placeholder="Ghi chép xuất thân, biến cố, hành trình cuộc đời...">${esc(data.biography)}</textarea>
               </div>
             </div>
 
-            <hr class="double-rule" style="margin:24px 0;" />
+            <hr class="double-rule" style="margin:20px 0;" />
             <span class="kicker">Phần III &bull; Review</span>
             <div class="editor-form-grid">
               <div class="field-group full-span">
                 <label class="field-label" for="f-review">Nội dung Review</label>
-                <textarea id="f-review" class="textarea-editorial" style="min-height:190px;" placeholder="Viết bài cảm nhận, bình luận của bạn về nhân vật...">${esc(data.review)}</textarea>
+                <textarea id="f-review" class="textarea-editorial" style="min-height:170px;" placeholder="Viết bài cảm nhận, bình luận của bạn về nhân vật...">${esc(data.review)}</textarea>
               </div>
             </div>
 
-            <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px;">
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">
               <button type="button" class="btn" onclick="navigateTo('library')">Hủy bỏ</button>
               <button id="save-dossier-btn" type="submit" class="btn btn-primary">${existing ? 'Lưu Thay Đổi' : 'Lưu &amp; Đăng Hồ Sơ'}</button>
             </div>
@@ -2812,7 +3037,7 @@
 
           <aside class="image-url-studio">
             <span class="kicker">Chân Dung &amp; Chuyển Ảnh Thành URL</span>
-            <p class="meta-text" style="margin-bottom:14px;">
+            <p class="meta-text" style="margin-bottom:12px;">
               Tải ảnh từ thiết bị để tự động nén và chuyển sang <strong>Data URL</strong>, hoặc dán đường dẫn ảnh bên ngoài.
             </p>
 
@@ -2820,12 +3045,12 @@
               <img id="editor-img-preview" src="${esc(data.portraitUrl)}" alt="Xem trước chân dung" onerror="this.src=makeEditorialPortraitSVG('ERR','#F5E4DE','#C73532',0)" />
             </div>
 
-            <div class="field-group" style="margin-bottom:14px;">
+            <div class="field-group" style="margin-bottom:12px;">
               <label class="field-label" for="f-img-file">1. Tải ảnh từ thiết bị (tạo Data URL)</label>
-              <input id="f-img-file" type="file" accept="image/*" class="input-editorial" style="padding:8px;" onchange="handleImageUpload(this, 'f-portrait-url', 'editor-img-preview', 'editor-url-note')" />
+              <input id="f-img-file" type="file" accept="image/*" class="input-editorial" style="padding:7px;" onchange="handleImageUpload(this, 'f-portrait-url', 'editor-img-preview', 'editor-url-note')" />
             </div>
 
-            <div class="field-group" style="margin-bottom:14px;">
+            <div class="field-group" style="margin-bottom:12px;">
               <label class="field-label" for="f-portrait-url">2. URL ảnh (Data URL hoặc URL ngoài)</label>
               <div class="url-output-row">
                 <input id="f-portrait-url" class="input-editorial" value="${esc(data.portraitUrl)}" oninput="updatePreviewFromUrl('f-portrait-url', 'editor-img-preview')" placeholder="https://... hoặc data:image/..." />
@@ -2836,7 +3061,7 @@
               </div>
             </div>
 
-            <div class="field-group" style="margin-bottom:14px;">
+            <div class="field-group" style="margin-bottom:12px;">
               <label class="field-label" for="f-portrait-caption">Chú thích chân dung</label>
               <input id="f-portrait-caption" class="input-editorial" value="${esc(data.portraitCaption)}" placeholder="Mô tả ngắn dưới khung ảnh..." />
             </div>
@@ -3007,18 +3232,18 @@
         <div class="manage-grid">
           <div class="manage-panel">
             <span class="kicker">Kết Nối Cơ Sở Dữ Liệu &amp; Sao Lưu</span>
-            <h3 style="font-size:24px;margin-bottom:10px;">Trạng Thái Supabase</h3>
-            <div style="margin-bottom:14px;">
+            <h3 style="font-size:22px;margin-bottom:8px;">Trạng Thái Supabase</h3>
+            <div style="margin-bottom:12px;">
               <span class="db-status-pill">${dbConnected ? '● ĐÃ KẾT NỐI' : '○ NGOẠI TUYẾN / LỖI BẢNG'} &mdash; ${esc(dbSyncStatus)}</span>
             </div>
-            <p class="meta-text" style="margin-bottom:16px;">
+            <p class="meta-text" style="margin-bottom:14px;">
               Bảng đang trỏ: <code>${esc(CFG.table)}</code> &bull; Tài khoản: <strong>${esc(authSession.user.email)}</strong>
             </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn-sm" onclick="fetchDossiersFromSupabase()">Đồng bộ lại từ Supabase</button>
-              <button class="btn btn-sm btn-primary" onclick="exportBackupJSON()">Xuất JSON sao lưu</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="fetchDossiersFromSupabase()">Đồng bộ lại</button>
+              <button class="btn btn-sm btn-primary" onclick="exportBackupJSON()">Xuất JSON</button>
               <label class="btn btn-sm btn-gold" style="cursor:pointer;">
-                Nhập JSON lên Supabase
+                Nhập JSON
                 <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJSON(this)" />
               </label>
             </div>
@@ -3026,16 +3251,16 @@
 
           <div class="manage-panel">
             <span class="kicker">Xưởng Chuyển Đổi Hình Ảnh</span>
-            <h3 style="font-size:24px;margin-bottom:8px;">Tạo Data URL Từ Ảnh Thiết Bị</h3>
-            <p class="meta-text" style="margin-bottom:12px;">
+            <h3 style="font-size:22px;margin-bottom:8px;">Tạo Data URL Từ Ảnh Thiết Bị</h3>
+            <p class="meta-text" style="margin-bottom:10px;">
               Tải ảnh để nhận chuỗi Data URL đã nén gọn. Lưu ý: Data URL không phải liên kết máy chủ công khai.
             </p>
-            <div style="display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:start;">
+            <div style="display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:start;">
               <div class="portrait-frame">
                 <img id="studio-preview" src="${esc(makeEditorialPortraitSVG('ẢNH', '#EFE1C6', '#7B1E2B', 1))}" alt="Xem trước ảnh" />
               </div>
               <div>
-                <input type="file" accept="image/*" class="input-editorial" style="padding:7px;margin-bottom:10px;" onchange="handleImageUpload(this, 'studio-url-output', 'studio-preview', 'studio-note')" />
+                <input type="file" accept="image/*" class="input-editorial" style="padding:6px;margin-bottom:8px;" onchange="handleImageUpload(this, 'studio-url-output', 'studio-preview', 'studio-note')" />
                 <div class="url-output-row">
                   <input id="studio-url-output" class="input-editorial" placeholder="Chuỗi Data URL hoặc link ảnh..." oninput="updatePreviewFromUrl('studio-url-output', 'studio-preview')" />
                   <button class="btn btn-sm" onclick="copyUrlFromInput('studio-url-output')">Sao chép</button>
@@ -3048,7 +3273,7 @@
 
         <div class="manage-panel" style="overflow-x:auto;">
           <span class="kicker">Danh Mục Biên Tập Nhanh</span>
-          <h3 style="font-size:24px;margin-bottom:6px;">Toàn Bộ Hồ Sơ Hiện Có (${dossiers.length})</h3>
+          <h3 style="font-size:22px;margin-bottom:6px;">Toàn Bộ Hồ Sơ Hiện Có (${dossiers.length})</h3>
           <table class="table-editorial">
             <thead>
               <tr>
@@ -3062,7 +3287,7 @@
             <tbody>
               ${dossiers.map(d => `
                 <tr>
-                  <td><strong class="font-display" style="font-size:17px;color:var(--red-deep);cursor:pointer;" onclick="openCharacterDetail('${esc(d.id)}')">${esc(d.name)}</strong></td>
+                  <td><strong class="font-display" style="font-size:16px;color:var(--red-deep);cursor:pointer;" onclick="openCharacterDetail('${esc(d.id)}')">${esc(d.name)}</strong></td>
                   <td><span class="genre-pill">${esc(d.genre)}</span></td>
                   <td>${esc(d.age || '—')}</td>
                   <td>
