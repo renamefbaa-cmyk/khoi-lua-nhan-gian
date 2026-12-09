@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -3859,7 +3860,7 @@
       dossiers = cached && cached.length ? cached : JSON.parse(JSON.stringify(DEFAULT_CHARACTERS));
       renderHome();
 
-      await fetchDossiersFromSupabase(
+      await fetchDossiersFromSupabase();
       clearTimeout(safetyFinish);
       Preloader.finish();
     })();
