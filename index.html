@@ -1,0 +1,4603 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHÓI LỬA NHÂN GIAN — Văn Khố OC SillyTavern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Cormorant+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-deep: #7B1E2B;
+      --red-bright: #C73532;
+      --red-coral: #E45A4F;
+      --gold-pastel: #F3D995;
+      --paper-cream: #FFF9ED;
+      --paper-ivory: #FFFDF7;
+      --ink-brown: #4B302A;
+      --ink-gray: #786B63;
+      --border-hairline: rgba(75, 48, 42, 0.2);
+      --border-strong: rgba(123, 30, 43, 0.44);
+      --signature-gradient: linear-gradient(135deg, #7B1E2B 0%, #C73532 52%, #F3D995 100%);
+      --signature-gradient-soft: linear-gradient(90deg, rgba(123, 30, 43, 0.94) 0%, rgba(199, 53, 50, 0.86) 56%, rgba(243, 217, 149, 0.78) 100%);
+      --signature-gradient-pale: linear-gradient(125deg, rgba(123, 30, 43, 0.06) 0%, rgba(199, 53, 50, 0.04) 48%, rgba(243, 217, 149, 0.24) 100%);
+      --menu-ombre-gradient: linear-gradient(108deg, #7B1E2B 0%, #C73532 54%, #E45A4F 80%, #F3D995 100%);
+
+      --font-display: 'Cormorant SC', 'Times New Roman', serif;
+      --font-script: 'Ballet', cursive;
+      --font-body: 'Times New Roman', Times, serif;
+
+      --container-max: 1340px;
+      --space-section: clamp(24px, 3.6vw, 48px);
+      --space-panel: clamp(18px, 2.4vw, 32px);
+      --shadow-editorial: 0 12px 32px rgba(75, 48, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-cream);
+      color: var(--ink-brown);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .deco {
+      display: block;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 2px 5px rgba(75, 48, 42, 0.1));
+    }
+
+    /* ==========================================================
+       PRELOADER
+    ========================================================== */
+    #editorial-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: var(--paper-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #editorial-preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-frame {
+      width: 100%;
+      max-width: 500px;
+      background: var(--paper-ivory);
+      border: 1.5px solid var(--red-deep);
+      padding: 34px 32px 28px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(75, 48, 42, 0.12);
+    }
+
+    .preloader-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(123, 30, 43, 0.2);
+      pointer-events: none;
+    }
+
+    .preloader-top-strip {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--signature-gradient);
+    }
+
+    .preloader-medallion { width: 76px; height: 76px; margin: 0 auto 10px; }
+
+    .preloader-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--red-deep);
+      line-height: 1.15;
+    }
+
+    .preloader-slogan {
+      font-family: var(--font-script);
+      font-size: clamp(18px, 2.2vw, 22px);
+      color: var(--ink-brown);
+      margin: 4px 0 12px;
+    }
+
+    .preloader-filigree {
+      width: min(240px, 78%);
+      height: auto;
+      margin: 0 auto 16px;
+      opacity: 0.85;
+    }
+
+    .preloader-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(75, 48, 42, 0.1);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .preloader-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--signature-gradient);
+      transition: width 0.22s ease;
+    }
+
+    .preloader-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 9px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-gray);
+      text-transform: uppercase;
+    }
+
+    .preloader-percent {
+      color: var(--red-deep);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================
+       FLOATING DRAGGABLE CIRCULAR MENU + OMBRE STACKED PILLS
+    ========================================================== */
+    #floating-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(75, 48, 42, 0.28);
+      z-index: 8400;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    #floating-menu-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #floating-menu-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid #FFFDF7;
+      background: linear-gradient(135deg, #7B1E2B 0%, #C73532 62%, #E45A4F 100%);
+      color: #FFFDF7;
+      cursor: grab;
+      z-index: 8600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 10px 26px rgba(123, 30, 43, 0.36), 0 0 0 1.5px rgba(123, 30, 43, 0.55);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    #floating-menu-btn:active {
+      cursor: grabbing;
+      transform: scale(0.95);
+    }
+
+    #floating-menu-btn.open {
+      background: var(--ink-brown);
+      border-color: var(--gold-pastel);
+      box-shadow: 0 10px 28px rgba(75, 48, 42, 0.42), 0 0 0 1.5px var(--gold-pastel);
+    }
+
+    .floating-menu-text {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    #floating-menu-stack {
+      position: fixed;
+      z-index: 8550;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 215px;
+      max-width: min(270px, calc(100vw - 24px));
+      pointer-events: auto;
+    }
+
+    #floating-menu-stack.open { display: flex; }
+
+    .floating-pill-item {
+      width: 100%;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 253, 247, 0.8);
+      background: var(--menu-ombre-gradient);
+      color: #FFFDF7;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(75, 48, 42, 0.25);
+      text-shadow: 0 1px 2px rgba(75, 48, 42, 0.45);
+      transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+      animation: pillPop 0.22s ease both;
+    }
+
+    .floating-pill-item:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .floating-pill-item.active {
+      border-color: var(--gold-pastel);
+      box-shadow: 0 8px 22px rgba(123, 30, 43, 0.35), 0 0 0 2px rgba(243, 217, 149, 0.65);
+    }
+
+    @keyframes pillPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================
+       TYPOGRAPHY & SHELL
+    ========================================================== */
+    .font-display { font-family: var(--font-display); }
+    .font-script { font-family: var(--font-script); }
+    .font-body { font-family: var(--font-body); }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--ink-brown);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    p { margin: 0 0 1em 0; font-family: var(--font-body); }
+
+    a {
+      color: var(--red-deep);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    a:hover { color: var(--red-bright); }
+
+    .page-shell {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(12px, 3vw, 36px) 78px;
+    }
+
+    /* ==========================================================
+       MASTHEAD & DESKTOP NAV
+    ========================================================== */
+    .masthead {
+      padding-top: 14px;
+      margin-bottom: 24px;
+      background: var(--paper-cream);
+      position: relative;
+    }
+
+    .masthead-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 6px 0;
+      border-top: 2px solid var(--ink-brown);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink-gray);
+      text-transform: uppercase;
+    }
+
+    .masthead-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .masthead-meta-bar span strong { color: var(--red-deep); }
+
+    .secret-key-btn {
+      width: 24px;
+      height: 24px;
+      padding: 3px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-gray);
+      opacity: 0.55;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .secret-key-btn:hover {
+      opacity: 1;
+      color: var(--red-deep);
+      border-color: var(--border-hairline);
+      background: var(--paper-ivory);
+    }
+
+    .secret-key-btn.authenticated {
+      opacity: 0.95;
+      color: var(--red-deep);
+      border-color: var(--border-strong);
+      background: rgba(243, 217, 149, 0.45);
+    }
+
+    .masthead-center {
+      text-align: center;
+      padding: 22px clamp(72px, 10vw, 130px) 18px;
+      position: relative;
+    }
+
+    .masthead-lantern {
+      position: absolute;
+      top: 0;
+      height: clamp(92px, 10vw, 138px);
+      width: auto;
+      opacity: 0.92;
+    }
+    .masthead-lantern-left { left: 16px; }
+    .masthead-lantern-right { right: 16px; }
+
+    .masthead-ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      color: var(--red-deep);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .masthead-ornament::before,
+    .masthead-ornament::after {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: var(--signature-gradient);
+    }
+
+    .site-logo {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4.2vw, 50px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(115deg, #7B1E2B 0%, #C73532 62%, #4B302A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .site-slogan {
+      font-family: var(--font-script);
+      font-size: clamp(16px, 2.2vw, 24px);
+      line-height: 1.4;
+      color: var(--red-deep);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .gradient-rule {
+      height: 3px;
+      background: var(--signature-gradient);
+      border: none;
+      margin: 0;
+    }
+
+    .double-rule {
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-hairline);
+      height: 4px;
+      margin: 0;
+    }
+
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 26px;
+      padding: 11px 0;
+      border-bottom: 2px solid var(--ink-brown);
+      background: var(--paper-ivory);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-brown);
+      padding: 5px 4px;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-btn::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background: var(--signature-gradient);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+      transform-origin: center;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active { color: var(--red-deep); }
+    .nav-btn.active::after,
+    .nav-btn:hover::after { transform: scaleX(1); }
+
+    .admin-only-nav { display: none; }
+    body.is-admin .admin-only-nav { display: inline-flex; }
+
+    .view-section { display: none; animation: fadeEditorial 0.35s ease; }
+    .view-section.active { display: block; }
+
+    @keyframes fadeEditorial {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================
+       SHARED EDITORIAL ELEMENTS & HIGH-CONTRAST EXPLORE LINK BTN
+    ========================================================== */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--red-deep);
+      border-bottom: 1px solid var(--red-coral);
+      padding-bottom: 2px;
+      margin-bottom: 8px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .section-header::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 100px;
+      height: 3px;
+      background: var(--signature-gradient);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.2vw, 28px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-brown);
+      line-height: 1.15;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ink-brown);
+      text-transform: uppercase;
+    }
+
+    .meta-text {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      color: var(--ink-gray);
+    }
+
+    .genre-pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px 5px;
+      align-items: center;
+    }
+
+    .genre-pill {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 1px solid var(--border-strong);
+      color: var(--red-deep);
+      background: var(--paper-ivory);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .genre-pill.clickable {
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .genre-pill.clickable:hover {
+      background: var(--red-deep);
+      color: var(--paper-ivory);
+    }
+
+    .genre-pill-more {
+      border-style: dashed;
+      color: var(--ink-gray);
+      border-color: var(--border-hairline);
+    }
+
+    .ombre-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 8px;
+      border: 1px solid rgba(255, 253, 247, 0.65);
+      background: rgba(75, 48, 42, 0.22);
+      color: #FFFDF7;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    /* PROMINENT EXPLORE LINK BUTTON */
+    .btn-explore-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 14px;
+      background: linear-gradient(108deg, #7B1E2B 0%, #C73532 68%, #E45A4F 100%);
+      color: #FFFDF7 !important;
+      border: 1.5px solid #F3D995;
+      box-shadow: 0 4px 12px rgba(123, 30, 43, 0.22);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      text-decoration: none !important;
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-explore-link:hover {
+      color: #FFFDF7 !important;
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(123, 30, 43, 0.3);
+    }
+
+    .btn-explore-link.btn-explore-lg {
+      padding: 9px 18px;
+      font-size: 13px;
+    }
+
+    .filigree-separator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: var(--space-section) 0;
+    }
+
+    .filigree-separator img {
+      width: min(480px, 84%);
+      height: auto;
+      opacity: 0.86;
+    }
+
+    .portrait-frame {
+      border: 1px solid var(--border-strong);
+      padding: 4px;
+      background: var(--paper-cream);
+      position: relative;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+      background: var(--paper-cream);
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 50px;
+      line-height: 0.84;
+      padding: 4px 8px 0 0;
+      color: var(--red-deep);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border: 1px solid var(--red-deep);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      background: var(--paper-ivory);
+      color: var(--red-deep);
+    }
+
+    .btn:hover { background: var(--red-deep); color: var(--paper-ivory); }
+    .btn-primary {
+      background: var(--signature-gradient-soft);
+      color: var(--paper-ivory);
+      border-color: var(--red-deep);
+    }
+    .btn-primary:hover { filter: brightness(0.94); color: var(--paper-ivory); }
+
+    .btn-gold {
+      background: rgba(243, 217, 149, 0.48);
+      border-color: var(--ink-brown);
+      color: var(--ink-brown);
+    }
+    .btn-gold:hover { background: var(--gold-pastel); color: var(--ink-brown); }
+
+    .btn-danger {
+      border-color: var(--red-bright);
+      color: var(--red-bright);
+      background: var(--paper-ivory);
+    }
+    .btn-danger:hover { background: var(--red-bright); color: var(--paper-ivory); }
+
+    .btn-sm { padding: 6px 12px; font-size: 11px; }
+    .btn-lg { padding: 11px 22px; font-size: 13.5px; }
+
+    /* ==========================================================
+       UNIFIED VAULT SEARCH, FILTER & OMBRE STRIP CARDS
+    ========================================================== */
+    .vault-controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .vault-pill-search {
+      width: 100%;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--red-deep);
+      background: var(--paper-ivory);
+      color: var(--ink-brown);
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(123, 30, 43, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vault-pill-search:focus {
+      outline: none;
+      border-color: var(--red-bright);
+      box-shadow: 0 8px 22px rgba(199, 53, 50, 0.14);
+    }
+
+    .vault-pill-search::placeholder {
+      color: var(--ink-gray);
+      opacity: 0.85;
+    }
+
+    .vault-filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .vault-filter-selects {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .vault-select {
+      min-width: 170px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--red-deep);
+      background: var(--paper-ivory);
+      color: var(--red-deep);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .vault-autosave-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--red-deep);
+      background: rgba(243, 217, 149, 0.45);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+    }
+
+    .ombre-strip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ombre-strip-card {
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      align-items: stretch;
+      border: 1.5px solid var(--red-deep);
+      background: linear-gradient(106deg, #7B1E2B 0%, #C73532 56%, #E45A4F 79%, #F3D995 100%);
+      box-shadow: 0 8px 20px rgba(75, 48, 42, 0.14);
+      cursor: pointer;
+      min-height: 94px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.18s ease;
+    }
+
+    .ombre-strip-card.with-avatar {
+      grid-template-columns: 78px 1fr 112px;
+    }
+
+    .ombre-strip-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(123, 30, 43, 0.22);
+      filter: brightness(1.03);
+    }
+
+    .ombre-strip-avatar-col {
+      padding: 10px 0 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ombre-strip-avatar-box {
+      width: 58px;
+      height: 76px;
+      border: 1.5px solid rgba(255, 253, 247, 0.85);
+      padding: 2px;
+      background: var(--paper-cream);
+      box-shadow: 0 3px 8px rgba(75, 48, 42, 0.25);
+    }
+
+    .ombre-strip-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ombre-strip-body {
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      color: #FFFDF7;
+    }
+
+    .ombre-strip-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-bottom: 4px;
+    }
+
+    .ombre-strip-name {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.1vw, 24px);
+      font-weight: 700;
+      line-height: 1.18;
+      color: #FFFDF7;
+      text-shadow: 0 1px 2px rgba(75, 48, 42, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .ombre-strip-desc {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: rgba(255, 253, 247, 0.94);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ombre-strip-action {
+      border-left: 1.5px solid rgba(255, 253, 247, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 8px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7B1E2B;
+      background: rgba(255, 249, 237, 0.36);
+      transition: background 0.2s ease;
+    }
+
+    .ombre-strip-card:hover .ombre-strip-action {
+      background: rgba(255, 253, 247, 0.56);
+    }
+
+    /* ==========================================================
+       HOME ZONE 1: SILLYTAVERN GATEWAY + RANDOM OC DRAWER
+    ========================================================== */
+    .home-gateway-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 0.92fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .library-gateway-hero {
+      background: linear-gradient(125deg, #FFFDF7 0%, #FFF9ED 55%, rgba(243, 217, 149, 0.34) 100%);
+      border: 1.5px solid var(--red-deep);
+      box-shadow: 0 12px 32px rgba(123, 30, 43, 0.08);
+      padding: clamp(18px, 2.6vw, 32px);
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .library-gateway-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--signature-gradient);
+    }
+
+    .gateway-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.6vw, 34px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--red-deep);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .gateway-desc {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-brown);
+      margin-bottom: 14px;
+      max-width: 54ch;
+    }
+
+    .gateway-search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .gateway-search-input {
+      flex: 1 1 180px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--paper-ivory);
+      color: var(--ink-brown);
+    }
+    .gateway-search-input:focus { outline: none; border-color: var(--red-deep); }
+
+    .gateway-actions-pair {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .gateway-quick-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-hairline);
+    }
+
+    .gateway-illu {
+      width: clamp(88px, 9.5vw, 126px);
+      height: auto;
+      opacity: 0.94;
+    }
+
+    .random-fate-box {
+      background: var(--signature-gradient-pale);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-editorial);
+      padding: var(--space-panel);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .random-fate-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold-pastel), var(--red-bright), var(--red-deep));
+    }
+
+    .random-sealed-box {
+      background: var(--paper-ivory);
+      border: 1px dashed var(--border-strong);
+      padding: 12px 14px;
+      margin: 10px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 98px;
+    }
+
+    .random-sealed-plaques {
+      height: 76px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .random-card-preview {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-hairline);
+      padding: 10px 34px 10px 10px;
+      margin: 10px 0 12px;
+      position: relative;
+      animation: fadeEditorial 0.3s ease;
+    }
+
+    /* ==========================================================
+       HOME ZONE 2: OC SPOTLIGHT + RECENT OC
+    ========================================================== */
+    .home-editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .home-editorial-grid.is-single-dossier { grid-template-columns: 1fr; }
+
+    .compact-spotlight-bar {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-editorial);
+      padding: var(--space-panel);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .compact-spotlight-bar::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--signature-gradient);
+    }
+
+    .spotlight-stamp {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 40px;
+      height: auto;
+      opacity: 0.9;
+    }
+
+    .spotlight-horizontal-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      align-items: center;
+      margin: 8px 0 12px;
+      padding-right: 36px;
+    }
+
+    .spotlight-name {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.1vw, 28px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--red-deep);
+      margin: 5px 0 4px;
+    }
+
+    .lead-spread-card {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-strong);
+      padding: var(--space-panel);
+      position: relative;
+      box-shadow: var(--shadow-editorial);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lead-spread-layout {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin: 8px 0 12px;
+    }
+
+    .lead-bio-clamp {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink-brown);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .recent-ledger-strip {
+      margin-top: 22px;
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-hairline);
+      padding: var(--space-panel);
+    }
+
+    .recent-ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .ledger-mini-card {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 9px;
+      border: 1px solid var(--border-hairline);
+      background: var(--paper-cream);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .ledger-mini-card:hover {
+      border-color: var(--red-deep);
+      transform: translateY(-2px);
+    }
+
+    .st-vault-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: var(--space-section);
+    }
+
+    .st-vault-card {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-strong);
+      padding: var(--space-panel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .st-vault-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--signature-gradient);
+    }
+    .st-vault-card:hover {
+      border-color: var(--red-deep);
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .literary-quote-band {
+      background: var(--paper-ivory);
+      border-top: 2px solid var(--red-deep);
+      border-bottom: 2px solid var(--red-deep);
+      padding: 22px clamp(16px, 4vw, 52px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      position: relative;
+      align-items: center;
+    }
+
+    .literary-quote-band.single-quote {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .quote-column {
+      padding-right: 18px;
+      border-right: 1px solid var(--border-hairline);
+    }
+    .quote-column:last-of-type { border-right: none; padding-right: 0; }
+
+    .quote-italic {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--ink-brown);
+      margin-bottom: 8px;
+      max-width: 64ch;
+    }
+
+    .quote-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quote-source {
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--red-deep);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================
+       FORM INPUTS
+    ========================================================== */
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+
+    .field-label {
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-brown);
+    }
+
+    .input-editorial,
+    .select-editorial,
+    .textarea-editorial {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      color: var(--ink-brown);
+      background: var(--paper-cream);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.2s ease;
+    }
+
+    .input-editorial:focus,
+    .select-editorial:focus,
+    .textarea-editorial:focus {
+      outline: none;
+      border-color: var(--red-deep);
+      background: var(--paper-ivory);
+    }
+
+    .textarea-editorial { min-height: 130px; line-height: 1.72; resize: vertical; }
+
+    /* ==========================================================
+       DETAIL VIEW & POPUP TRIGGERS
+    ========================================================== */
+    .detail-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .dossier-hero {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-strong);
+      padding: clamp(18px, 3vw, 34px);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: clamp(18px, 3vw, 32px);
+      align-items: start;
+      position: relative;
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .dossier-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--signature-gradient);
+    }
+
+    .detail-curtain-deco {
+      position: absolute;
+      top: 5px;
+      right: 16px;
+      height: clamp(92px, 10vw, 134px);
+      width: auto;
+      opacity: 0.88;
+    }
+
+    .dossier-portrait-caption {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-gray);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .dossier-facts-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 1.1fr;
+      gap: 12px 16px;
+      padding: 12px 0;
+      margin: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      align-items: center;
+    }
+
+    .fact-row-label {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      color: var(--ink-gray);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .fact-row-val {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      color: var(--ink-brown);
+    }
+
+    .pull-quote-box {
+      margin: 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--red-deep);
+      background: var(--signature-gradient-pale);
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.58;
+      color: var(--ink-brown);
+    }
+
+    .detail-popup-triggers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .detail-trigger-card {
+      background: linear-gradient(108deg, #7B1E2B 0%, #C73532 58%, #E45A4F 85%, #F3D995 100%);
+      border: 1.5px solid var(--red-deep);
+      padding: clamp(16px, 2.2vw, 24px);
+      color: #FFFDF7;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(75, 48, 42, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.18s ease;
+    }
+
+    .detail-trigger-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(123, 30, 43, 0.22);
+      filter: brightness(1.04);
+    }
+
+    .detail-trigger-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2vw, 23px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FFFDF7;
+      text-shadow: 0 1px 2px rgba(75, 48, 42, 0.45);
+      margin-bottom: 4px;
+    }
+
+    .detail-trigger-sub {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      color: rgba(255, 253, 247, 0.92);
+      margin: 0;
+    }
+
+    .detail-trigger-badge {
+      padding: 8px 14px;
+      background: rgba(255, 249, 237, 0.88);
+      color: var(--red-deep);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      border: 1px solid rgba(123, 30, 43, 0.35);
+    }
+
+    /* ==========================================================
+       POPUP READER MODAL
+    ========================================================== */
+    .reader-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(75, 48, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9100;
+      padding: clamp(14px, 3vw, 28px);
+    }
+
+    .reader-modal-backdrop.open {
+      display: flex;
+      animation: fadeEditorial 0.2s ease;
+    }
+
+    .reader-modal-box {
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      background: var(--paper-ivory);
+      border: 2px solid var(--red-deep);
+      padding: clamp(20px, 3vw, 32px);
+      box-shadow: 0 24px 60px rgba(75, 48, 42, 0.34);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reader-modal-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--signature-gradient);
+    }
+
+    .reader-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .modal-close-x {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border: 1.5px solid var(--red-deep);
+      background: var(--paper-cream);
+      color: var(--red-deep);
+      font-family: Arial, sans-serif;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .modal-close-x:hover {
+      background: var(--red-deep);
+      color: var(--paper-ivory);
+    }
+
+    .reader-modal-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      background: var(--paper-cream);
+      border: 1.5px solid var(--border-strong);
+      padding: clamp(18px, 2.8vw, 28px);
+      width: 100%;
+    }
+
+    .reader-full-text {
+      width: 100%;
+      max-width: none;
+      font-family: var(--font-body);
+      font-size: clamp(15.5px, 1.7vw, 17.5px);
+      line-height: 1.86;
+      color: var(--ink-brown);
+      white-space: pre-line;
+      text-align: justify;
+      text-justify: inter-word;
+      margin: 0;
+    }
+
+    .reader-modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================
+       VAULT FORM & DETAIL
+    ========================================================== */
+    .vault-form-panel {
+      background: var(--paper-ivory);
+      border: 1.5px solid var(--red-deep);
+      padding: var(--space-panel);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-editorial);
+      animation: fadeEditorial 0.25s ease;
+    }
+
+    .vault-detail-body-box {
+      width: 100%;
+      background: var(--paper-cream);
+      border: 1.5px solid var(--border-strong);
+      padding: clamp(16px, 2.6vw, 24px);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.82;
+      color: var(--ink-brown);
+      white-space: pre-wrap;
+      word-break: break-word;
+      text-align: justify;
+      max-height: 48vh;
+      overflow-y: auto;
+      margin: 14px 0 16px;
+    }
+
+    /* ==========================================================
+       EDITOR
+    ========================================================== */
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .editor-card,
+    .image-url-studio {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-strong);
+      padding: var(--space-panel);
+    }
+
+    .editor-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .full-span { grid-column: 1 / -1; }
+
+    .image-preview-box {
+      width: 100%;
+      max-width: 210px;
+      margin: 0 auto 14px;
+      border: 1px solid var(--border-strong);
+      padding: 5px;
+      background: var(--paper-cream);
+    }
+
+    .image-preview-box img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .url-output-row { display: flex; gap: 8px; margin-top: 6px; }
+
+    .backup-strip {
+      margin-top: 24px;
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-hairline);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .db-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-cream);
+      color: var(--ink-brown);
+    }
+
+    /* MODAL & TOAST */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(75, 48, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--paper-ivory);
+      border: 2px solid var(--red-deep);
+      max-width: 460px;
+      width: 100%;
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: 0 20px 50px rgba(75, 48, 42, 0.28);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-box.wide-modal { max-width: 720px; }
+
+    .modal-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--signature-gradient);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      left: 16px;
+      max-width: 420px;
+      margin-left: auto;
+      background: var(--ink-brown);
+      color: var(--paper-ivory);
+      border-left: 4px solid var(--gold-pastel);
+      padding: 10px 16px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      letter-spacing: 0.07em;
+      z-index: 9800;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* FOOTER */
+    .site-footer {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 2px solid var(--ink-brown);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-gray);
+    }
+
+    .footer-brand-wrap,
+    .footer-sign-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-sign {
+      font-family: var(--font-script);
+      font-size: 22px;
+      color: var(--red-deep);
+    }
+
+    /* ==========================================================
+       RESPONSIVE MOBILE POLISH
+    ========================================================== */
+    @media (max-width: 1020px) {
+      .home-gateway-grid,
+      .home-editorial-grid,
+      .st-vault-summary,
+      .editor-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .literary-quote-band.single-quote {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .quote-column {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid var(--border-hairline);
+        padding-bottom: 12px;
+      }
+      .quote-column:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+      .detail-curtain-deco { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --space-section: 16px;
+        --space-panel: 13px 14px;
+      }
+
+      body { font-size: 14.5px; line-height: 1.55; }
+      .page-shell { padding: 0 12px 86px; }
+
+      .masthead { padding-top: 8px; margin-bottom: 14px; }
+      .masthead-meta-bar { font-size: 9.5px; letter-spacing: 0.06em; padding: 5px 0; }
+      .masthead-meta-issue { display: none; }
+      .masthead-center { padding: 12px 4px 10px; }
+      .masthead-lantern { display: none; }
+      .masthead-ornament { font-size: 9.5px; letter-spacing: 0.12em; gap: 6px; margin-bottom: 2px; }
+      .masthead-ornament::before, .masthead-ornament::after { width: 18px; }
+      .site-logo { font-size: clamp(20px, 6.2vw, 26px); letter-spacing: 0.05em; white-space: nowrap; }
+      .site-slogan { font-size: 16px; margin-top: 2px; }
+
+      .main-nav { display: none; }
+
+      .home-gateway-grid,
+      .home-editorial-grid,
+      .detail-popup-triggers { gap: 12px; grid-template-columns: 1fr; }
+
+      .library-gateway-hero {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px;
+      }
+      .gateway-illu { display: none; }
+      .gateway-title { font-size: 19px; margin-bottom: 4px; }
+      .gateway-desc { font-size: 13.5px; line-height: 1.45; margin-bottom: 10px; }
+      .gateway-search-row { gap: 6px; }
+      .gateway-search-input { padding: 8px 12px; font-size: 14px; flex: 1 1 100%; }
+      .gateway-actions-pair { width: 100%; }
+      .gateway-actions-pair .btn { flex: 1; padding: 8px 10px; font-size: 11.5px; }
+
+      .btn { padding: 7px 12px; font-size: 11px; letter-spacing: 0.07em; }
+      .btn-lg { padding: 9px 14px; font-size: 12px; }
+      .btn-explore-link { font-size: 11.5px; padding: 7px 12px; }
+      .kicker { font-size: 10px; margin-bottom: 5px; }
+      .genre-pill { font-size: 9.5px; padding: 1.5px 6px; letter-spacing: 0.04em; }
+      .ombre-badge { font-size: 9px; padding: 1px 6px; }
+      .meta-text { font-size: 12px; }
+
+      .random-sealed-box { gap: 10px; min-height: 76px; padding: 10px; margin: 8px 0 10px; }
+      .random-sealed-plaques { height: 54px; }
+      .random-card-preview { grid-template-columns: 52px 1fr; gap: 10px; padding: 8px 30px 8px 8px; }
+
+      .spotlight-horizontal-row,
+      .lead-spread-layout {
+        grid-template-columns: 54px 1fr;
+        gap: 10px;
+        margin: 6px 0 10px;
+        padding-right: 0;
+      }
+
+      .spotlight-name { font-size: 18px; margin: 4px 0 2px; }
+      .spotlight-stamp { width: 26px; top: 10px; right: 10px; }
+      .lead-bio-clamp { -webkit-line-clamp: 3; font-size: 13.5px; line-height: 1.48; }
+
+      .section-header { margin-bottom: 12px; padding-bottom: 6px; }
+      .section-title { font-size: 17px; }
+      .page-title { font-size: 20px; }
+
+      .filigree-separator { margin: 14px 0; }
+      .filigree-separator img { width: min(220px, 72%); }
+
+      .literary-quote-band { padding: 14px; gap: 12px; }
+      .quote-italic { font-size: 14.5px; line-height: 1.5; margin-bottom: 6px; }
+      .quote-single-moon { width: 48px !important; }
+
+      .site-footer { margin-top: 24px; padding-top: 12px; font-size: 12px; gap: 8px; }
+      .footer-brand-wrap img { width: 34px !important; }
+      .footer-sign-wrap img { width: 72px !important; }
+      .footer-sign { font-size: 19px; }
+
+      .editor-form-grid,
+      .dossier-facts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dossier-hero {
+        grid-template-columns: 82px 1fr;
+        gap: 12px 14px;
+        padding: 13px;
+      }
+      .dossier-hero > div:first-child .portrait-frame { padding: 2px; }
+      .dossier-portrait-caption { display: none; }
+
+      .reader-modal-box { padding: 18px; max-height: 90vh; }
+      .reader-modal-scroll { padding: 16px; }
+      .reader-full-text { font-size: 15.5px; line-height: 1.78; }
+      .drop-cap::first-letter { font-size: 38px; padding: 3px 6px 0 0; }
+
+      .vault-pill-search { padding: 9px 16px; font-size: 14px; }
+      .vault-select { min-width: 130px; font-size: 12px; padding: 6px 8px; }
+
+      .ombre-strip-card { grid-template-columns: 1fr 78px; min-height: 76px; }
+      .ombre-strip-card.with-avatar { grid-template-columns: 58px 1fr 74px; }
+      .ombre-strip-avatar-col { padding: 6px 0 6px 8px; }
+      .ombre-strip-avatar-box { width: 46px; height: 60px; }
+      .ombre-strip-body { padding: 10px 12px; }
+      .ombre-strip-name { font-size: 16.5px; }
+      .ombre-strip-desc { font-size: 13px; -webkit-line-clamp: 1; }
+      .ombre-strip-action { font-size: 11px; padding: 6px 4px; }
+
+      .preloader-frame { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- EDITORIAL PRELOADER -->
+  <div id="editorial-preloader" role="status" aria-live="polite">
+    <div class="preloader-frame">
+      <div class="preloader-top-strip"></div>
+      <img class="deco preloader-medallion" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e08.png" alt="" onerror="this.style.display='none'" />
+      <div class="preloader-title">KHÓI LỬA NHÂN GIAN</div>
+      <div class="preloader-slogan">"Nơi những phận người lưu dấu giữa dòng thời gian."</div>
+      <img class="deco preloader-filigree" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e02.png" alt="" onerror="this.style.display='none'" />
+      <div class="preloader-track">
+        <div id="preloader-fill" class="preloader-fill"></div>
+      </div>
+      <div class="preloader-meta">
+        <span id="preloader-status">Đang mở niêm phong văn khố OC...</span>
+        <span id="preloader-percent" class="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING DRAGGABLE CIRCULAR MENU + STACKED OMBRE PILL MENU -->
+  <div id="floating-menu-backdrop" onclick="closeFloatingMenu()"></div>
+  <div id="floating-menu-stack" role="menu" aria-label="Menu điều hướng nhanh"></div>
+  <button
+    id="floating-menu-btn"
+    type="button"
+    aria-expanded="false"
+    aria-controls="floating-menu-stack"
+    title="Nhấn để mở mục lục, giữ để kéo di chuyển"
+  >
+    <span id="floating-menu-label" class="floating-menu-text">MENU</span>
+  </button>
+
+  <div class="page-shell">
+    <!-- MASTHEAD HEADER -->
+    <header class="masthead">
+      <div class="masthead-meta-bar">
+        <span class="masthead-meta-issue">VĂN KHỐ LƯU TRỮ OC &bull; <strong>SILLYTAVERN</strong></span>
+        <span id="masthead-date"></span>
+        <span class="masthead-meta-right">
+          <span>KHO OC: <strong id="masthead-count">0 OC</strong></span>
+          <button
+            id="auth-key-btn"
+            class="secret-key-btn"
+            title="Đăng nhập biên tập viên"
+            aria-label="Đăng nhập biên tập viên"
+            onclick="openAuthModal()"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7.5" cy="15.5" r="4.5"></circle>
+              <path d="m21 2-9.6 9.6"></path>
+              <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+            </svg>
+          </button>
+        </span>
+      </div>
+
+      <div class="masthead-center">
+        <img class="deco masthead-lantern masthead-lantern-left" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e01.png" alt="" onerror="this.style.display='none'" />
+        <img class="deco masthead-lantern masthead-lantern-right" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e10.png" alt="" onerror="this.style.display='none'" />
+
+        <div class="masthead-ornament">
+          <img class="deco" style="width:18px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e18.png" alt="" onerror="this.style.display='none'" />
+          <span>Lưu Trữ OC &amp; Thiết Lập SillyTavern</span>
+          <img class="deco" style="width:18px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e18.png" alt="" onerror="this.style.display='none'" />
+        </div>
+        <div>
+          <h1 class="site-logo" onclick="navigateTo('home')">KHÓI LỬA NHÂN GIAN</h1>
+        </div>
+        <div class="site-slogan">"Nơi những phận người lưu dấu giữa dòng thời gian."</div>
+      </div>
+
+      <hr class="gradient-rule" />
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view="home" onclick="navigateTo('home')">Trang Nhất</button>
+        <button class="nav-btn" data-view="library" onclick="navigateTo('library')">Hồ Sơ OC</button>
+        <button class="nav-btn" data-view="personas" onclick="navigateTo('personas')">User Persona</button>
+        <button class="nav-btn" data-view="commands" onclick="navigateTo('commands')">Lưu Trữ Lệnh</button>
+        <button class="nav-btn admin-only-nav" data-view="editor" onclick="openNewEditor()">Biên Tập Hồ Sơ</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-home" class="view-section active"></section>
+      <section id="view-library" class="view-section"></section>
+      <section id="view-detail" class="view-section"></section>
+      <section id="view-personas" class="view-section"></section>
+      <section id="view-commands" class="view-section"></section>
+      <section id="view-editor" class="view-section"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand-wrap">
+        <img class="deco" style="width:44px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e14.png" alt="" onerror="this.style.display='none'" />
+        <div>
+          <strong class="font-display" style="color:var(--red-deep);letter-spacing:0.1em;">KHÓI LỬA NHÂN GIAN</strong>
+          <span> &mdash; Văn khố lưu trữ OC, User Persona &amp; Lệnh SillyTavern.</span>
+        </div>
+      </div>
+      <div class="footer-sign-wrap">
+        <img class="deco" style="width:96px;height:auto;" src="https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/e20.png" alt="" onerror="this.style.display='none'" />
+        <div class="footer-sign">SillyTavern Archive</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="editorial-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <span class="kicker">Xác nhận biên tập</span>
+      <h3 id="modal-title" style="font-size:22px;margin-bottom:10px;"></h3>
+      <p id="modal-message" style="font-size:15.5px;color:var(--ink-gray);margin-bottom:20px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn" onclick="closeModal()">Hủy bỏ</button>
+        <button id="modal-confirm-btn" class="btn btn-primary">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP READER MODAL FOR OC PROFILE (TIỂU SỬ) & REVIEW -->
+  <div id="oc-reader-modal" class="reader-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="reader-modal-box" id="oc-reader-content"></div>
+  </div>
+
+  <!-- DETAIL MODAL FOR COMMANDS & USER PERSONA -->
+  <div id="vault-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box wide-modal" id="vault-detail-content"></div>
+  </div>
+
+  <!-- LOGIN / ADMIN SESSION MODAL -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" id="auth-modal-content"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ==========================================================
+       SUPABASE & STORAGE KEYS
+    ========================================================== */
+    const CFG = {
+      url: 'https://gcqwbmrnzlgfqbqkbvfk.supabase.co',
+      key: 'sb_publishable_75RA1WV63jGEKZaMrVIglw_WBWxnqeS',
+      table: 'characters'
+    };
+
+    const SYS_CMD_MARKER = '__SYS_COMMAND__';
+    const SYS_PERSONA_MARKER = '__SYS_PERSONA__';
+
+    const ASSET_BASE = 'https://raw.githubusercontent.com/renamefbaa-cmyk/khoi-lua-assets/main/assets/';
+    function assetUrl(num) { return `${ASSET_BASE}e${String(num).padStart(2, '0')}.png`; }
+
+    const LOCAL_CACHE_KEY = 'khoi_lua_nhan_gian_cache_v2';
+    const PERSONA_STORAGE_KEY = 'khoi_lua_user_personas_v1';
+    const PERSONA_DRAFT_KEY = 'khoi_lua_persona_draft_v1';
+    const COMMAND_STORAGE_KEY = 'khoi_lua_st_commands_v1';
+    const COMMAND_DRAFT_KEY = 'khoi_lua_cmd_draft_v1';
+    const AUTH_SESSION_KEY = 'khoi_lua_nhan_gian_auth_v1';
+    const MENU_POS_KEY = 'khoi_lua_floating_menu_pos_v1';
+
+    /* ==========================================================
+       PRELOADER PROGRESS CONTROLLER
+    ========================================================== */
+    const Preloader = {
+      value: 0,
+      timer: null,
+      set(pct, text) {
+        this.value = Math.max(this.value, Math.min(100, Math.round(pct)));
+        const fill = document.getElementById('preloader-fill');
+        const label = document.getElementById('preloader-percent');
+        const status = document.getElementById('preloader-status');
+        if (fill) fill.style.width = this.value + '%';
+        if (label) label.textContent = this.value + '%';
+        if (status && text) status.textContent = text;
+      },
+      start() {
+        this.set(16, 'Đang mở niêm phong văn khố OC...');
+        this.timer = setInterval(() => {
+          if (this.value < 85) {
+            const step = this.value < 45 ? 10 : 5;
+            const msg = this.value < 45
+              ? 'Đang chuẩn bị hồ sơ SillyTavern...'
+              : 'Đang đồng bộ OC & dữ liệu từ cơ sở dữ liệu...';
+            this.set(this.value + step, msg);
+          }
+        }, 170);
+      },
+      finish() {
+        clearInterval(this.timer);
+        this.set(100, 'Sẵn sàng!');
+        setTimeout(() => {
+          const el = document.getElementById('editorial-preloader');
+          if (el) el.classList.add('done');
+        }, 260);
+      }
+    };
+
+    /* ==========================================================
+       FLOATING DRAGGABLE CIRCULAR MENU + STACKED OMBRE PILLS
+    ========================================================== */
+    let floatingMenuOpen = false;
+
+    function initFloatingDraggableMenu() {
+      const btn = document.getElementById('floating-menu-btn');
+      if (!btn) return;
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(MENU_POS_KEY) || 'null');
+        if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+          const clamped = clampMenuBtnPos(saved.left, saved.top, btn);
+          btn.style.left = clamped.left + 'px';
+          btn.style.top = clamped.top + 'px';
+          btn.style.right = 'auto';
+          btn.style.bottom = 'auto';
+        }
+      } catch (e) {}
+
+      let pointerActive = false;
+      let hasMoved = false;
+      let startX = 0, startY = 0;
+      let origLeft = 0, origTop = 0;
+
+      btn.addEventListener('pointerdown', (e) => {
+        pointerActive = true;
+        hasMoved = false;
+        const rect = btn.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        btn.setPointerCapture(e.pointerId);
+      });
+
+      btn.addEventListener('pointermove', (e) => {
+        if (!pointerActive) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!hasMoved && Math.hypot(dx, dy) > 6) {
+          hasMoved = true;
+          if (floatingMenuOpen) closeFloatingMenu();
+        }
+        if (hasMoved) {
+          const clamped = clampMenuBtnPos(origLeft + dx, origTop + dy, btn);
+          btn.style.left = clamped.left + 'px';
+          btn.style.top = clamped.top + 'px';
+          btn.style.right = 'auto';
+          btn.style.bottom = 'auto';
+        }
+      });
+
+      const endDrag = (e) => {
+        if (!pointerActive) return;
+        pointerActive = false;
+        try { btn.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (hasMoved) {
+          const rect = btn.getBoundingClientRect();
+          try {
+            localStorage.setItem(MENU_POS_KEY, JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+          } catch (err) {}
+        } else {
+          toggleFloatingMenu();
+        }
+      };
+
+      btn.addEventListener('pointerup', endDrag);
+      btn.addEventListener('pointercancel', endDrag);
+
+      window.addEventListener('resize', () => {
+        if (btn.style.left && btn.style.left !== 'auto') {
+          const rect = btn.getBoundingClientRect();
+          const clamped = clampMenuBtnPos(rect.left, rect.top, btn);
+          btn.style.left = clamped.left + 'px';
+          btn.style.top = clamped.top + 'px';
+        }
+        if (floatingMenuOpen) positionFloatingStack();
+      });
+    }
+
+    function clampMenuBtnPos(left, top, btn) {
+      const w = btn.offsetWidth || 60;
+      const h = btn.offsetHeight || 60;
+      const maxX = Math.max(10, window.innerWidth - w - 10);
+      const maxY = Math.max(10, window.innerHeight - h - 10);
+      return {
+        left: Math.min(Math.max(10, left), maxX),
+        top: Math.min(Math.max(10, top), maxY)
+      };
+    }
+
+    function buildFloatingMenuItems() {
+      const items = [
+        { view: 'home', label: 'Trang Nhất', action: () => navigateTo('home') },
+        { view: 'library', label: 'Hồ Sơ OC', action: () => navigateTo('library') },
+        { view: 'personas', label: 'User Persona', action: () => navigateTo('personas') },
+        { view: 'commands', label: 'Lưu Trữ Lệnh', action: () => navigateTo('commands') }
+      ];
+      if (isAdmin()) {
+        items.push({ view: 'editor', label: 'Biên Tập Hồ Sơ', action: () => openNewEditor() });
+      }
+      return items;
+    }
+
+    function toggleFloatingMenu() {
+      if (floatingMenuOpen) closeFloatingMenu();
+      else openFloatingMenu();
+    }
+
+    function openFloatingMenu() {
+      const stack = document.getElementById('floating-menu-stack');
+      const btn = document.getElementById('floating-menu-btn');
+      const backdrop = document.getElementById('floating-menu-backdrop');
+      const label = document.getElementById('floating-menu-label');
+      if (!stack || !btn) return;
+
+      floatingMenuOpen = true;
+      btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      if (label) label.textContent = 'ĐÓNG';
+      if (backdrop) backdrop.classList.add('open');
+
+      const rect = btn.getBoundingClientRect();
+      const openUpward = rect.top > window.innerHeight * 0.42;
+      const items = buildFloatingMenuItems();
+      const ordered = openUpward ? [...items].reverse() : items;
+
+      stack.innerHTML = '';
+      ordered.forEach((item, idx) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'floating-pill-item' + (currentView === item.view ? ' active' : '');
+        pill.style.animationDelay = `${(openUpward ? (ordered.length - 1 - idx) : idx) * 28}ms`;
+        pill.textContent = item.label;
+        pill.onclick = () => {
+          closeFloatingMenu();
+          item.action();
+        };
+        stack.appendChild(pill);
+      });
+
+      stack.classList.add('open');
+      positionFloatingStack(openUpward);
+    }
+
+    function positionFloatingStack(forceUpward) {
+      const stack = document.getElementById('floating-menu-stack');
+      const btn = document.getElementById('floating-menu-btn');
+      if (!stack || !btn) return;
+
+      const rect = btn.getBoundingClientRect();
+      const openUpward = typeof forceUpward === 'boolean' ? forceUpward : (rect.top > window.innerHeight * 0.42);
+      const stackW = stack.offsetWidth || 220;
+      const stackH = stack.offsetHeight || 240;
+
+      let left = (rect.left + rect.width / 2 > window.innerWidth / 2)
+        ? (rect.right - stackW)
+        : rect.left;
+      left = Math.min(Math.max(12, left), Math.max(12, window.innerWidth - stackW - 12));
+
+      let top = openUpward ? (rect.top - stackH - 12) : (rect.bottom + 12);
+      top = Math.min(Math.max(12, top), Math.max(12, window.innerHeight - stackH - 12));
+
+      stack.style.left = left + 'px';
+      stack.style.top = top + 'px';
+    }
+
+    function closeFloatingMenu() {
+      floatingMenuOpen = false;
+      const stack = document.getElementById('floating-menu-stack');
+      const btn = document.getElementById('floating-menu-btn');
+      const backdrop = document.getElementById('floating-menu-backdrop');
+      const label = document.getElementById('floating-menu-label');
+      if (stack) stack.classList.remove('open');
+      if (btn) {
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      if (label) label.textContent = 'MENU';
+      if (backdrop) backdrop.classList.remove('open');
+    }
+
+    /* ==========================================================
+       COMMA-SEPARATED GENRE PARSER & RENDERER
+    ========================================================== */
+    function parseGenres(genreStr) {
+      if (!genreStr) return [];
+      return String(genreStr).split(',').map(g => g.trim()).filter(Boolean);
+    }
+
+    function renderGenrePills(genreStr, options = {}) {
+      const { max = 0, clickable = false, ombre = false } = options;
+      const list = parseGenres(genreStr);
+      if (!list.length) return '';
+
+      const visible = (max > 0 && list.length > max) ? list.slice(0, max) : list;
+      const hiddenCount = (max > 0 && list.length > max) ? (list.length - max) : 0;
+
+      const pillsHtml = visible.map(g => {
+        if (ombre) return `<span class="ombre-badge">${esc(g)}</span>`;
+        if (clickable) {
+          return `<span class="genre-pill clickable" title="Lọc theo ${esc(g)}" onclick="event.stopPropagation();closeOcReaderModal();filterBySingleGenre('${esc(g)}')">${esc(g)}</span>`;
+        }
+        return `<span class="genre-pill">${esc(g)}</span>`;
+      }).join('');
+
+      const moreHtml = hiddenCount > 0
+        ? `<span class="${ombre ? 'ombre-badge' : 'genre-pill genre-pill-more'}">+${hiddenCount}</span>`
+        : '';
+      return `<span class="genre-pill-group">${pillsHtml}${moreHtml}</span>`;
+    }
+
+    function filterBySingleGenre(genreName) {
+      libraryFilters.genre = genreName;
+      navigateTo('library');
+    }
+
+    function renderExploreLinkButton(url, text = 'Mở Link Khám Phá', extraClass = '') {
+      if (!url) return '';
+      return `
+        <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn-explore-link ${extraClass}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>${esc(text)}</span>
+        </a>
+      `;
+    }
+
+    /* ==========================================================
+       OFFLINE-SAFE EDITORIAL PORTRAIT GENERATOR
+    ========================================================== */
+    function makeEditorialPortraitSVG(initials, bgTint, accentColor, motifType) {
+      const motifs = [
+        '<path d="M90,260 Q150,205 210,260 L225,360 L75,360 Z" fill="#4B302A" opacity="0.88"/><circle cx="150" cy="148" r="46" fill="#FFF9ED" stroke="#4B302A" stroke-width="2.2"/><path d="M104,135 Q150,82 196,135 Q180,104 150,104 Q120,104 104,135 Z" fill="#4B302A"/><line x1="65" y1="60" x2="235" y2="60" stroke="#7B1E2B" stroke-width="1"/>',
+        '<path d="M84,265 Q150,210 216,265 L232,360 L68,360 Z" fill="#7B1E2B" opacity="0.86"/><circle cx="150" cy="148" r="44" fill="#FFF9ED" stroke="#4B302A" stroke-width="2.2"/><path d="M102,145 Q116,94 150,96 Q184,94 198,145 Q176,120 150,122 Q124,120 102,145 Z" fill="#4B302A"/><circle cx="150" cy="148" r="62" fill="none" stroke="#F3D995" stroke-width="1.5" stroke-dasharray="4 4"/>',
+        '<path d="M86,258 Q150,216 214,258 L228,360 L72,360 Z" fill="#4B302A" opacity="0.9"/><path d="M126,232 L150,268 L174,232" fill="none" stroke="#F3D995" stroke-width="2"/><circle cx="150" cy="146" r="44" fill="#FFF9ED" stroke="#4B302A" stroke-width="2.2"/><path d="M106,134 Q150,90 194,134" fill="none" stroke="#7B1E2B" stroke-width="4"/>',
+        '<path d="M92,262 Q150,208 208,262 L222,360 L78,360 Z" fill="#7B1E2B" opacity="0.82"/><circle cx="150" cy="148" r="45" fill="#FFF9ED" stroke="#4B302A" stroke-width="2.2"/><path d="M105,138 C118,95 182,95 195,138" fill="#4B302A"/><rect x="42" y="42" width="216" height="316" fill="none" stroke="#7B1E2B" stroke-width="1" opacity="0.5"/>'
+      ];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgTint}"/>
+              <stop offset="100%" stop-color="#F3D995" stop-opacity="0.45"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="#FFF9ED"/>
+          <rect x="14" y="14" width="272" height="372" fill="url(#g)" stroke="${accentColor}" stroke-width="1.5"/>
+          <rect x="20" y="20" width="260" height="360" fill="none" stroke="#4B302A" stroke-width="0.6" stroke-dasharray="2 3"/>
+          ${motifs[motifType % motifs.length]}
+          <text x="150" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#FFF9ED">${initials}</text>
+          <text x="150" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="3" fill="${accentColor}">HỒ SƠ OC</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_CHARACTERS = [
+      {
+        id: 'char-tieu-van-khuong',
+        name: 'Tiêu Văn Khương',
+        genre: 'Cổ đại, Lịch sử, Chính kịch',
+        age: '42 tuổi',
+        exploreLink: '',
+        shortIntro: 'Viên thư lại giữ kho sử cũ chọn ở lại giữa thành phố đang đổi chủ.',
+        quote: '“Kẻ giữ đèn trong đêm dài không phải để soi đường cho riêng mình, mà để chứng minh ánh lửa từng có thật.”',
+        biography: 'Xuất thân từ một gia đình nho học sa sút ở vùng trung du. Sau biến cố Tàng Thư Lâu, ông trở thành người nắm giữ những bí mật cuối cùng của phủ thành.',
+        review: 'Nhân vật có độ trầm ổn cao, thích hợp cho roleplay chậm rãi mang màu sắc mưu lược.',
+        portraitUrl: makeEditorialPortraitSVG('T.V.K', '#EFE1C6', '#7B1E2B', 0),
+        portraitCaption: 'Phác họa OC — Tiêu Văn Khương.',
+        featured: true,
+        createdAt: '2026-11-28T09:15:00.000Z',
+        updatedAt: '2026-11-28T09:15:00.000Z'
+      }
+    ];
+
+    /* ==========================================================
+       APP STATE
+    ========================================================== */
+    let dossiers = [];
+    let userPersonas = [];
+    let stCommands = [];
+
+    let currentView = 'home';
+    let currentDetailId = null;
+    let editingId = null;
+
+    let personaFormOpen = false;
+    let editingPersonaId = null;
+    let personaSearchQuery = '';
+    let personaRoleFilter = 'ALL';
+
+    let commandFormOpen = false;
+    let editingCommandId = null;
+    let commandSearchQuery = '';
+    let commandCategoryFilter = 'ALL';
+
+    let randomPickId = null;
+    let randomRevealed = false;
+    let authSession = null;
+    let dbSyncStatus = 'Đang kết nối Supabase...';
+    let dbConnected = false;
+
+    let libraryFilters = { search: '', genre: 'ALL', sort: 'newest' };
+
+    /* ==========================================================
+       LOCAL STORAGE FOR USER PERSONAS & COMMANDS (EMPTY BY DEFAULT)
+    ========================================================== */
+    function loadPersonalVaults() {
+      try {
+        const p = localStorage.getItem(PERSONA_STORAGE_KEY);
+        userPersonas = p ? JSON.parse(p) : [];
+        if (!Array.isArray(userPersonas)) userPersonas = [];
+      } catch (e) { userPersonas = []; }
+
+      try {
+        const c = localStorage.getItem(COMMAND_STORAGE_KEY);
+        stCommands = c ? JSON.parse(c) : [];
+        if (!Array.isArray(stCommands)) stCommands = [];
+      } catch (e) { stCommands = []; }
+    }
+
+    function saveUserPersonas() {
+      try { localStorage.setItem(PERSONA_STORAGE_KEY, JSON.stringify(userPersonas)); } catch (e) {}
+    }
+
+    function saveStCommands() {
+      try { localStorage.setItem(COMMAND_STORAGE_KEY, JSON.stringify(stCommands)); } catch (e) {}
+    }
+
+    /* ==========================================================
+       ROW MAPPING (OC, COMMANDS & PERSONAS <-> SUPABASE)
+    ========================================================== */
+    function fromDbRow(row) {
+      return {
+        id: String(row.id),
+        name: row.name || '',
+        genre: row.genre || '',
+        age: row.age || '',
+        exploreLink: row.explore_link ?? row.exploreLink ?? '',
+        shortIntro: row.short_intro ?? row.shortIntro ?? '',
+        quote: row.quote || '',
+        biography: row.biography || '',
+        review: row.review || '',
+        portraitUrl: row.portrait_url ?? row.portraitUrl ?? makeEditorialPortraitSVG('OC', '#EFE1C6', '#7B1E2B', 0),
+        portraitCaption: row.portrait_caption ?? row.portraitCaption ?? '',
+        featured: Boolean(row.featured),
+        createdAt: row.created_at ?? row.createdAt ?? new Date().toISOString(),
+        updatedAt: row.updated_at ?? row.updatedAt ?? new Date().toISOString()
+      };
+    }
+
+    function toDbRow(item) {
+      return {
+        id: item.id,
+        name: item.name,
+        genre: item.genre,
+        age: item.age,
+        explore_link: item.exploreLink,
+        short_intro: item.shortIntro,
+        quote: item.quote,
+        biography: item.biography,
+        review: item.review,
+        portrait_url: item.portraitUrl,
+        portrait_caption: item.portraitCaption,
+        featured: Boolean(item.featured),
+        created_at: item.createdAt,
+        updated_at: item.updatedAt
+      };
+    }
+
+    function commandFromDbRow(row) {
+      return {
+        id: String(row.id),
+        title: row.name || '',
+        category: row.age || '',
+        shortDesc: row.short_intro || '',
+        command: row.biography || '',
+        createdAt: row.created_at || new Date().toISOString(),
+        updatedAt: row.updated_at || new Date().toISOString()
+      };
+    }
+
+    function commandToDbRow(cmd) {
+      return {
+        id: cmd.id,
+        name: cmd.title,
+        genre: SYS_CMD_MARKER,
+        age: cmd.category || '',
+        explore_link: '',
+        short_intro: cmd.shortDesc || '',
+        quote: '',
+        biography: cmd.command || '',
+        review: '',
+        portrait_url: '',
+        portrait_caption: '',
+        featured: false,
+        created_at: cmd.createdAt,
+        updated_at: cmd.updatedAt
+      };
+    }
+
+    function personaFromDbRow(row) {
+      return {
+        id: String(row.id),
+        name: row.name || '',
+        role: row.age || '',
+        note: row.short_intro || '',
+        content: row.biography || '',
+        createdAt: row.created_at || new Date().toISOString(),
+        updatedAt: row.updated_at || new Date().toISOString()
+      };
+    }
+
+    function personaToDbRow(p) {
+      return {
+        id: p.id,
+        name: p.name,
+        genre: SYS_PERSONA_MARKER,
+        age: p.role || '',
+        explore_link: '',
+        short_intro: p.note || '',
+        quote: '',
+        biography: p.content || '',
+        review: '',
+        portrait_url: '',
+        portrait_caption: '',
+        featured: false,
+        created_at: p.createdAt,
+        updated_at: p.updatedAt
+      };
+    }
+
+    /* ==========================================================
+       SUPABASE AUTH & REST CLIENT
+    ========================================================== */
+    function isAdmin() {
+      return Boolean(authSession && authSession.access_token && authSession.user);
+    }
+
+    function saveAuthSession(session) {
+      authSession = session;
+      if (session) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+      else localStorage.removeItem(AUTH_SESSION_KEY);
+      updateAuthUI();
+    }
+
+    function loadAuthSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_SESSION_KEY);
+        if (raw) authSession = JSON.parse(raw);
+      } catch (e) { authSession = null; }
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      document.body.classList.toggle('is-admin', isAdmin());
+      const keyBtn = document.getElementById('auth-key-btn');
+      if (keyBtn) {
+        if (isAdmin()) {
+          keyBtn.classList.add('authenticated');
+          keyBtn.title = `Đã đăng nhập: ${authSession.user.email}`;
+        } else {
+          keyBtn.classList.remove('authenticated');
+          keyBtn.title = 'Đăng nhập biên tập viên';
+        }
+      }
+    }
+
+    async function refreshSupabaseToken() {
+      if (!authSession || !authSession.refresh_token) return false;
+      try {
+        const res = await fetch(`${CFG.url}/auth/v1/token?grant_type=refresh_token`, {
+          method: 'POST',
+          headers: { 'apikey': CFG.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: authSession.refresh_token })
+        });
+        if (!res.ok) return false;
+        const data = await res.json();
+        saveAuthSession({
+          access_token: data.access_token,
+          refresh_token: data.refresh_token,
+          user: data.user,
+          expires_at: Date.now() + (data.expires_in || 3600) * 1000
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function supabaseRequest(path, options = {}, retryOn401 = true) {
+      const headers = { 'apikey': CFG.key, ...(options.headers || {}) };
+      if (authSession && authSession.access_token) {
+        headers['Authorization'] = `Bearer ${authSession.access_token}`;
+      }
+      const res = await fetch(`${CFG.url}${path}`, { ...options, headers });
+      if (res.status === 401 && retryOn401 && authSession && authSession.refresh_token) {
+        const refreshed = await refreshSupabaseToken();
+        if (refreshed) return supabaseRequest(path, options, false);
+        saveAuthSession(null);
+      }
+      return res;
+    }
+
+    async function signInWithEmailPassword(email, password) {
+      const res = await fetch(`${CFG.url}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: { 'apikey': CFG.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error_description || data.msg || 'Sai gmail hoặc mật khẩu.');
+      saveAuthSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+        user: data.user,
+        expires_at: Date.now() + (data.expires_in || 3600) * 1000
+      });
+      return data;
+    }
+
+    async function signOutSupabase() {
+      if (authSession && authSession.access_token) {
+        try { await supabaseRequest('/auth/v1/logout', { method: 'POST' }, false); } catch (e) {}
+      }
+      saveAuthSession(null);
+      if (currentView === 'editor') navigateTo('home');
+      else renderCurrentView();
+      showToast('Đã đăng xuất chế độ biên tập.');
+    }
+
+    /* ==========================================================
+       DATA SYNC (SUPABASE + LOCAL CACHE)
+    ========================================================== */
+    function saveLocalCache() {
+      try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(dossiers)); } catch (e) {}
+      updateMastheadMeta();
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function mergeById(cloudList, localList) {
+      const map = new Map();
+      cloudList.forEach(item => map.set(item.id, item));
+      localList.forEach(item => {
+        if (!map.has(item.id)) map.set(item.id, item);
+      });
+      return Array.from(map.values()).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    async function fetchDossiersFromSupabase() {
+      try {
+        const res = await supabaseRequest(`/rest/v1/${CFG.table}?select=*&order=created_at.desc`, { method: 'GET' });
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errText}`);
+        }
+        const rows = await res.json();
+        dbConnected = true;
+
+        const ocRows = [];
+        const cmdRows = [];
+        const personaRows = [];
+
+        rows.forEach(r => {
+          if (r.genre === SYS_CMD_MARKER || String(r.id).startsWith('__st_cmd__')) {
+            cmdRows.push(commandFromDbRow(r));
+          } else if (r.genre === SYS_PERSONA_MARKER || String(r.id).startsWith('__st_persona__')) {
+            personaRows.push(personaFromDbRow(r));
+          } else {
+            ocRows.push(fromDbRow(r));
+          }
+        });
+
+        dossiers = ocRows;
+        stCommands = mergeById(cmdRows, stCommands);
+        userPersonas = mergeById(personaRows, userPersonas);
+
+        dbSyncStatus = `Đã đồng bộ Web (${dossiers.length} OC, ${userPersonas.length} Persona, ${stCommands.length} Lệnh)`;
+        saveLocalCache();
+        saveStCommands();
+        saveUserPersonas();
+      } catch (err) {
+        console.warn('Supabase sync fallback:', err.message);
+        dbConnected = false;
+        dbSyncStatus = `Chưa đồng bộ được Web (${err.message.slice(0, 60)}) — Đang lưu trên thiết bị.`;
+        const cached = loadLocalCache();
+        dossiers = cached && cached.length ? cached : JSON.parse(JSON.stringify(DEFAULT_CHARACTERS));
+        updateMastheadMeta();
+      }
+      renderCurrentView();
+    }
+
+    async function dbUpsertRawRow(row, isEdit, clearOtherFeatured = false) {
+      if (clearOtherFeatured && dbConnected) {
+        await supabaseRequest(`/rest/v1/${CFG.table}?id=neq.${encodeURIComponent(row.id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ featured: false })
+        });
+      }
+
+      const endpoint = isEdit
+        ? `/rest/v1/${CFG.table}?id=eq.${encodeURIComponent(row.id)}`
+        : `/rest/v1/${CFG.table}`;
+
+      const res = await supabaseRequest(endpoint, {
+        method: isEdit ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        body: JSON.stringify(row)
+      });
+
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(err || `Lỗi Supabase (${res.status})`);
+      }
+      return true;
+    }
+
+    async function dbUpsertDossier(item, isEdit) {
+      return dbUpsertRawRow(toDbRow(item), isEdit, Boolean(item.featured));
+    }
+
+    async function dbDeleteDossier(id) {
+      const res = await supabaseRequest(`/rest/v1/${CFG.table}?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(err || `Lỗi xóa trên Supabase (${res.status})`);
+      }
+      return true;
+    }
+
+    function updateMastheadMeta() {
+      const dateEl = document.getElementById('masthead-date');
+      const countEl = document.getElementById('masthead-count');
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString('vi-VN', {
+          weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
+        }).toUpperCase();
+      }
+      if (countEl) countEl.textContent = `${dossiers.length} OC`;
+    }
+
+    /* ==========================================================
+       UTILITIES & CLIPBOARD
+    ========================================================== */
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function formatDateVN(iso) {
+      if (!iso) return 'Không rõ';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function copyTextToClipboard(text, msg = 'Đã sao chép vào bộ nhớ tạm.') {
+      if (!text) { showToast('Không có nội dung để sao chép.'); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    let modalCallback = null;
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      modalCallback = onConfirm;
+      document.getElementById('editorial-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('editorial-modal').classList.remove('open');
+      modalCallback = null;
+    }
+
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      if (typeof modalCallback === 'function') modalCallback();
+      closeModal();
+    });
+
+    /* ==========================================================
+       AUTH MODAL
+    ========================================================== */
+    function openAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      const box = document.getElementById('auth-modal-content');
+
+      if (isAdmin()) {
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div>
+              <span class="kicker">Phiên Làm Việc Chủ Văn Khố</span>
+              <h3 style="font-size:22px;margin-bottom:8px;">Đã Mở Khóa Biên Tập</h3>
+            </div>
+            <button type="button" class="modal-close-x" aria-label="Đóng" onclick="closeAuthModal()">&times;</button>
+          </div>
+          <p class="meta-text" style="margin-bottom:14px;">
+            Tài khoản: <strong style="color:var(--red-deep);">${esc(authSession.user.email)}</strong><br/>
+            Trạng thái kết nối: ${esc(dbSyncStatus)}
+          </p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+            <button class="btn btn-primary" onclick="closeAuthModal();openNewEditor();">+ Biên Tập Hồ Sơ OC Mới</button>
+            <button class="btn btn-gold" onclick="closeAuthModal();navigateTo('personas');">Quản Lý User Persona</button>
+            <button class="btn" onclick="closeAuthModal();navigateTo('commands');">Quản Lý Lưu Trữ Lệnh</button>
+          </div>
+          <div style="display:flex;justify-content:flex-start;border-top:1px solid var(--border-hairline);padding-top:12px;">
+            <button class="btn btn-sm btn-danger" onclick="closeAuthModal();signOutSupabase();">Đăng xuất</button>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div>
+              <span class="kicker">Xác Thực Chủ Văn Khố</span>
+              <h3 style="font-size:22px;margin-bottom:6px;">Đăng Nhập Biên Tập</h3>
+            </div>
+            <button type="button" class="modal-close-x" aria-label="Đóng" onclick="closeAuthModal()">&times;</button>
+          </div>
+          <p class="meta-text" style="margin-bottom:16px;">
+            Đăng nhập để tự động lưu và đồng bộ OC, User Persona và Lệnh lên web (Supabase) giữa mọi thiết bị.
+          </p>
+          <form id="login-form" onsubmit="handleLoginSubmit(event)">
+            <div class="field-group" style="margin-bottom:12px;">
+              <label class="field-label" for="auth-email">Gmail</label>
+              <input id="auth-email" type="email" class="input-editorial" required autocomplete="email" placeholder="example@gmail.com" />
+            </div>
+            <div class="field-group" style="margin-bottom:12px;">
+              <label class="field-label" for="auth-password">Mật khẩu</label>
+              <input id="auth-password" type="password" class="input-editorial" required autocomplete="current-password" placeholder="••••••••" />
+            </div>
+            <div id="auth-error-msg" style="color:var(--red-bright);font-size:13.5px;margin-bottom:12px;display:none;"></div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;">
+              <button type="button" class="btn" onclick="closeAuthModal()">Đóng</button>
+              <button id="auth-submit-btn" type="submit" class="btn btn-primary">Đăng Nhập</button>
+            </div>
+          </form>
+        `;
+      }
+
+      modal.classList.add('open');
+      setTimeout(() => {
+        const emailInput = document.getElementById('auth-email');
+        if (emailInput) emailInput.focus();
+      }, 60);
+    }
+
+    function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); }
+    document.getElementById('auth-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'auth-modal') closeAuthModal();
+    });
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const errEl = document.getElementById('auth-error-msg');
+      const btn = document.getElementById('auth-submit-btn');
+
+      errEl.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Đang xác thực...';
+
+      try {
+        await signInWithEmailPassword(email, password);
+        closeAuthModal();
+        showToast('Đăng nhập thành công. Đã mở quyền biên tập & tự động lưu Web.');
+        await fetchDossiersFromSupabase();
+      } catch (err) {
+        errEl.textContent = err.message || 'Đăng nhập thất bại.';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Đăng Nhập';
+      }
+    }
+
+    /* ==========================================================
+       NAVIGATION ROUTER
+    ========================================================== */
+    function renderCurrentView() {
+      if (currentView === 'home') renderHome();
+      if (currentView === 'library') renderLibrary();
+      if (currentView === 'detail') renderDetail(currentDetailId);
+      if (currentView === 'personas') renderPersonas();
+      if (currentView === 'commands') renderCommands();
+      if (currentView === 'editor') renderEditor();
+    }
+
+    function navigateTo(view, id = null) {
+      if (view === 'editor' && !isAdmin()) {
+        closeFloatingMenu();
+        showToast('Chỉ chủ trang mới có quyền truy cập khu vực biên tập.');
+        openAuthModal();
+        return;
+      }
+
+      closeOcReaderModal();
+      closeVaultDetailModal();
+
+      currentView = view;
+      if (id) currentDetailId = id;
+
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+
+      closeFloatingMenu();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCharacterDetail(id) {
+      navigateTo('detail', id);
+    }
+
+    function openNewEditor() {
+      if (!isAdmin()) { closeFloatingMenu(); openAuthModal(); return; }
+      editingId = null;
+      navigateTo('editor');
+    }
+
+    function openEditEditor(id) {
+      if (!isAdmin()) { closeFloatingMenu(); openAuthModal(); return; }
+      editingId = id;
+      navigateTo('editor');
+    }
+
+    function getAllGenres() {
+      const seen = new Map();
+      dossiers.forEach(d => {
+        parseGenres(d.genre).forEach(g => {
+          const key = g.toLowerCase();
+          if (!seen.has(key)) seen.set(key, g);
+        });
+      });
+      return Array.from(seen.values()).sort((a, b) => a.localeCompare(b, 'vi'));
+    }
+
+    function jumpToLibraryWithSearch(e) {
+      e.preventDefault();
+      const input = document.getElementById('home-gateway-search');
+      libraryFilters.search = input ? input.value.trim() : '';
+      navigateTo('library');
+    }
+
+    /* ==========================================================
+       RANDOM OC PICKER (SEALED UNTIL CLICKED)
+    ========================================================== */
+    function pickRandomCharacter() {
+      if (!dossiers.length) return;
+      if (dossiers.length === 1) {
+        randomPickId = dossiers[0].id;
+      } else {
+        const pool = dossiers.filter(d => d.id !== randomPickId);
+        randomPickId = pool[Math.floor(Math.random() * pool.length)].id;
+      }
+      randomRevealed = true;
+
+      const slot = document.getElementById('random-fate-slot');
+      const actions = document.getElementById('random-fate-actions');
+      if (slot && actions) {
+        slot.innerHTML = buildRandomSlotHTML();
+        actions.innerHTML = buildRandomActionsHTML();
+      } else {
+        renderHome();
+      }
+    }
+
+    function buildRandomSlotHTML() {
+      if (!randomRevealed) {
+        return `
+          <div class="random-sealed-box">
+            <img class="deco random-sealed-plaques" src="${assetUrl(9)}" alt="" onerror="this.style.display='none'" />
+            <div style="text-align:left;">
+              <div class="font-display" style="font-size:12.5px;font-weight:700;color:var(--red-deep);letter-spacing:0.08em;margin-bottom:2px;">
+                THẺ OC ĐANG NIÊM PHONG
+              </div>
+              <p style="font-size:13.5px;font-style:italic;color:var(--ink-gray);margin:0;line-height:1.4;">
+                Nhấn nút bên dưới để chọn ngẫu nhiên một OC để roleplay.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      const picked = dossiers.find(d => d.id === randomPickId) || dossiers[0];
+      if (!picked) return '';
+      return `
+        <div class="random-card-preview" style="cursor:pointer;" onclick="openCharacterDetail('${esc(picked.id)}')">
+          <img class="deco" style="position:absolute;top:8px;right:8px;width:22px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
+          <div class="portrait-frame">
+            <img src="${esc(picked.portraitUrl)}" alt="${esc(picked.name)}" />
+          </div>
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+              ${renderGenrePills(picked.genre, { max: 2 })}
+              ${picked.age ? `<span class="meta-text">${esc(picked.age)}</span>` : ''}
+            </div>
+            <h4 style="font-size:18px;color:var(--red-deep);margin-bottom:2px;line-height:1.15;">${esc(picked.name)}</h4>
+            <p style="font-size:13.5px;line-height:1.4;margin:0;color:var(--ink-gray);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+              ${esc(picked.quote || picked.shortIntro)}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildRandomActionsHTML() {
+      if (!randomRevealed) {
+        return `<button class="btn btn-sm btn-primary" style="width:100%;" onclick="pickRandomCharacter()">&#10022; Bốc Ngẫu Nhiên 1 OC</button>`;
+      }
+      return `
+        <button class="btn btn-sm btn-gold" onclick="pickRandomCharacter()">&#8635; Bốc OC Khác</button>
+        <button class="btn btn-sm btn-primary" onclick="openCharacterDetail(randomPickId)">Mở Hồ Sơ OC &rarr;</button>
+      `;
+    }
+
+    /* ==========================================================
+       VIEW 1: HOME
+    ========================================================== */
+    function renderHome() {
+      const container = document.getElementById('view-home');
+      if (dossiers.length === 0) {
+        container.innerHTML = `
+          <div class="editor-card" style="text-align:center;padding:42px 20px;">
+            <span class="kicker">Kho OC SillyTavern Trống</span>
+            <h2 class="section-title" style="margin-bottom:10px;">Chưa có OC nào được lưu trữ</h2>
+            <p style="max-width:520px;margin:0 auto 20px;color:var(--ink-gray);">
+              ${isAdmin() ? 'Hãy khởi tạo hồ sơ OC đầu tiên cho SillyTavern.' : 'Văn khố hiện đang được cập nhật.'}
+            </p>
+            ${isAdmin() ? '<button class="btn btn-primary" onclick="openNewEditor()">+ Tạo Hồ Sơ OC Đầu Tiên</button>' : ''}
+          </div>`;
+        return;
+      }
+
+      const sortedByDate = [...dossiers].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      const featured = dossiers.find(d => d.featured) || sortedByDate[0];
+      const others = sortedByDate.filter(d => d.id !== featured.id);
+      const leadSpread = others[0] || null;
+      const ledgerList = leadSpread ? others.filter(d => d.id !== leadSpread.id).slice(0, 4) : [];
+      const quoteItems = dossiers.filter(d => d.quote && d.quote.trim()).slice(0, 3);
+
+      container.innerHTML = `
+        <section class="home-gateway-grid">
+          <div class="library-gateway-hero">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <img class="deco" style="width:20px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
+                <span class="kicker" style="margin-bottom:0;">Kho Lưu Trữ OC SillyTavern &bull; ${dossiers.length} Nhân Vật</span>
+              </div>
+              <h2 class="gateway-title">Mở Thư Viện Nhân Vật OC</h2>
+              <p class="gateway-desc">
+                Lưu trữ hồ sơ nhân vật, thiết lập bối cảnh, link khám phá và tư liệu roleplay cho SillyTavern.
+              </p>
+
+              <form class="gateway-search-row" onsubmit="jumpToLibraryWithSearch(event)">
+                <input id="home-gateway-search" class="gateway-search-input" type="text" placeholder="Tìm tên OC, thể loại, tag..." />
+                <div class="gateway-actions-pair">
+                  <button type="submit" class="btn btn-gold">Tìm OC</button>
+                  <button type="button" class="btn btn-primary btn-lg" onclick="navigateTo('library')">Mở Thư Viện &rarr;</button>
+                </div>
+              </form>
+
+              <div class="gateway-quick-pills">
+                <button type="button" class="btn btn-sm" onclick="navigateTo('personas')">User Persona (${userPersonas.length})</button>
+                <button type="button" class="btn btn-sm" onclick="navigateTo('commands')">Lưu Trữ Lệnh (${stCommands.length})</button>
+              </div>
+            </div>
+            <img class="deco gateway-illu" src="${assetUrl(16)}" alt="" onerror="this.style.display='none'" />
+          </div>
+
+          <div class="random-fate-box">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="kicker" style="margin-bottom:0;">Góc Duyên Kỳ Ngộ</span>
+                <span class="meta-text" style="font-style:italic;">Chọn OC ngẫu nhiên</span>
+              </div>
+              <div id="random-fate-slot">${buildRandomSlotHTML()}</div>
+            </div>
+
+            <div id="random-fate-actions" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${buildRandomActionsHTML()}
+            </div>
+          </div>
+        </section>
+
+        <div class="filigree-separator">
+          <img class="deco" src="${assetUrl(2)}" alt="" onerror="this.style.display='none'" />
+        </div>
+
+        <section class="home-editorial-grid ${!leadSpread ? 'is-single-dossier' : ''}">
+          <div class="compact-spotlight-bar">
+            <img class="deco spotlight-stamp" src="${assetUrl(5)}" alt="" onerror="this.style.display='none'" />
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-right:42px;">
+                <span class="kicker" style="margin-bottom:0;">OC Tiêu Điểm</span>
+                ${featured.age ? `<span class="meta-text">${esc(featured.age)}</span>` : ''}
+              </div>
+
+              <div class="spotlight-horizontal-row">
+                <div class="portrait-frame">
+                  <img src="${esc(featured.portraitUrl)}" alt="${esc(featured.name)}" />
+                </div>
+                <div style="min-width:0;">
+                  ${renderGenrePills(featured.genre, { max: 4 })}
+                  <h2 class="spotlight-name">${esc(featured.name)}</h2>
+                  <p style="font-size:14px;line-height:1.48;margin:0;color:var(--ink-gray);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                    ${esc(featured.shortIntro)}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border-hairline);padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              ${featured.exploreLink
+                ? renderExploreLinkButton(featured.exploreLink, 'Link Khám Phá')
+                : '<span class="meta-text">SillyTavern OC</span>'}
+              <button class="btn btn-sm btn-primary" onclick="openCharacterDetail('${esc(featured.id)}')">Mở Thẻ OC &rarr;</button>
+            </div>
+          </div>
+
+          ${leadSpread ? `
+            <article class="lead-spread-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="kicker" style="margin-bottom:0;">OC Mới Cập Nhật</span>
+                  <span class="meta-text">${formatDateVN(leadSpread.updatedAt)}</span>
+                </div>
+
+                <div class="lead-spread-layout">
+                  <div class="portrait-frame">
+                    <img src="${esc(leadSpread.portraitUrl)}" alt="${esc(leadSpread.name)}" />
+                  </div>
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                      ${renderGenrePills(leadSpread.genre, { max: 3 })}
+                      ${leadSpread.age ? `<span class="meta-text">${esc(leadSpread.age)}</span>` : ''}
+                    </div>
+                    <h3 style="font-size:clamp(19px,2.1vw,27px);color:var(--red-deep);margin-bottom:4px;line-height:1.15;cursor:pointer;" onclick="openCharacterDetail('${esc(leadSpread.id)}')">
+                      ${esc(leadSpread.name)}
+                    </h3>
+                    <p class="lead-bio-clamp">
+                      ${esc(leadSpread.biography || leadSpread.shortIntro)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="border-top:1px solid var(--border-hairline);padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <img class="deco" style="width:82px;height:auto;opacity:0.86;" src="${assetUrl(7)}" alt="" onerror="this.style.display='none'" />
+                <button class="btn btn-sm btn-primary" onclick="openCharacterDetail('${esc(leadSpread.id)}')">Mở Thẻ OC &rarr;</button>
+              </div>
+            </article>
+          ` : ''}
+        </section>
+
+        ${ledgerList.length > 0 ? `
+          <section class="recent-ledger-strip">
+            <div class="section-header" style="margin-bottom:12px;">
+              <div class="section-title-wrap">
+                <img class="deco" style="width:20px;height:auto;" src="${assetUrl(17)}" alt="" onerror="this.style.display='none'" />
+                <h2 class="section-title" style="font-size:18px;">Danh Sách OC Gần Đây</h2>
+              </div>
+              <a href="javascript:void(0)" onclick="navigateTo('library')" class="font-display" style="font-size:11.5px;font-weight:700;letter-spacing:0.08em;">XEM TẤT CẢ &rarr;</a>
+            </div>
+            <div class="recent-ledger-grid">
+              ${ledgerList.map(item => `
+                <div class="ledger-mini-card" onclick="openCharacterDetail('${esc(item.id)}')">
+                  <div class="portrait-frame" style="padding:2px;">
+                    <img src="${esc(item.portraitUrl)}" alt="${esc(item.name)}" />
+                  </div>
+                  <div style="min-width:0;">
+                    ${renderGenrePills(item.genre, { max: 2 })}
+                    <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink-brown);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                      ${esc(item.name)}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        <div class="filigree-separator">
+          <img class="deco" src="${assetUrl(2)}" alt="" onerror="this.style.display='none'" />
+        </div>
+
+        <section class="st-vault-summary">
+          <div class="st-vault-card" onclick="navigateTo('personas')">
+            <div>
+              <span class="kicker">SillyTavern Utility</span>
+              <h3 style="font-size:clamp(18px,2vw,23px);color:var(--red-deep);margin-bottom:4px;">Profile User (User Persona)</h3>
+              <p class="meta-text" style="margin:0;">
+                Đang lưu <strong>${userPersonas.length}</strong> persona &bull; Sao chép nhanh khi đổi vai.
+              </p>
+            </div>
+            <span class="btn btn-sm btn-gold">Mở &rarr;</span>
+          </div>
+
+          <div class="st-vault-card" onclick="navigateTo('commands')">
+            <div>
+              <span class="kicker">SillyTavern Utility</span>
+              <h3 style="font-size:clamp(18px,2vw,23px);color:var(--red-deep);margin-bottom:4px;">Kho Lưu Trữ Lệnh</h3>
+              <p class="meta-text" style="margin:0;">
+                Đang lưu <strong>${stCommands.length}</strong> lệnh &amp; prompt &bull; Copy 1 chạm.
+              </p>
+            </div>
+            <span class="btn btn-sm btn-gold">Mở &rarr;</span>
+          </div>
+        </section>
+
+        ${quoteItems.length ? `
+          <section>
+            <div style="text-align:center;margin-bottom:10px;">
+              <span class="kicker" style="margin-bottom:0;">Lời Thoại Đặc Trưng Của OC</span>
+            </div>
+            <div class="literary-quote-band ${quoteItems.length === 1 ? 'single-quote' : ''}">
+              ${quoteItems.map(q => `
+                <div class="quote-column">
+                  <p class="quote-italic">${esc(q.quote)}</p>
+                  <div class="quote-footer-row">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <img class="deco" style="width:20px;height:auto;" src="${assetUrl(18)}" alt="" onerror="this.style.display='none'" />
+                      <span class="quote-source">&mdash; ${esc(q.name)}</span>
+                    </div>
+                    ${quoteItems.length === 1 ? `
+                      <img class="deco quote-single-moon" style="width:74px;height:auto;flex-shrink:0;" src="${assetUrl(4)}" alt="" onerror="this.style.display='none'" />
+                    ` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+      `;
+    }
+
+    /* ==========================================================
+       VIEW 2: HỒ SƠ OC (UNIFIED OMBRE GRADIENT STRIPS + PILL SEARCH)
+    ========================================================== */
+    function renderLibrary() {
+      const container = document.getElementById('view-library');
+      const genres = getAllGenres();
+
+      let filtered = dossiers.filter(d => {
+        const q = libraryFilters.search.trim().toLowerCase();
+        if (q) {
+          const hay = [d.name, d.genre, d.age, d.shortIntro, d.quote].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (libraryFilters.genre !== 'ALL') {
+          const itemGenres = parseGenres(d.genre).map(g => g.toLowerCase());
+          if (!itemGenres.includes(libraryFilters.genre.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (libraryFilters.sort === 'nameAsc') return a.name.localeCompare(b.name, 'vi');
+        if (libraryFilters.sort === 'oldest') return new Date(a.createdAt) - new Date(b.createdAt);
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <img class="deco" style="width:24px;height:auto;" src="${assetUrl(19)}" alt="" onerror="this.style.display='none'" />
+            <div>
+              <span class="kicker">Văn Khố OC SillyTavern</span>
+              <h2 class="page-title">Hồ Sơ Nhân Vật OC</h2>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${dossiers.length ? `<button class="btn btn-gold" onclick="openCharacterDetail(dossiers[Math.floor(Math.random()*dossiers.length)].id)">&#8635; Bốc Ngẫu Nhiên</button>` : ''}
+            ${isAdmin() ? '<button class="btn btn-primary" onclick="openNewEditor()">+ Thêm OC Mới</button>' : ''}
+          </div>
+        </div>
+
+        <div class="vault-controls-stack">
+          <input
+            id="lib-search"
+            class="vault-pill-search"
+            type="text"
+            placeholder="Tìm kiếm tên OC, thể loại, mô tả..."
+            value="${esc(libraryFilters.search)}"
+            oninput="updateLibFilter('search', this.value)"
+          />
+
+          <div class="vault-filter-bar">
+            <span class="meta-text">
+              Hiển thị <strong>${filtered.length}</strong> / ${dossiers.length} hồ sơ OC.
+              ${(libraryFilters.search || libraryFilters.genre !== 'ALL')
+                ? `<button class="btn btn-sm" style="margin-left:8px;" onclick="resetLibFilters()">Đặt lại</button>`
+                : ''}
+            </span>
+
+            <div class="vault-filter-selects">
+              <select id="lib-genre" class="vault-select" aria-label="Lọc theo thể loại" onchange="updateLibFilter('genre', this.value)">
+                <option value="ALL">Thể loại: Tất cả</option>
+                ${genres.map(g => `<option value="${esc(g)}" ${libraryFilters.genre.toLowerCase() === g.toLowerCase() ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+              </select>
+
+              <select id="lib-sort" class="vault-select" aria-label="Sắp xếp" onchange="updateLibFilter('sort', this.value)">
+                <option value="newest" ${libraryFilters.sort === 'newest' ? 'selected' : ''}>Mới nhất trước</option>
+                <option value="oldest" ${libraryFilters.sort === 'oldest' ? 'selected' : ''}>Cũ nhất trước</option>
+                <option value="nameAsc" ${libraryFilters.sort === 'nameAsc' ? 'selected' : ''}>Tên (A &rarr; Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="editor-card" style="text-align:center;padding:34px;">
+            <img class="deco" style="width:52px;height:auto;margin:0 auto 10px;" src="${assetUrl(16)}" alt="" onerror="this.style.display='none'" />
+            <h3 style="font-size:21px;margin-bottom:8px;">Không tìm thấy OC phù hợp</h3>
+            <p class="meta-text" style="margin-bottom:14px;">Hãy thử thay đổi thể loại hoặc từ khóa tìm kiếm.</p>
+            <button class="btn" onclick="resetLibFilters()">Xem toàn bộ hồ sơ OC</button>
+          </div>
+        ` : `
+          <div class="ombre-strip-list">
+            ${filtered.map(item => `
+              <article class="ombre-strip-card with-avatar" onclick="openCharacterDetail('${esc(item.id)}')">
+                <div class="ombre-strip-avatar-col">
+                  <div class="ombre-strip-avatar-box">
+                    <img src="${esc(item.portraitUrl)}" alt="${esc(item.name)}" />
+                  </div>
+                </div>
+                <div class="ombre-strip-body">
+                  <div class="ombre-strip-title-row">
+                    <span class="ombre-strip-name">${esc(item.name)}</span>
+                    ${renderGenrePills(item.genre, { ombre: true })}
+                    ${item.age ? `<span class="ombre-badge">${esc(item.age)}</span>` : ''}
+                  </div>
+                  <p class="ombre-strip-desc">${esc(item.shortIntro)}</p>
+                </div>
+                <div class="ombre-strip-action">
+                  <span>XEM<br/>HỒ SƠ</span>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function updateLibFilter(key, value) {
+      libraryFilters[key] = value;
+      const activeElId = document.activeElement && document.activeElement.id;
+      const cursorPos = document.activeElement && document.activeElement.selectionStart;
+      renderLibrary();
+      if (activeElId === 'lib-search') {
+        const el = document.getElementById('lib-search');
+        if (el) {
+          el.focus();
+          if (typeof cursorPos === 'number') el.setSelectionRange(cursorPos, cursorPos);
+        }
+      }
+    }
+
+    function resetLibFilters() {
+      libraryFilters = { search: '', genre: 'ALL', sort: 'newest' };
+      renderLibrary();
+    }
+
+    /* ==========================================================
+       VIEW 3: CHARACTER DETAIL + POPUP READER MODAL (WITH X CLOSE)
+    ========================================================== */
+    function openOcReaderModal(mode) {
+      const item = dossiers.find(d => d.id === currentDetailId);
+      if (!item) return;
+
+      const modal = document.getElementById('oc-reader-modal');
+      const box = document.getElementById('oc-reader-content');
+      if (!modal || !box) return;
+
+      if (mode === 'profile') {
+        box.innerHTML = `
+          <div class="reader-modal-header">
+            <div style="min-width:0;">
+              <span class="kicker" style="margin-bottom:4px;">I. Hồ Sơ &amp; Tiểu Sử OC</span>
+              <h3 style="font-size:clamp(20px,2.4vw,28px);color:var(--red-deep);line-height:1.15;">${esc(item.name)}</h3>
+            </div>
+            <button type="button" class="modal-close-x" aria-label="Đóng khung đọc" title="Đóng" onclick="closeOcReaderModal()">&times;</button>
+          </div>
+
+          <div class="reader-modal-scroll">
+            <div class="dossier-facts-grid" style="margin-top:0;padding-top:4px;">
+              <div>
+                <span class="fact-row-label">Thể loại</span>
+                <div style="margin-top:2px;">${renderGenrePills(item.genre, { clickable: true })}</div>
+              </div>
+              <div>
+                <span class="fact-row-label">Tuổi</span>
+                <span class="fact-row-val">${esc(item.age || 'Chưa rõ')}</span>
+              </div>
+              <div>
+                <span class="fact-row-label">Link khám phá / Card</span>
+                <span class="fact-row-val">
+                  ${item.exploreLink
+                    ? renderExploreLinkButton(item.exploreLink, 'Mở Link Khám Phá')
+                    : '<span class="meta-text">Chưa đính kèm</span>'}
+                </span>
+              </div>
+            </div>
+
+            ${item.quote ? `<blockquote class="pull-quote-box" style="margin:14px 0 18px;">${esc(item.quote)}</blockquote>` : ''}
+
+            <div style="margin-bottom:14px;">
+              <span class="fact-row-label" style="color:var(--red-deep);margin-bottom:6px;">Giới thiệu ngắn</span>
+              <p class="reader-full-text">${esc(item.shortIntro)}</p>
+            </div>
+
+            <div style="border-top:1px dashed var(--border-hairline);padding-top:14px;">
+              <span class="fact-row-label" style="color:var(--red-deep);margin-bottom:8px;">Tiểu sử &amp; Thiết lập chi tiết</span>
+              <p class="reader-full-text drop-cap">${esc(item.biography || 'Chưa có nội dung tiểu sử.')}</p>
+            </div>
+          </div>
+
+          <div class="reader-modal-footer">
+            <button type="button" class="btn btn-sm btn-primary" onclick="copyDetailField('bio')">Sao chép tiểu sử</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="openOcReaderModal('review')">Chuyển sang Review &rarr;</button>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="reader-modal-header">
+            <div style="min-width:0;">
+              <span class="kicker" style="margin-bottom:4px;">II. Review &amp; Ghi Chú SillyTavern</span>
+              <h3 style="font-size:clamp(20px,2.4vw,28px);color:var(--red-deep);line-height:1.15;">${esc(item.name)}</h3>
+              <div class="meta-text" style="margin-top:2px;">Cập nhật: ${formatDateVN(item.updatedAt)}</div>
+            </div>
+            <button type="button" class="modal-close-x" aria-label="Đóng khung đọc" title="Đóng" onclick="closeOcReaderModal()">&times;</button>
+          </div>
+
+          <div class="reader-modal-scroll">
+            <p class="reader-full-text drop-cap">${esc(item.review || 'Chưa có ghi chú hoặc bài review cho OC này.')}</p>
+          </div>
+
+          <div class="reader-modal-footer">
+            ${item.review
+              ? `<button type="button" class="btn btn-sm btn-primary" onclick="copyDetailField('review')">Sao chép review</button>`
+              : '<span></span>'}
+            <button type="button" class="btn btn-sm btn-gold" onclick="openOcReaderModal('profile')">&larr; Xem Hồ Sơ</button>
+          </div>
+        `;
+      }
+
+      modal.classList.add('open');
+    }
+
+    function closeOcReaderModal() {
+      const modal = document.getElementById('oc-reader-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    document.getElementById('oc-reader-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'oc-reader-modal') closeOcReaderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeOcReaderModal();
+        closeVaultDetailModal();
+        closeAuthModal();
+        closeModal();
+      }
+    });
+
+    function copyDetailField(field) {
+      const item = dossiers.find(d => d.id === currentDetailId);
+      if (!item) return;
+      if (field === 'bio') {
+        copyTextToClipboard(item.biography || item.shortIntro, `Đã sao chép tiểu sử "${item.name}".`);
+      } else if (field === 'review') {
+        copyTextToClipboard(item.review || '', `Đã sao chép review "${item.name}".`);
+      }
+    }
+
+    function renderDetail(id) {
+      const container = document.getElementById('view-detail');
+      const item = dossiers.find(d => d.id === id);
+      if (!item) {
+        container.innerHTML = `
+          <div class="editor-card" style="text-align:center;padding:34px;">
+            <h3>Hồ sơ OC không tồn tại hoặc đã bị xóa</h3>
+            <button class="btn" style="margin-top:14px;" onclick="navigateTo('library')">Quay về Thư viện</button>
+          </div>`;
+        return;
+      }
+
+      const firstGenre = parseGenres(item.genre)[0] || 'OC';
+
+      container.innerHTML = `
+        <div class="detail-topbar">
+          <button class="btn btn-sm" onclick="navigateTo('library')">&larr; Quay lại Hồ Sơ OC</button>
+          ${isAdmin() ? `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-gold" onclick="openEditEditor('${esc(item.id)}')">Chỉnh sửa OC</button>
+              <button class="btn btn-sm btn-danger" onclick="confirmDeleteDossier('${esc(item.id)}')">Xóa OC</button>
+            </div>
+          ` : ''}
+        </div>
+
+        <article>
+          <div class="dossier-hero">
+            <img class="deco detail-curtain-deco" src="${assetUrl(3)}" alt="" onerror="this.style.display='none'" />
+            <div>
+              <div class="portrait-frame">
+                <img src="${esc(item.portraitUrl)}" alt="${esc(item.name)}" />
+              </div>
+              <div class="dossier-portrait-caption">${esc(item.portraitCaption || ('Chân dung OC — ' + item.name))}</div>
+            </div>
+
+            <div style="min-width:0;">
+              <span class="kicker">SillyTavern OC &bull; ${esc(firstGenre)}</span>
+              <h2 class="page-title" style="color:var(--red-deep);margin-bottom:6px;padding-right:32px;">${esc(item.name)}</h2>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px;">
+                ${renderGenrePills(item.genre, { clickable: true })}
+                ${item.age ? `<span class="meta-text">&bull; ${esc(item.age)}</span>` : ''}
+              </div>
+              <p class="meta-text" style="font-size:15px;color:var(--ink-brown);margin-bottom:${item.exploreLink ? '12px' : '0'};max-width:66ch;">
+                ${esc(item.shortIntro)}
+              </p>
+              ${item.exploreLink ? `<div>${renderExploreLinkButton(item.exploreLink, 'Link Khám Phá / Mở Card', 'btn-explore-lg')}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="detail-popup-triggers">
+            <div class="detail-trigger-card" role="button" tabindex="0" onclick="openOcReaderModal('profile')">
+              <div>
+                <div class="detail-trigger-title">I. Xem Hồ Sơ</div>
+                <p class="detail-trigger-sub">Mở khung đọc Tiểu sử, Bối cảnh &amp; Link OC.</p>
+              </div>
+              <span class="detail-trigger-badge">Mở Khung</span>
+            </div>
+
+            <div class="detail-trigger-card" role="button" tabindex="0" onclick="openOcReaderModal('review')">
+              <div>
+                <div class="detail-trigger-title">II. Xem Review</div>
+                <p class="detail-trigger-sub">Mở khung đọc Ghi chú &amp; Cảm nhận SillyTavern.</p>
+              </div>
+              <span class="detail-trigger-badge">Mở Khung</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function confirmDeleteDossier(id) {
+      if (!isAdmin()) { openAuthModal(); return; }
+      const item = dossiers.find(d => d.id === id);
+      if (!item) return;
+      openConfirmModal(
+        'Xóa hồ sơ OC?',
+        `Bạn có chắc chắn muốn xóa vĩnh viễn OC "${item.name}" khỏi văn khố?`,
+        async () => {
+          try {
+            if (dbConnected) await dbDeleteDossier(id);
+            dossiers = dossiers.filter(d => d.id !== id);
+            saveLocalCache();
+            showToast(`Đã xóa OC "${item.name}".`);
+            navigateTo('library');
+          } catch (err) {
+            showToast('Lỗi khi xóa trên Supabase: ' + err.message);
+          }
+        }
+      );
+    }
+
+    /* ==========================================================
+       VIEW 4: USER PERSONA (UNIFIED OMBRE STRIP UI + AUTO-SAVE)
+    ========================================================== */
+    function loadPersonaDraft() {
+      try {
+        const raw = localStorage.getItem(PERSONA_DRAFT_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function savePersonaDraft() {
+      if (editingPersonaId) return;
+      const nameEl = document.getElementById('p-name');
+      const roleEl = document.getElementById('p-role');
+      const noteEl = document.getElementById('p-note');
+      const contentEl = document.getElementById('p-content');
+      if (!nameEl || !contentEl) return;
+
+      const draft = {
+        name: nameEl.value,
+        role: roleEl ? roleEl.value : '',
+        note: noteEl ? noteEl.value : '',
+        content: contentEl.value
+      };
+      try { localStorage.setItem(PERSONA_DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+      const badge = document.getElementById('persona-draft-status');
+      if (badge) badge.textContent = '● Đã tự động giữ bản nháp';
+    }
+
+    function clearPersonaDraft() {
+      try { localStorage.removeItem(PERSONA_DRAFT_KEY); } catch (e) {}
+    }
+
+    function renderPersonas() {
+      const container = document.getElementById('view-personas');
+      const editingItem = editingPersonaId ? userPersonas.find(p => p.id === editingPersonaId) : null;
+      const draft = !editingItem ? loadPersonaDraft() : null;
+
+      const formName = editingItem ? editingItem.name : (draft ? draft.name : '');
+      const formRole = editingItem ? editingItem.role : (draft ? draft.role : '');
+      const formNote = editingItem ? editingItem.note : (draft ? draft.note : '');
+      const formContent = editingItem ? editingItem.content : (draft ? draft.content : '');
+
+      const roleSet = new Map();
+      userPersonas.forEach(p => {
+        parseGenres(p.role).forEach(r => {
+          const k = r.toLowerCase();
+          if (!roleSet.has(k)) roleSet.set(k, r);
+        });
+      });
+      const roles = Array.from(roleSet.values()).sort((a, b) => a.localeCompare(b, 'vi'));
+
+      const filtered = userPersonas.filter(p => {
+        const q = personaSearchQuery.trim().toLowerCase();
+        if (q) {
+          const hay = [p.name, p.role, p.note, p.content].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (personaRoleFilter !== 'ALL') {
+          const pRoles = parseGenres(p.role).map(r => r.toLowerCase());
+          if (!pRoles.includes(personaRoleFilter.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <img class="deco" style="width:26px;height:auto;" src="${assetUrl(5)}" alt="" onerror="this.style.display='none'" />
+            <div>
+              <span class="kicker">SillyTavern Persona &bull; Tự động lưu</span>
+              <h2 class="page-title">Lưu Trữ Nhanh Profile User</h2>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="vault-autosave-badge">${dbConnected ? '● Tự động lưu Web (Supabase)' : '● Lưu trên thiết bị'}</span>
+            ${isAdmin()
+              ? `<button class="btn btn-primary" onclick="openPersonaForm()">+ Thêm Profile User</button>`
+              : `<button class="btn btn-gold" onclick="openAuthModal()">Đăng nhập để thêm / lưu Web</button>`}
+          </div>
+        </div>
+
+        ${(isAdmin() && personaFormOpen) ? `
+          <form class="vault-form-panel" onsubmit="handleSavePersona(event)">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <span class="kicker" style="margin-bottom:0;">${editingItem ? 'Chỉnh Sửa User Persona' : 'Tạo User Persona Mới'}</span>
+              <span id="persona-draft-status" class="meta-text" style="color:var(--red-deep);">${draft ? '● Đã khôi phục bản nháp tự lưu' : '● Tự động giữ nháp khi đang nhập'}</span>
+            </div>
+            <div class="editor-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="p-name">Tên Persona *</label>
+                <input id="p-name" class="input-editorial" required value="${esc(formName)}" oninput="savePersonaDraft()" placeholder="Tên nhân vật bạn nhập vai..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-role">Vai trò / Nhãn (phân cách dấu phẩy)</label>
+                <input id="p-role" class="input-editorial" value="${esc(formRole)}" oninput="savePersonaDraft()" placeholder="VD: Cổ đại, Sư đệ, Hiện đại..." />
+              </div>
+              <div class="field-group full-span">
+                <label class="field-label" for="p-note">Mô tả ngắn / Ghi chú</label>
+                <input id="p-note" class="input-editorial" value="${esc(formNote)}" oninput="savePersonaDraft()" placeholder="Dùng ghép với OC nào, xưng hô..." />
+              </div>
+              <div class="field-group full-span">
+                <label class="field-label" for="p-content">Nội dung Profile User (dùng dán vào SillyTavern) *</label>
+                <textarea id="p-content" class="textarea-editorial" required style="min-height:150px;" oninput="savePersonaDraft()" placeholder="Dán toàn bộ mô tả ngoại hình, tính cách, bối cảnh User Persona của bạn tại đây...">${esc(formContent)}</textarea>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-sm" onclick="closePersonaForm()">Hủy</button>
+              <button id="save-persona-btn" type="submit" class="btn btn-sm btn-primary">${editingItem ? 'Lưu Thay Đổi' : 'Lưu Lên Web'}</button>
+            </div>
+          </form>
+        ` : ''}
+
+        <div class="vault-controls-stack">
+          <input
+            id="persona-search"
+            class="vault-pill-search"
+            type="text"
+            value="${esc(personaSearchQuery)}"
+            placeholder="Tìm kiếm tên Persona, vai trò hoặc nội dung..."
+            oninput="updatePersonaFilter('search', this.value)"
+          />
+
+          <div class="vault-filter-bar">
+            <span class="meta-text">
+              Hiển thị <strong>${filtered.length}</strong> / ${userPersonas.length} profile user.
+              ${(personaSearchQuery || personaRoleFilter !== 'ALL')
+                ? `<button class="btn btn-sm" style="margin-left:8px;" onclick="personaSearchQuery='';personaRoleFilter='ALL';renderPersonas();">Đặt lại</button>`
+                : ''}
+            </span>
+
+            <div class="vault-filter-selects">
+              <select id="persona-role-filter" class="vault-select" aria-label="Lọc theo vai trò Persona" onchange="updatePersonaFilter('role', this.value)">
+                <option value="ALL">Vai trò: Tất cả</option>
+                ${roles.map(r => `<option value="${esc(r)}" ${personaRoleFilter.toLowerCase() === r.toLowerCase() ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        ${userPersonas.length === 0 ? `
+          <div class="editor-card" style="text-align:center;padding:38px 20px;">
+            <img class="deco" style="width:52px;height:auto;margin:0 auto 10px;" src="${assetUrl(14)}" alt="" onerror="this.style.display='none'" />
+            <h3 style="font-size:21px;margin-bottom:6px;">Chưa có Profile User nào</h3>
+            <p class="meta-text" style="max-width:460px;margin:0 auto 16px;">
+              Khu vực này để trống cho bạn tự tạo và lưu các User Persona dùng trong SillyTavern (tự động lưu lên Web &amp; thiết bị).
+            </p>
+            ${isAdmin()
+              ? `<button class="btn btn-primary" onclick="openPersonaForm()">+ Tự Tạo Profile User Đầu Tiên</button>`
+              : `<button class="btn btn-gold" onclick="openAuthModal()">Đăng nhập để tạo</button>`}
+          </div>
+        ` : (filtered.length === 0 ? `
+          <div class="editor-card" style="text-align:center;padding:30px;">
+            <p class="meta-text" style="margin-bottom:10px;">Không tìm thấy Profile User phù hợp.</p>
+            <button class="btn btn-sm" onclick="personaSearchQuery='';personaRoleFilter='ALL';renderPersonas();">Xem tất cả</button>
+          </div>
+        ` : `
+          <div class="ombre-strip-list">
+            ${filtered.map(p => {
+              const descText = p.note || p.content;
+              return `
+                <article class="ombre-strip-card" onclick="openPersonaDetail('${esc(p.id)}')">
+                  <div class="ombre-strip-body">
+                    <div class="ombre-strip-title-row">
+                      <span class="ombre-strip-name">${esc(p.name)}</span>
+                      ${p.role ? renderGenrePills(p.role, { ombre: true }) : ''}
+                    </div>
+                    <p class="ombre-strip-desc">${esc(descText)}</p>
+                  </div>
+                  <div class="ombre-strip-action">
+                    <span>XEM<br/>PROFILE</span>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `)}
+      `;
+    }
+
+    function openPersonaDetail(id) {
+      const p = userPersonas.find(item => item.id === id);
+      if (!p) return;
+      const modal = document.getElementById('vault-detail-modal');
+      const box = document.getElementById('vault-detail-content');
+
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;">
+          <div>
+            <span class="kicker" style="margin-bottom:4px;">User Persona &bull; SillyTavern</span>
+            <h3 style="font-size:clamp(20px,2.4vw,27px);color:var(--red-deep);line-height:1.2;">${esc(p.name)}</h3>
+            ${p.role ? `<div style="margin-top:6px;">${renderGenrePills(p.role)}</div>` : ''}
+          </div>
+          <button type="button" class="modal-close-x" aria-label="Đóng" title="Đóng" onclick="closeVaultDetailModal()">&times;</button>
+        </div>
+
+        ${p.note ? `<p class="meta-text" style="font-size:14.5px;color:var(--ink-brown);margin-bottom:8px;"><strong>Ghi chú:</strong> ${esc(p.note)}</p>` : ''}
+
+        <div class="vault-detail-body-box">${esc(p.content)}</div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border-hairline);padding-top:12px;">
+          <button class="btn btn-primary" onclick="copyPersonaContent('${esc(p.id)}')">Sao chép Persona ngay</button>
+          ${isAdmin() ? `
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-gold" onclick="closeVaultDetailModal();editPersona('${esc(p.id)}')">Sửa</button>
+              <button class="btn btn-sm btn-danger" onclick="closeVaultDetailModal();deletePersona('${esc(p.id)}')">Xóa</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      modal.classList.add('open');
+    }
+
+    function updatePersonaFilter(type, val) {
+      if (type === 'search') personaSearchQuery = val;
+      if (type === 'role') personaRoleFilter = val;
+      const activeId = document.activeElement && document.activeElement.id;
+      const pos = document.activeElement && document.activeElement.selectionStart;
+      renderPersonas();
+      if (activeId === 'persona-search') {
+        const el = document.getElementById('persona-search');
+        if (el) { el.focus(); if (typeof pos === 'number') el.setSelectionRange(pos, pos); }
+      }
+    }
+
+    function openPersonaForm() {
+      if (!isAdmin()) { openAuthModal(); return; }
+      editingPersonaId = null;
+      personaFormOpen = true;
+      renderPersonas();
+    }
+
+    function editPersona(id) {
+      if (!isAdmin()) { openAuthModal(); return; }
+      editingPersonaId = id;
+      personaFormOpen = true;
+      renderPersonas();
+    }
+
+    function closePersonaForm() {
+      editingPersonaId = null;
+      personaFormOpen = false;
+      renderPersonas();
+    }
+
+    async function handleSavePersona(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+      const btn = document.getElementById('save-persona-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang lưu...'; }
+
+      const name = document.getElementById('p-name').value.trim();
+      const role = parseGenres(document.getElementById('p-role').value).join(', ');
+      const content = document.getElementById('p-content').value.trim();
+      const note = document.getElementById('p-note').value.trim();
+      if (!name || !content) return;
+
+      const now = new Date().toISOString();
+      const isEdit = Boolean(editingPersonaId);
+      const existing = isEdit ? userPersonas.find(p => p.id === editingPersonaId) : null;
+      const item = {
+        id: isEdit ? editingPersonaId : ('__st_persona__' + Date.now()),
+        name, role, content, note,
+        createdAt: existing ? existing.createdAt : now,
+        updatedAt: now
+      };
+
+      if (isEdit) {
+        const idx = userPersonas.findIndex(p => p.id === editingPersonaId);
+        if (idx !== -1) userPersonas[idx] = item;
+      } else {
+        userPersonas.unshift(item);
+        clearPersonaDraft();
+      }
+      saveUserPersonas();
+
+      try {
+        await dbUpsertRawRow(personaToDbRow(item), isEdit, false);
+        dbConnected = true;
+        showToast('Đã tự động lưu User Persona lên Web & Thiết bị.');
+      } catch (err) {
+        showToast('Đã lưu trên thiết bị (chưa đồng bộ được Web: ' + err.message + ').');
+      }
+
+      editingPersonaId = null;
+      personaFormOpen = false;
+      renderPersonas();
+    }
+
+    function copyPersonaContent(id) {
+      const p = userPersonas.find(item => item.id === id);
+      if (p) copyTextToClipboard(p.content, `Đã sao chép Persona "${p.name}".`);
+    }
+
+    function deletePersona(id) {
+      if (!isAdmin()) return;
+      const p = userPersonas.find(item => item.id === id);
+      if (!p) return;
+      openConfirmModal('Xóa Profile User?', `Xóa vĩnh viễn "${p.name}"?`, async () => {
+        try {
+          if (dbConnected) await dbDeleteDossier(id);
+        } catch (e) {}
+        userPersonas = userPersonas.filter(item => item.id !== id);
+        saveUserPersonas();
+        renderPersonas();
+        showToast('Đã xóa Profile User.');
+      });
+    }
+
+    /* ==========================================================
+       VIEW 5: LƯU TRỮ LỆNH (UNIFIED OMBRE STRIPS + AUTO-SAVE)
+    ========================================================== */
+    function loadCommandDraft() {
+      try {
+        const raw = localStorage.getItem(COMMAND_DRAFT_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function saveCommandDraft() {
+      if (editingCommandId) return;
+      const titleEl = document.getElementById('c-title');
+      const catEl = document.getElementById('c-category');
+      const descEl = document.getElementById('c-desc');
+      const cmdEl = document.getElementById('c-command');
+      if (!titleEl || !cmdEl) return;
+
+      const draft = {
+        title: titleEl.value,
+        category: catEl ? catEl.value : '',
+        shortDesc: descEl ? descEl.value : '',
+        command: cmdEl.value
+      };
+      try { localStorage.setItem(COMMAND_DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+      const badge = document.getElementById('cmd-draft-status');
+      if (badge) badge.textContent = '● Đã tự động giữ bản nháp';
+    }
+
+    function clearCommandDraft() {
+      try { localStorage.removeItem(COMMAND_DRAFT_KEY); } catch (e) {}
+    }
+
+    function renderCommands() {
+      const container = document.getElementById('view-commands');
+      const editingCmd = editingCommandId ? stCommands.find(c => c.id === editingCommandId) : null;
+      const draft = !editingCmd ? loadCommandDraft() : null;
+
+      const formTitle = editingCmd ? editingCmd.title : (draft ? draft.title : '');
+      const formCat = editingCmd ? editingCmd.category : (draft ? draft.category : '');
+      const formDesc = editingCmd ? (editingCmd.shortDesc || editingCmd.note || '') : (draft ? draft.shortDesc : '');
+      const formCmd = editingCmd ? editingCmd.command : (draft ? draft.command : '');
+
+      const catMap = new Map();
+      stCommands.forEach(c => {
+        parseGenres(c.category).forEach(cat => {
+          const k = cat.toLowerCase();
+          if (!catMap.has(k)) catMap.set(k, cat);
+        });
+      });
+      const categories = Array.from(catMap.values()).sort((a, b) => a.localeCompare(b, 'vi'));
+
+      const filtered = stCommands.filter(c => {
+        const q = commandSearchQuery.trim().toLowerCase();
+        if (q) {
+          const hay = [c.title, c.category, c.shortDesc, c.note, c.command].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (commandCategoryFilter !== 'ALL') {
+          const itemCats = parseGenres(c.category).map(cat => cat.toLowerCase());
+          if (!itemCats.includes(commandCategoryFilter.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <img class="deco" style="width:24px;height:auto;" src="${assetUrl(17)}" alt="" onerror="this.style.display='none'" />
+            <div>
+              <span class="kicker">SillyTavern Commands &bull; Tự động lưu</span>
+              <h2 class="page-title">Kho Lưu Trữ Lệnh</h2>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="vault-autosave-badge">${dbConnected ? '● Tự động lưu Web (Supabase)' : '● Lưu trên thiết bị'}</span>
+            ${isAdmin()
+              ? `<button class="btn btn-primary" onclick="openCommandForm()">+ Thêm Lệnh</button>`
+              : `<button class="btn btn-gold" onclick="openAuthModal()">Đăng nhập để thêm / lưu Web</button>`}
+          </div>
+        </div>
+
+        ${(isAdmin() && commandFormOpen) ? `
+          <form class="vault-form-panel" onsubmit="handleSaveCommand(event)">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <span class="kicker" style="margin-bottom:0;">${editingCmd ? 'Chỉnh Sửa Lệnh' : 'Lưu Lệnh Mới'}</span>
+              <span id="cmd-draft-status" class="meta-text" style="color:var(--red-deep);">${draft ? '● Đã khôi phục bản nháp tự lưu' : '● Tự động giữ nháp khi đang nhập'}</span>
+            </div>
+            <div class="editor-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="c-title">Tên lệnh *</label>
+                <input id="c-title" class="input-editorial" required value="${esc(formTitle)}" oninput="saveCommandDraft()" placeholder="VD: Tóm tắt ký ức / Ép ngôi kể..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="c-category">Thể loại (phân cách dấu phẩy)</label>
+                <input id="c-category" class="input-editorial" value="${esc(formCat)}" oninput="saveCommandDraft()" placeholder="VD: Slash Command, System, OOC..." />
+              </div>
+              <div class="field-group full-span">
+                <label class="field-label" for="c-desc">Mô tả ngắn</label>
+                <input id="c-desc" class="input-editorial" value="${esc(formDesc)}" oninput="saveCommandDraft()" placeholder="Mô tả ngắn hiển thị ngoài danh sách..." />
+              </div>
+              <div class="field-group full-span">
+                <label class="field-label" for="c-command">Nội dung lệnh *</label>
+                <textarea id="c-command" class="textarea-editorial" required style="min-height:140px;" oninput="saveCommandDraft()" placeholder="Dán câu lệnh SillyTavern (/sys, {{user}}, prompt...) vào đây...">${esc(formCmd)}</textarea>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-sm" onclick="closeCommandForm()">Hủy</button>
+              <button id="save-cmd-btn" type="submit" class="btn btn-sm btn-primary">${editingCmd ? 'Lưu Thay Đổi' : 'Lưu Lệnh Lên Web'}</button>
+            </div>
+          </form>
+        ` : ''}
+
+        <div class="vault-controls-stack">
+          <input
+            id="cmd-search"
+            class="vault-pill-search"
+            type="text"
+            value="${esc(commandSearchQuery)}"
+            placeholder="Tìm kiếm tên lệnh, mô tả hoặc nội dung..."
+            oninput="updateCommandFilter('search', this.value)"
+          />
+
+          <div class="vault-filter-bar">
+            <span class="meta-text">
+              Hiển thị <strong>${filtered.length}</strong> / ${stCommands.length} lệnh.
+              ${(commandSearchQuery || commandCategoryFilter !== 'ALL')
+                ? `<button class="btn btn-sm" style="margin-left:8px;" onclick="commandSearchQuery='';commandCategoryFilter='ALL';renderCommands();">Đặt lại</button>`
+                : ''}
+            </span>
+
+            <div class="vault-filter-selects">
+              <select id="cmd-cat" class="vault-select" aria-label="Lọc theo thể loại lệnh" onchange="updateCommandFilter('cat', this.value)">
+                <option value="ALL">Thể loại: Tất cả</option>
+                ${categories.map(cat => `<option value="${esc(cat)}" ${commandCategoryFilter.toLowerCase() === cat.toLowerCase() ? 'selected' : ''}>${esc(cat)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        ${stCommands.length === 0 ? `
+          <div class="editor-card" style="text-align:center;padding:38px 20px;">
+            <img class="deco" style="width:52px;height:auto;margin:0 auto 10px;" src="${assetUrl(12)}" alt="" onerror="this.style.display='none'" />
+            <h3 style="font-size:21px;margin-bottom:6px;">Chưa có lệnh nào được lưu</h3>
+            <p class="meta-text" style="max-width:460px;margin:0 auto 16px;">
+              Bạn có thể tự lưu các slash command, OOC prompt, preset của SillyTavern tại đây; dữ liệu sẽ tự động lưu lên Web (Supabase) &amp; thiết bị.
+            </p>
+            ${isAdmin()
+              ? `<button class="btn btn-primary" onclick="openCommandForm()">+ Tự Lưu Lệnh Đầu Tiên</button>`
+              : `<button class="btn btn-gold" onclick="openAuthModal()">Đăng nhập để tạo</button>`}
+          </div>
+        ` : (filtered.length === 0 ? `
+          <div class="editor-card" style="text-align:center;padding:30px;">
+            <p class="meta-text" style="margin-bottom:10px;">Không tìm thấy lệnh phù hợp.</p>
+            <button class="btn btn-sm" onclick="commandSearchQuery='';commandCategoryFilter='ALL';renderCommands();">Xem tất cả lệnh</button>
+          </div>
+        ` : `
+          <div class="ombre-strip-list">
+            ${filtered.map(c => {
+              const shortText = c.shortDesc || c.note || c.command;
+              return `
+                <article class="ombre-strip-card" onclick="openCommandDetail('${esc(c.id)}')">
+                  <div class="ombre-strip-body">
+                    <div class="ombre-strip-title-row">
+                      <span class="ombre-strip-name">${esc(c.title)}</span>
+                      ${c.category ? renderGenrePills(c.category, { ombre: true }) : ''}
+                    </div>
+                    <p class="ombre-strip-desc">${esc(shortText)}</p>
+                  </div>
+                  <div class="ombre-strip-action">
+                    <span>XEM<br/>LỆNH</span>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `)}
+      `;
+    }
+
+    function openCommandDetail(id) {
+      const cmd = stCommands.find(c => c.id === id);
+      if (!cmd) return;
+      const modal = document.getElementById('vault-detail-modal');
+      const box = document.getElementById('vault-detail-content');
+      const desc = cmd.shortDesc || cmd.note || '';
+
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;">
+          <div>
+            <span class="kicker" style="margin-bottom:4px;">Lệnh SillyTavern</span>
+            <h3 style="font-size:clamp(20px,2.4vw,27px);color:var(--red-deep);line-height:1.2;">${esc(cmd.title)}</h3>
+            ${cmd.category ? `<div style="margin-top:6px;">${renderGenrePills(cmd.category)}</div>` : ''}
+          </div>
+          <button type="button" class="modal-close-x" aria-label="Đóng" title="Đóng" onclick="closeVaultDetailModal()">&times;</button>
+        </div>
+
+        ${desc ? `<p class="meta-text" style="font-size:14.5px;color:var(--ink-brown);margin-bottom:8px;">${esc(desc)}</p>` : ''}
+
+        <div class="vault-detail-body-box">${esc(cmd.command)}</div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border-hairline);padding-top:12px;">
+          <button class="btn btn-primary" onclick="copyStCommand('${esc(cmd.id)}')">Sao chép lệnh ngay</button>
+          ${isAdmin() ? `
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-gold" onclick="closeVaultDetailModal();editCommand('${esc(cmd.id)}')">Sửa</button>
+              <button class="btn btn-sm btn-danger" onclick="closeVaultDetailModal();deleteCommand('${esc(cmd.id)}')">Xóa</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      modal.classList.add('open');
+    }
+
+    function closeVaultDetailModal() {
+      const modal = document.getElementById('vault-detail-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    document.getElementById('vault-detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'vault-detail-modal') closeVaultDetailModal();
+    });
+
+    function updateCommandFilter(type, val) {
+      if (type === 'search') commandSearchQuery = val;
+      if (type === 'cat') commandCategoryFilter = val;
+      const activeId = document.activeElement && document.activeElement.id;
+      const pos = document.activeElement && document.activeElement.selectionStart;
+      renderCommands();
+      if (activeId === 'cmd-search') {
+        const el = document.getElementById('cmd-search');
+        if (el) { el.focus(); if (typeof pos === 'number') el.setSelectionRange(pos, pos); }
+      }
+    }
+
+    function openCommandForm() {
+      if (!isAdmin()) { openAuthModal(); return; }
+      editingCommandId = null;
+      commandFormOpen = true;
+      renderCommands();
+    }
+
+    function editCommand(id) {
+      if (!isAdmin()) { openAuthModal(); return; }
+      editingCommandId = id;
+      commandFormOpen = true;
+      renderCommands();
+    }
+
+    function closeCommandForm() {
+      editingCommandId = null;
+      commandFormOpen = false;
+      renderCommands();
+    }
+
+    async function handleSaveCommand(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+      const btn = document.getElementById('save-cmd-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang lưu...'; }
+
+      const title = document.getElementById('c-title').value.trim();
+      const category = parseGenres(document.getElementById('c-category').value).join(', ');
+      const shortDesc = document.getElementById('c-desc').value.trim();
+      const command = document.getElementById('c-command').value;
+      if (!title || !command.trim()) return;
+
+      const now = new Date().toISOString();
+      const isEdit = Boolean(editingCommandId);
+      const existing = isEdit ? stCommands.find(c => c.id === editingCommandId) : null;
+      const item = {
+        id: isEdit ? editingCommandId : ('__st_cmd__' + Date.now()),
+        title, category, shortDesc, command,
+        createdAt: existing ? existing.createdAt : now,
+        updatedAt: now
+      };
+
+      if (isEdit) {
+        const idx = stCommands.findIndex(c => c.id === editingCommandId);
+        if (idx !== -1) stCommands[idx] = item;
+      } else {
+        stCommands.unshift(item);
+        clearCommandDraft();
+      }
+      saveStCommands();
+
+      try {
+        await dbUpsertRawRow(commandToDbRow(item), isEdit, false);
+        dbConnected = true;
+        showToast('Đã tự động lưu lệnh lên Web (Supabase) & Thiết bị.');
+      } catch (err) {
+        showToast('Đã lưu trên thiết bị (chưa đồng bộ Web: ' + err.message + ').');
+      }
+
+      editingCommandId = null;
+      commandFormOpen = false;
+      renderCommands();
+    }
+
+    function copyStCommand(id) {
+      const c = stCommands.find(item => item.id === id);
+      if (c) copyTextToClipboard(c.command, `Đã sao chép lệnh "${c.title}".`);
+    }
+
+    function deleteCommand(id) {
+      if (!isAdmin()) return;
+      const c = stCommands.find(item => item.id === id);
+      if (!c) return;
+      openConfirmModal('Xóa lệnh đã lưu?', `Xóa vĩnh viễn lệnh "${c.title}"?`, async () => {
+        try {
+          if (dbConnected) await dbDeleteDossier(id);
+        } catch (e) {}
+        stCommands = stCommands.filter(item => item.id !== id);
+        saveStCommands();
+        renderCommands();
+        showToast('Đã xóa lệnh.');
+      });
+    }
+
+    /* ==========================================================
+       VIEW 6: EDITOR (ADMIN ONLY)
+    ========================================================== */
+    function renderEditor() {
+      if (!isAdmin()) return;
+      const container = document.getElementById('view-editor');
+      const existing = editingId ? dossiers.find(d => d.id === editingId) : null;
+
+      const data = existing || {
+        name: '',
+        genre: '',
+        age: '',
+        exploreLink: '',
+        shortIntro: '',
+        quote: '',
+        biography: '',
+        review: '',
+        portraitUrl: makeEditorialPortraitSVG('OC', '#EFE1C6', '#7B1E2B', 0),
+        portraitCaption: '',
+        featured: false
+      };
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div>
+            <span class="kicker">${existing ? 'Cập Nhật Hồ Sơ OC' : 'Tạo OC Mới Cho SillyTavern'}</span>
+            <h2 class="page-title">${existing ? 'Biên Tập OC: ' + esc(existing.name) : 'Biên Tập Hồ Sơ OC Mới'}</h2>
+          </div>
+          <button class="btn" onclick="navigateTo('${existing ? 'detail' : 'library'}', '${existing ? esc(existing.id) : ''}')">Hủy &amp; Quay lại</button>
+        </div>
+
+        <form id="dossier-form" class="editor-layout" onsubmit="handleSaveDossier(event)">
+          <div class="editor-card">
+            <span class="kicker">Phần I &bull; Thông Tin Cơ Bản OC</span>
+            <div class="editor-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="f-name">Tên OC *</label>
+                <input id="f-name" class="input-editorial" required value="${esc(data.name)}" placeholder="Ví dụ: Trác Huân Duật" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-genre">Thể loại * (phân cách bằng dấu phẩy)</label>
+                <input id="f-genre" class="input-editorial" required value="${esc(data.genre)}" placeholder="Ví dụ: Cổ đại, Ngược, Thanh mai trúc mã" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-age">Tuổi</label>
+                <input id="f-age" class="input-editorial" value="${esc(data.age)}" placeholder="Ví dụ: 20 tuổi, Không rõ..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-explore-link">Link khám phá / Link Card</label>
+                <input id="f-explore-link" type="url" class="input-editorial" value="${esc(data.exploreLink)}" placeholder="https://..." />
+              </div>
+              <div class="field-group full-span">
+                <label class="field-label" for="f-intro">Giới thiệu ngắn *</label>
+                <textarea id="f-intro" class="textarea-editorial" required style="min-height:80px;">${esc(data.shortIntro)}</textarea>
+              </div>
+              <div class="field-group full-span">
+                <label class="field-label" for="f-quote">Trích dẫn / Câu nói tiêu biểu</label>
+                <input id="f-quote" class="input-editorial" value="${esc(data.quote)}" placeholder="“Câu thoại đặc trưng của OC...”" />
+              </div>
+              <div class="field-group full-span">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                  <input id="f-featured" type="checkbox" ${data.featured ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--red-deep);" />
+                  <span class="field-label">Đặt làm OC Tiêu Điểm trên Trang Nhất</span>
+                </label>
+              </div>
+            </div>
+
+            <hr class="double-rule" style="margin:20px 0;" />
+            <span class="kicker">Phần II &bull; Tiểu Sử &amp; Thiết Lập OC</span>
+            <div class="editor-form-grid">
+              <div class="field-group full-span">
+                <label class="field-label" for="f-biography">Tiểu sử nhân vật</label>
+                <textarea id="f-biography" class="textarea-editorial" style="min-height:150px;" placeholder="Ghi chép xuất thân, tính cách, thiết lập thế giới...">${esc(data.biography)}</textarea>
+              </div>
+            </div>
+
+            <hr class="double-rule" style="margin:20px 0;" />
+            <span class="kicker">Phần III &bull; Review / Ghi Chú Phụ (Tùy Chọn)</span>
+            <div class="editor-form-grid">
+              <div class="field-group full-span">
+                <label class="field-label" for="f-review">Ghi chú cảm nhận / Lưu ý khi RP</label>
+                <textarea id="f-review" class="textarea-editorial" style="min-height:130px;" placeholder="Ghi chú riêng khi chat SillyTavern hoặc review ngắn (nếu có)...">${esc(data.review)}</textarea>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn" onclick="navigateTo('library')">Hủy bỏ</button>
+              <button id="save-dossier-btn" type="submit" class="btn btn-primary">${existing ? 'Lưu Thay Đổi' : 'Lưu &amp; Đăng OC'}</button>
+            </div>
+          </div>
+
+          <aside class="image-url-studio">
+            <span class="kicker">Avatar OC &amp; Chuyển Ảnh Thành URL</span>
+            <p class="meta-text" style="margin-bottom:12px;">
+              Tải ảnh từ thiết bị để tự động nén và chuyển sang <strong>Data URL</strong>, hoặc dán đường dẫn ảnh bên ngoài.
+            </p>
+
+            <div class="image-preview-box">
+              <img id="editor-img-preview" src="${esc(data.portraitUrl)}" alt="Xem trước avatar" onerror="this.src=makeEditorialPortraitSVG('ERR','#F5E4DE','#C73532',0)" />
+            </div>
+
+            <div class="field-group" style="margin-bottom:12px;">
+              <label class="field-label" for="f-img-file">1. Tải ảnh từ thiết bị (tạo Data URL)</label>
+              <input id="f-img-file" type="file" accept="image/*" class="input-editorial" style="padding:7px;" onchange="handleImageUpload(this, 'f-portrait-url', 'editor-img-preview', 'editor-url-note')" />
+            </div>
+
+            <div class="field-group" style="margin-bottom:12px;">
+              <label class="field-label" for="f-portrait-url">2. URL ảnh (Data URL hoặc URL ngoài)</label>
+              <div class="url-output-row">
+                <input id="f-portrait-url" class="input-editorial" value="${esc(data.portraitUrl)}" oninput="updatePreviewFromUrl('f-portrait-url', 'editor-img-preview')" placeholder="https://... hoặc data:image/..." />
+                <button type="button" class="btn btn-sm" onclick="copyUrlFromInput('f-portrait-url')">Sao chép</button>
+              </div>
+              <div id="editor-url-note" class="meta-text" style="margin-top:6px;">
+                Lưu ý: Data URL là dữ liệu mã hóa cục bộ (không phải liên kết Internet công khai).
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:12px;">
+              <label class="field-label" for="f-portrait-caption">Chú thích avatar</label>
+              <input id="f-portrait-caption" class="input-editorial" value="${esc(data.portraitCaption)}" placeholder="Mô tả ngắn dưới khung ảnh..." />
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" onclick="applyDefaultPortrait('f-portrait-url', 'editor-img-preview')">Dùng ảnh mặc định</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="clearPortrait('f-portrait-url', 'editor-img-preview')">Xóa ảnh</button>
+            </div>
+          </aside>
+        </form>
+
+        <div class="backup-strip">
+          <div>
+            <span class="db-status-pill">${dbConnected ? '● SUPABASE ĐÃ KẾT NỐI' : '○ NGOẠI TUYẾN'} &mdash; ${esc(dbSyncStatus)}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="fetchDossiersFromSupabase()">Đồng bộ Supabase</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="exportBackupJSON()">Xuất JSON toàn bộ</button>
+            <label class="btn btn-sm btn-gold" style="cursor:pointer;">
+              Nhập JSON
+              <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJSON(this)" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleSaveDossier(e) {
+      e.preventDefault();
+      if (!isAdmin()) { openAuthModal(); return; }
+
+      const saveBtn = document.getElementById('save-dossier-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Đang lưu...';
+
+      const nowIso = new Date().toISOString();
+      const nameVal = document.getElementById('f-name').value.trim();
+      const rawGenre = document.getElementById('f-genre').value;
+      const cleanGenre = parseGenres(rawGenre).join(', ');
+      const initials = nameVal.split(/\s+/).map(w => w[0] || '').join('').slice(0, 3).toUpperCase() || 'OC';
+      const portraitVal = document.getElementById('f-portrait-url').value.trim() || makeEditorialPortraitSVG(initials, '#EFE1C6', '#7B1E2B', 0);
+      const isFeatured = document.getElementById('f-featured').checked;
+
+      const existing = editingId ? dossiers.find(d => d.id === editingId) : null;
+      const payload = {
+        id: editingId || ('char-' + Date.now()),
+        name: nameVal,
+        genre: cleanGenre,
+        age: document.getElementById('f-age').value.trim(),
+        exploreLink: document.getElementById('f-explore-link').value.trim(),
+        shortIntro: document.getElementById('f-intro').value.trim(),
+        quote: document.getElementById('f-quote').value.trim(),
+        biography: document.getElementById('f-biography').value.trim(),
+        review: document.getElementById('f-review').value.trim(),
+        portraitUrl: portraitVal,
+        portraitCaption: document.getElementById('f-portrait-caption').value.trim(),
+        featured: isFeatured,
+        createdAt: existing ? existing.createdAt : nowIso,
+        updatedAt: nowIso
+      };
+
+      try {
+        await dbUpsertDossier(payload, Boolean(editingId));
+        dbConnected = true;
+
+        if (isFeatured) dossiers.forEach(d => { d.featured = false; });
+        if (editingId) {
+          const idx = dossiers.findIndex(d => d.id === editingId);
+          if (idx !== -1) dossiers[idx] = payload;
+        } else {
+          dossiers.unshift(payload);
+        }
+        saveLocalCache();
+        showToast(editingId ? 'Đã cập nhật OC lên Supabase.' : 'Đã lưu OC mới lên Supabase.');
+        editingId = null;
+        openCharacterDetail(payload.id);
+      } catch (err) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = editingId ? 'Lưu Thay Đổi' : 'Lưu & Đăng OC';
+        showToast('Lỗi lưu Supabase: ' + err.message);
+      }
+    }
+
+    /* ==========================================================
+       IMAGE TO DATA URL COMPRESSION
+    ========================================================== */
+    function handleImageUpload(fileInput, urlInputId, previewImgId, noteId) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const MAX_DIM = 720;
+          let width = img.width;
+          let height = img.height;
+          if (width > MAX_DIM || height > MAX_DIM) {
+            if (width > height) {
+              height = Math.round((height * MAX_DIM) / width);
+              width = MAX_DIM;
+            } else {
+              width = Math.round((width * MAX_DIM) / height);
+              height = MAX_DIM;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const urlInput = document.getElementById(urlInputId);
+          const previewEl = document.getElementById(previewImgId);
+          if (urlInput) urlInput.value = compressedDataUrl;
+          if (previewEl) previewEl.src = compressedDataUrl;
+
+          const kb = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+          if (noteId && document.getElementById(noteId)) {
+            document.getElementById(noteId).innerHTML = `Đã nén &amp; tạo Data URL (<strong>~${kb} KB</strong>, ${width}&times;${height}px). Lưu ý: đây là dữ liệu mã hóa cục bộ, không phải link Internet công khai.`;
+          }
+          showToast('Đã chuyển ảnh thành Data URL (~' + kb + ' KB).');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePreviewFromUrl(urlInputId, previewImgId) {
+      const val = document.getElementById(urlInputId).value.trim();
+      const img = document.getElementById(previewImgId);
+      if (val && img) img.src = val;
+    }
+
+    function copyUrlFromInput(inputId) {
+      const input = document.getElementById(inputId);
+      if (!input || !input.value.trim()) {
+        showToast('Chưa có URL ảnh để sao chép.');
+        return;
+      }
+      copyTextToClipboard(input.value, 'Đã sao chép URL ảnh.');
+    }
+
+    function applyDefaultPortrait(urlInputId, previewImgId) {
+      const nameInput = document.getElementById('f-name');
+      const initials = nameInput && nameInput.value.trim()
+        ? nameInput.value.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 3).toUpperCase()
+        : 'OC';
+      const svgUrl = makeEditorialPortraitSVG(initials, '#EFE1C6', '#7B1E2B', Math.floor(Math.random() * 4));
+      document.getElementById(urlInputId).value = svgUrl;
+      document.getElementById(previewImgId).src = svgUrl;
+      showToast('Đã tạo avatar phác họa mặc định.');
+    }
+
+    function clearPortrait(urlInputId, previewImgId) {
+      const placeholder = makeEditorialPortraitSVG('TRỐNG', '#FFF9ED', '#786B63', 0);
+      document.getElementById(urlInputId).value = '';
+      document.getElementById(previewImgId).src = placeholder;
+      showToast('Đã gỡ URL ảnh hiện tại.');
+    }
+
+    /* ==========================================================
+       JSON BACKUP & RESTORE
+    ========================================================== */
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify({
+        source: 'KHÓI LỬA NHÂN GIAN — SILLYTAVERN ARCHIVE',
+        exportedAt: new Date().toISOString(),
+        dossiers,
+        userPersonas,
+        stCommands
+      }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sillytavern-archive-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất tệp sao lưu JSON.');
+    }
+
+    function importBackupJSON(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const list = Array.isArray(parsed) ? parsed : (parsed.dossiers || []);
+          const pList = Array.isArray(parsed.userPersonas) ? parsed.userPersonas : null;
+          const cList = Array.isArray(parsed.stCommands) ? parsed.stCommands : null;
+
+          openConfirmModal(
+            'Khôi phục dữ liệu từ JSON?',
+            `Tìm thấy ${list.length} OC${pList ? `, ${pList.length} Persona` : ''}${cList ? `, ${cList.length} Lệnh` : ''}. Tiến hành nhập vào văn khố?`,
+            async () => {
+              let okCount = 0;
+              for (const raw of list) {
+                const item = fromDbRow(raw);
+                const exists = dossiers.some(d => d.id === item.id);
+                try { await dbUpsertDossier(item, exists); okCount++; } catch (e) {}
+              }
+              if (pList) {
+                for (const p of pList) {
+                  const item = { ...p, id: String(p.id).startsWith('__st_persona__') ? p.id : ('__st_persona__' + p.id) };
+                  try { await dbUpsertRawRow(personaToDbRow(item), false, false); } catch (e) {}
+                }
+                userPersonas = pList; saveUserPersonas();
+              }
+              if (cList) {
+                for (const c of cList) {
+                  const item = { ...c, id: String(c.id).startsWith('__st_cmd__') ? c.id : ('__st_cmd__' + c.id) };
+                  try { await dbUpsertRawRow(commandToDbRow(item), false, false); } catch (e) {}
+                }
+                stCommands = cList; saveStCommands();
+              }
+              await fetchDossiersFromSupabase();
+              showToast(`Đã nhập ${okCount}/${list.length} OC và đồng bộ dữ liệu.`);
+            }
+          );
+        } catch (err) {
+          showToast('Lỗi đọc tệp JSON.');
+        }
+      };
+      reader.readAsText(file);
+      input.value = '';
+    }
+
+    /* ==========================================================
+       INIT APPLICATION
+    ========================================================== */
+    (async function init() {
+      Preloader.start();
+      const safetyFinish = setTimeout(() => Preloader.finish(), 2600);
+
+      initFloatingDraggableMenu();
+      loadAuthSession();
+      loadPersonalVaults();
+      updateMastheadMeta();
+      const cached = loadLocalCache();
+      dossiers = cached && cached.length ? cached : JSON.parse(JSON.stringify(DEFAULT_CHARACTERS));
+      renderHome();
+
+      await fetchDossiersFromSupabase();
+      clearTimeout(safetyFinish);
+      Preloader.finish();
+    })();
+  </script>
+</body>
+</html>
